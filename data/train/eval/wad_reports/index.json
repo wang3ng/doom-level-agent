@@ -1,0 +1,70 @@
+{
+  "n": 5,
+  "maps": [
+    {
+      "wad": "brine_pump_station",
+      "kind": "udmf",
+      "headline": 3.183,
+      "verdict": "weak",
+      "taste": {
+        "fun": 2.994,
+        "intrigue": 3.106,
+        "story": 3.678,
+        "design": 3.106,
+        "art": 3.2
+      }
+    },
+    {
+      "wad": "nuclear_plant_v0",
+      "kind": "udmf",
+      "headline": 3.537,
+      "verdict": "pass",
+      "taste": {
+        "fun": 3.445,
+        "intrigue": 3.455,
+        "story": 4.027,
+        "design": 3.44,
+        "art": 3.465
+      }
+    },
+    {
+      "wad": "proto_techbase_v1",
+      "kind": "udmf",
+      "headline": 3.083,
+      "verdict": "weak",
+      "taste": {
+        "fun": 3.123,
+        "intrigue": 3.29,
+        "story": 3.007,
+        "design": 2.79,
+        "art": 3.175
+      }
+    },
+    {
+      "wad": "Project1",
+      "kind": "classic",
+      "headline": 3.742,
+      "verdict": "pass",
+      "taste": {
+        "fun": 3.842,
+        "intrigue": 3.815,
+        "story": 3.924,
+        "design": 3.632,
+        "art": 3.519
+      }
+    },
+    {
+      "wad": "William",
+      "kind": "classic",
+      "headline": 3.747,
+      "verdict": "pass",
+      "taste": {
+        "fun": 3.861,
+        "intrigue": 3.815,
+        "story": 3.924,
+        "design": 3.632,
+        "art": 3.519
+      }
+    }
+  ]
+}

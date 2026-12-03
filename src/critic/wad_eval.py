@@ -1,0 +1,241 @@
+"""Evaluate any classic or UDMF PWAD on fun / intrigue / story / design / art."""
+
+from __future__ import annotations
+
+import json
+import os
+import urllib.request
+from pathlib import Path
+from typing import Any
+
+from critic.ollama_client import (
+    DEFAULT_API,
+    ollama_reachable,
+    parse_ollama_json,
+    pick_critic_model,
+)
+from critic.taste import (
+    HEADLINE_W,
+    TASTE,
+    WAD_TASTE_SYSTEM,
+    blend_taste,
+    lessons_from_neighbors,
+    load_taste_bank,
+    nearest_taste,
+    overall_taste,
+    verdict_from_overall,
+    wad_taste_heuristics,
+)
+from critic.wad_features import extract_wad_features
+from critic.wad_model import load_wad_model, predict_wad_taste
+
+
+def evaluate_wad(
+    path: Path | str,
+    *,
+    map_name: str | None = None,
+    use_ollama: bool | None = None,
+    model: str | None = None,
+    model_path: Path | None = None,
+) -> dict[str, Any]:
+    path = Path(path)
+    feats = extract_wad_features(path, map_name=map_name)
+    bank = load_taste_bank()
+    neighbors = nearest_taste(feats, bank=bank)
+    heur = wad_taste_heuristics(feats)
+    knn = predict_wad_taste(
+        feats, load_wad_model(model_path) if model_path else load_wad_model()
+    )
+    llm = None
+    ollama_error = None
+    ollama_model = None
+    if use_ollama is None:
+        use_ollama = ollama_reachable()
+    if use_ollama:
+        try:
+            ollama_model = pick_critic_model(requested=model)
+            llm = ollama_wad_taste(feats, neighbors, model=ollama_model)
+        except Exception as exc:  # noqa: BLE001
+            ollama_error = str(exc)
+            llm = None
+    taste = blend_taste(heur, neighbors, model_taste=knn, llm_taste=llm)
+    if llm is not None:
+        backend = f"qwen:{ollama_model}"
+    elif ollama_error:
+        backend = "comments+wad (ollama-fallback)"
+    else:
+        backend = "comments+wad"
+
+    overall = overall_taste(taste)
+    verdict = verdict_from_overall(overall)
+    nearest = [
+        {
+            "id": c.get("id"),
+            "title": c.get("title"),
+            "source": c.get("source"),
+            "similarity": round(sim, 4),
+            "excerpt": (c.get("excerpt") or "")[:180],
+        }
+        for sim, c in neighbors
+    ]
+    lessons = lessons_from_neighbors(neighbors)
+    report = {
+        "wad": str(path),
+        "map": feats.get("map"),
+        "kind": feats.get("kind"),
+        "verdict": verdict,
+        "headline": overall,
+        "taste": {dim: taste[dim] for dim in TASTE},
+        "weights": HEADLINE_W,
+        "backend": backend,
+        "ollama_model": ollama_model,
+        "features": {
+            k: feats.get(k)
+            for k in (
+                "n_sectors",
+                "n_linedefs",
+                "n_things",
+                "n_monsters",
+                "n_weapons",
+                "n_keys",
+                "n_secrets",
+                "n_unique_walls",
+                "n_unique_flats",
+                "light_span",
+                "height_span",
+                "player_starts",
+                "reached_exit",
+                "path_length",
+                "tags",
+            )
+        },
+        "nearest_comments": nearest,
+        "lessons": lessons,
+        "heuristic": heur,
+        "wad_knn": knn,
+        "qwen": llm,
+        "ollama_error": ollama_error,
+    }
+    report["text"] = format_wad_eval(report)
+    return report
+
+
+def ollama_wad_taste(
+    feats: dict[str, Any],
+    neighbors: list[tuple[float, dict[str, Any]]],
+    *,
+    model: str | None = None,
+    api_base: str = DEFAULT_API,
+) -> dict[str, Any]:
+    model = pick_critic_model(api_base=api_base, requested=model)
+    shots = []
+    for _, c in neighbors:
+        shots.append(
+            {
+                "title": c.get("title"),
+                "excerpt": c.get("excerpt"),
+                "taste": c.get("taste"),
+            }
+        )
+    summary = {
+        k: feats.get(k)
+        for k in (
+            "map",
+            "kind",
+            "n_sectors",
+            "n_monsters",
+            "n_weapons",
+            "n_keys",
+            "n_secrets",
+            "n_unique_walls",
+            "light_span",
+            "height_span",
+            "tags",
+            "blob",
+        )
+    }
+    user = (
+        "Player comments / gold critics (style only; do not copy titles):\n"
+        + json.dumps(shots, ensure_ascii=False)
+        + "\n\nScore this WAD on fun, intrigue, story, design, art. JSON only.\n"
+        + json.dumps(summary, ensure_ascii=False)
+    )
+    body = {
+        "model": model,
+        "stream": False,
+        "format": "json",
+        "messages": [
+            {"role": "system", "content": WAD_TASTE_SYSTEM},
+            {"role": "user", "content": user},
+        ],
+        "options": {"temperature": 0.2},
+    }
+    req = urllib.request.Request(
+        api_base.rstrip("/") + "/api/chat",
+        data=json.dumps(body).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    timeout = int(os.environ.get("OLLAMA_TIMEOUT", "180"))
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        payload = json.loads(resp.read().decode("utf-8"))
+    raw = parse_ollama_json((payload.get("message") or {}).get("content"))
+    taste = raw.get("taste") or raw
+    out = {}
+    for dim in TASTE:
+        cell = taste.get(dim) or {}
+        if not isinstance(cell, dict):
+            cell = {"score": cell, "notes": ""}
+        if cell.get("score") is None:
+            continue
+        out[dim] = {
+            "score": float(cell["score"]),
+            "notes": cell.get("notes") or "",
+            "method": f"qwen:{model}",
+        }
+    if len(out) < 3:
+        raise ValueError(f"Qwen taste JSON missing axes: {sorted(out)}")
+    for dim in TASTE:
+        out.setdefault(dim, {"score": None, "notes": "", "method": f"qwen:{model}"})
+    return out
+
+
+def format_wad_eval(report: dict[str, Any]) -> str:
+    name = report.get("map") or Path(str(report.get("wad") or "?")).stem
+    lines = [
+        f"WAD taste {name}: headline {report.get('headline')}/5  "
+        f"verdict={report.get('verdict')}  ({report.get('backend')})",
+        "  "
+        + "  ".join(
+            f"{dim}={(report.get('taste') or {}).get(dim, {}).get('score')}"
+            for dim in TASTE
+        ),
+        "",
+    ]
+    feats = report.get("features") or {}
+    lines.append(
+        f"  geometry: {feats.get('n_sectors')} sectors, "
+        f"{feats.get('n_monsters')} monsters, {feats.get('n_keys')} keys, "
+        f"{feats.get('n_unique_walls')} wall textures, "
+        f"kind={report.get('kind')}"
+    )
+    if report.get("ollama_model"):
+        lines.append(f"  qwen: {report['ollama_model']}")
+    lines.append("")
+    nearest = report.get("nearest_comments") or []
+    if nearest:
+        lines.append("Nearest player comments / gold critics:")
+        for n in nearest:
+            lines.append(
+                f"  - {n.get('title')} ({n.get('source')}) sim={n.get('similarity')}"
+            )
+            if n.get("excerpt"):
+                lines.append(f"    {n['excerpt']}")
+        lines.append("")
+    lessons = report.get("lessons") or []
+    if lessons:
+        lines.append("Lessons:")
+        for lesson in lessons:
+            lines.append(f"  - {lesson}")
+        lines.append("")
+    return "\n".join(lines)

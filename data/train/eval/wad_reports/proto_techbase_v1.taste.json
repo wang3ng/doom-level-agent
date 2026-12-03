@@ -1,0 +1,123 @@
+{
+  "wad": "/workspace/data/maps/proto_techbase_v1.wad",
+  "map": "MAP01",
+  "kind": "udmf",
+  "verdict": "weak",
+  "headline": 3.083,
+  "taste": {
+    "fun": {
+      "score": 3.123,
+      "notes": "Teach then peak; pistol-start forces a fair curve.",
+      "method": "heuristic+comments+knn"
+    },
+    "intrigue": {
+      "score": 3.29,
+      "notes": "Weapon/encounter teaching is explicit.",
+      "method": "heuristic+comments+knn"
+    },
+    "story": {
+      "score": 3.007,
+      "notes": "Five themed episodes, not a texture grab-bag.",
+      "method": "heuristic+comments+knn"
+    },
+    "design": {
+      "score": 2.79,
+      "notes": "Episode landmarks; maps stay compact and readable.",
+      "method": "heuristic+comments+knn"
+    },
+    "art": {
+      "score": 3.175,
+      "notes": "Episode texture families stay consistent.",
+      "method": "heuristic+comments+knn"
+    }
+  },
+  "weights": {
+    "fun": 0.25,
+    "intrigue": 0.2,
+    "story": 0.15,
+    "design": 0.2,
+    "art": 0.2
+  },
+  "backend": "comments+wad",
+  "ollama_model": null,
+  "features": {
+    "n_sectors": 5,
+    "n_linedefs": 24,
+    "n_things": 9,
+    "n_monsters": 3,
+    "n_weapons": 1,
+    "n_keys": 0,
+    "n_secrets": 0,
+    "n_unique_walls": 1,
+    "n_unique_flats": 5,
+    "light_span": 50.0,
+    "height_span": 40.0,
+    "player_starts": 1,
+    "reached_exit": 0.0,
+    "path_length": 0,
+    "tags": [
+      "weapon",
+      "compact"
+    ]
+  },
+  "nearest_comments": [
+    {
+      "id": "idgames:trouble.zip:2",
+      "title": "Trouble on Titan",
+      "source": "idgames",
+      "similarity": 0.0556,
+      "excerpt": "some errors found in jdoom, and not enough weapon"
+    },
+    {
+      "id": "wadazine_master_loop",
+      "title": "Wadazine Master Recommendation pattern",
+      "source": "wadazine",
+      "similarity": 0.027,
+      "excerpt": "Monthly picks reward a single strong idea executed cleanly: a readable identity, a fair combat curve, and a map that can be finished without a walkthrough. Bigger is not better."
+    },
+    {
+      "id": "cacoward_2015_valiant",
+      "title": "Valiant",
+      "source": "cacowards",
+      "similarity": 0.0222,
+      "excerpt": "Pistol-start maps in themed episodes. Combat is the star: each map teaches a weapon or encounter pattern, then tests it. Visual identity stays consistent inside an episode so the p"
+    }
+  ],
+  "lessons": [
+    "Avoid: some errors found in jdoom, and not enough weapon.",
+    "One clear idea per short map beats three vague ones.",
+    "A player should finish without a walkthrough.",
+    "Give the shotgun before the first real fight.",
+    "Keep one visual family per episode or hub wing."
+  ],
+  "wad_knn": {
+    "fun": {
+      "score": 2.4,
+      "notes": "near proto_techbase_v1",
+      "method": "wad-knn"
+    },
+    "intrigue": {
+      "score": 2.3,
+      "notes": "near proto_techbase_v1",
+      "method": "wad-knn"
+    },
+    "story": {
+      "score": 2.4,
+      "notes": "near proto_techbase_v1",
+      "method": "wad-knn"
+    },
+    "design": {
+      "score": 1.8,
+      "notes": "near proto_techbase_v1",
+      "method": "wad-knn"
+    },
+    "art": {
+      "score": 2.5,
+      "notes": "near proto_techbase_v1",
+      "method": "wad-knn"
+    }
+  },
+  "qwen": null,
+  "ollama_error": null,
+  "text": "WAD taste MAP01: headline 3.083/5  verdict=weak  (comments+wad)\n  fun=3.123  intrigue=3.29  story=3.007  design=2.79  art=3.175\n\n  geometry: 5 sectors, 3 monsters, 0 keys, 1 wall textures, kind=udmf\n\nNearest player comments / gold critics:\n  - Trouble on Titan (idgames) sim=0.0556\n    some errors found in jdoom, and not enough weapon\n  - Wadazine Master Recommendation pattern (wadazine) sim=0.027\n    Monthly picks reward a single strong idea executed cleanly: a readable identity, a fair combat curve, and a map that can be finished without a walkthrough. Bigger is not better.\n  - Valiant (cacowards) sim=0.0222\n    Pistol-start maps in themed episodes. Combat is the star: each map teaches a weapon or encounter pattern, then tests it. Visual identity stays consistent inside an episode so the p\n\nLessons:\n  - Avoid: some errors found in jdoom, and not enough weapon.\n  - One clear idea per short map beats three vague ones.\n  - A player should finish without a walkthrough.\n  - Give the shotgun before the first real fight.\n  - Keep one visual family per episode or hub wing.\n"
+}

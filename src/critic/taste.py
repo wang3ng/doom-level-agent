@@ -1,0 +1,429 @@
+"""Player-experience critic: fun, intrigue, story, design, art.
+
+Maps Cacoward / Wadazine / idgames comments onto those five axes and
+blends them with WAD geometry heuristics. This is taste, not the hull gate.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any
+
+from critic.community import load_gold
+from train.comments import critic_target, tag_pillars
+from train.idgames import load_fixture_files
+from train.verified import ROOT
+
+TASTE = ("fun", "intrigue", "story", "design", "art")
+
+# Online critic pillars → player-facing axes
+PILLAR_TO_TASTE = {
+    "pacing": "fun",
+    "mechanics": "intrigue",
+    "narrative": "story",
+    "navigation": "design",
+    "affordances": "art",
+}
+
+HEADLINE_W = {
+    "fun": 0.25,
+    "intrigue": 0.20,
+    "story": 0.15,
+    "design": 0.20,
+    "art": 0.20,
+}
+
+TASTE_TERMS: dict[str, tuple[str, ...]] = {
+    "fun": (
+        "fun",
+        "enjoy",
+        "exciting",
+        "gameplay",
+        "combat",
+        "action",
+        "boring",
+        "slaughter",
+        "ammo",
+        "weapon",
+        "hard",
+        "easy",
+    ),
+    "intrigue": (
+        "secret",
+        "puzzle",
+        "switch",
+        "mystery",
+        "explore",
+        "non-linear",
+        "clever",
+        "surprise",
+        "key",
+        "lock",
+        "hub",
+        "optional",
+    ),
+    "story": (
+        "story",
+        "atmosphere",
+        "theme",
+        "mood",
+        "narrative",
+        "lore",
+        "place",
+        "world",
+        "feel",
+        "old-school",
+    ),
+    "design": (
+        "layout",
+        "hub",
+        "navigation",
+        "flow",
+        "architecture",
+        "landmark",
+        "cramped",
+        "maze",
+        "rectangular",
+        "path",
+        "exit",
+    ),
+    "art": (
+        "texture",
+        "lighting",
+        "look",
+        "ugly",
+        "detail",
+        "visual",
+        "pretty",
+        "beautiful",
+        "sky",
+        "theming",
+        "light",
+    ),
+}
+
+WAD_TASTE_SYSTEM = """You are a Doom map critic. Score a WAD on player experience.
+Axes (0-5):
+- fun: combat/gameplay pacing — is it enjoyable to play?
+- intrigue: secrets, keys, optional wings, puzzles — is it interesting to explore?
+- story: atmosphere, theme, sense of place
+- design: readable layout, landmarks, flow
+- art: textures, lighting, visual identity
+Output ONLY JSON:
+{
+  "taste": {
+    "fun": {"score": 0-5, "notes": "..."},
+    "intrigue": {"score": 0-5, "notes": "..."},
+    "story": {"score": 0-5, "notes": "..."},
+    "design": {"score": 0-5, "notes": "..."},
+    "art": {"score": 0-5, "notes": "..."}
+  },
+  "overall": 0-5,
+  "verdict": "pass" | "weak" | "fail",
+  "lessons": ["short actionable notes"]
+}
+5 = Cacoward-tier, 3 = competent idgames map, 1 = dull/ugly/confusing.
+Use the player comments as the taste teacher; geometry is supporting evidence.
+No markdown fences.
+"""
+
+
+def _clamp(x: float, lo: float = 0.0, hi: float = 5.0) -> float:
+    return max(lo, min(hi, x))
+
+
+def pillars_to_taste(pillars: dict[str, Any] | None) -> dict[str, dict[str, Any]]:
+    out: dict[str, dict[str, Any]] = {
+        dim: {"score": None, "notes": ""} for dim in TASTE
+    }
+    for pillar, dim in PILLAR_TO_TASTE.items():
+        cell = (pillars or {}).get(pillar) or {}
+        score = cell.get("score")
+        out[dim] = {
+            "score": None if score is None else _clamp(float(score)),
+            "notes": cell.get("notes") or "",
+        }
+    return out
+
+
+def taste_from_text(text: str, *, vote: float | None = None) -> dict[str, dict[str, Any]]:
+    """Label a player comment onto fun / intrigue / story / design / art."""
+    blob = text.lower()
+    from train.comments import _polarity
+
+    polarity = _polarity(text)
+    if vote is None:
+        if polarity > 0:
+            vote = 4.0
+        elif polarity < 0:
+            vote = 2.0
+        else:
+            vote = 3.0
+    out: dict[str, dict[str, Any]] = {}
+    for dim, terms in TASTE_TERMS.items():
+        hits = sum(1 for t in terms if t in blob)
+        if not hits:
+            out[dim] = {"score": None, "notes": ""}
+            continue
+        score = float(vote) * 0.7 + 3.0 * 0.3
+        if polarity < 0:
+            score = min(score, float(vote))
+        out[dim] = {
+            "score": round(_clamp(score), 3),
+            "notes": text[:180],
+        }
+    return out
+
+
+def wad_taste_heuristics(feats: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    """Geometry-only taste prior. Caps below Cacoward so comments can lift."""
+    n_sec = int(feats.get("n_sectors") or 0)
+    n_mon = int(feats.get("n_monsters") or 0)
+    n_wep = int(feats.get("n_weapons") or 0)
+    n_keys = int(feats.get("n_keys") or 0)
+    n_sec_secret = int(feats.get("n_secrets") or 0)
+    walls = int(feats.get("n_unique_walls") or 0)
+    flats = int(feats.get("n_unique_flats") or 0)
+    light_span = float(feats.get("light_span") or 0)
+    height = float(feats.get("height_span") or 0)
+    two = float(feats.get("two_sided_frac") or 0)
+    path_len = int(feats.get("path_length") or 0)
+    branch = float(feats.get("avg_branching") or 0)
+    reached = float(feats.get("reached_exit") or 0)
+    locks = int(feats.get("n_locked_specials") or feats.get("n_locks_path") or 0)
+
+    fun = 2.4
+    fun += 0.55 if n_mon >= 8 else (0.25 if n_mon >= 3 else -0.6)
+    fun += 0.35 if n_wep >= 1 else -0.25
+    fun += 0.25 if path_len >= 6 or n_sec >= 12 else 0.0
+    fun -= 0.35 if n_sec <= 4 else 0.0
+
+    intrigue = 2.3
+    intrigue += 0.7 if n_keys else 0.0
+    intrigue += 0.35 if locks else 0.0
+    intrigue += 0.45 if n_sec_secret else 0.0
+    intrigue += 0.3 if branch >= 2 else 0.0
+    intrigue += 0.2 if n_sec >= 16 else 0.0
+    intrigue -= 0.4 if n_sec <= 4 and not n_keys else 0.0
+
+    story = 2.4
+    story += 0.45 if walls >= 6 else 0.0
+    story += 0.35 if height >= 48 else 0.0
+    story += 0.25 if light_span >= 80 else 0.0
+    story += 0.2 if n_keys and n_sec >= 8 else 0.0
+
+    design = 2.5
+    if 8 <= n_sec <= 48:
+        design += 0.5
+    elif n_sec >= 6:
+        design += 0.2
+    else:
+        design -= 0.4
+    design += 0.35 if two >= 0.25 else 0.0
+    design += 0.4 if reached else -0.3
+    design += 0.25 if branch >= 1.5 else 0.0
+
+    art = 2.3
+    art += 0.5 if walls >= 8 else (0.2 if walls >= 4 else -0.3)
+    art += 0.35 if flats >= 4 else 0.0
+    art += 0.4 if light_span >= 80 else (0.15 if light_span >= 40 else 0.0)
+    art += 0.2 if height >= 64 else 0.0
+
+    notes = {
+        "fun": f"{n_mon} monsters, {n_wep} weapons, path {path_len}",
+        "intrigue": f"{n_keys} keys, {n_sec_secret} secrets, {locks} locks",
+        "story": f"{walls} wall textures, height span {height:.0f}",
+        "design": f"{n_sec} sectors, two-sided {two:.2f}, exit={bool(reached)}",
+        "art": f"{walls} walls / {flats} flats, light span {light_span:.0f}",
+    }
+    scores = {
+        "fun": fun,
+        "intrigue": intrigue,
+        "story": story,
+        "design": design,
+        "art": art,
+    }
+    return {
+        dim: {
+            "score": round(_clamp(scores[dim], 1.0, 3.6), 3),
+            "notes": notes[dim],
+            "method": "wad-heuristic",
+        }
+        for dim in TASTE
+    }
+
+
+def load_taste_bank(
+    *,
+    gold: list[dict[str, Any]] | None = None,
+    fixtures_dir: Path | None = None,
+) -> list[dict[str, Any]]:
+    """Gold critic cards + idgames player comments, already on taste axes."""
+    cards: list[dict[str, Any]] = []
+    for g in gold if gold is not None else load_gold():
+        cards.append(
+            {
+                "id": g.get("id"),
+                "source": g.get("source"),
+                "title": g.get("title"),
+                "excerpt": g.get("excerpt") or "",
+                "tags": list(g.get("tags") or []),
+                "taste": pillars_to_taste(g.get("pillars")),
+                "lessons": list(g.get("lessons") or []),
+            }
+        )
+    fixtures_dir = fixtures_dir or (ROOT / "data" / "train" / "fixtures")
+    if fixtures_dir.is_dir():
+        for rec in load_fixture_files(fixtures_dir):
+            for i, rev in enumerate(rec.reviews):
+                target = critic_target(rev, rec)
+                taste = pillars_to_taste(target.get("pillars"))
+                text_taste = taste_from_text(rev.text, vote=rev.vote)
+                for dim in TASTE:
+                    if taste[dim]["score"] is None and text_taste[dim]["score"] is not None:
+                        taste[dim] = text_taste[dim]
+                cards.append(
+                    {
+                        "id": f"idgames:{rec.filename}:{i}",
+                        "source": "idgames",
+                        "title": rec.title,
+                        "excerpt": rev.text[:240],
+                        "tags": sorted(tag_pillars(rev.text)),
+                        "taste": taste,
+                        "lessons": target.get("lessons") or [],
+                    }
+                )
+    return cards
+
+
+def _overlap(query: str, card: dict[str, Any]) -> float:
+    q = set(query.replace(",", " ").split())
+    g = " ".join(
+        [
+            str(card.get("title") or ""),
+            str(card.get("excerpt") or ""),
+            " ".join(card.get("tags") or []),
+        ]
+    ).lower()
+    gt = set(g.replace(",", " ").split())
+    if not q or not gt:
+        return 0.0
+    return len(q & gt) / max(1, len(q | gt))
+
+
+def nearest_taste(
+    feats: dict[str, Any],
+    *,
+    k: int = 4,
+    bank: list[dict[str, Any]] | None = None,
+) -> list[tuple[float, dict[str, Any]]]:
+    bank = bank if bank is not None else load_taste_bank()
+    q = str(feats.get("blob") or "").lower()
+    extra = " ".join(str(t) for t in (feats.get("tags") or []))
+    q = (q + " " + extra).strip()
+    scored = [(_overlap(q, c), c) for c in bank]
+    scored.sort(key=lambda t: -t[0])
+    hits = [(s, c) for s, c in scored[:k] if s > 0]
+    if hits:
+        return hits
+    # Still surface a couple of gold cards so the critic is never silent.
+    return [(0.01, c) for c in bank[: min(k, len(bank))]]
+
+
+def _cell_score(block: dict[str, Any] | None, dim: str) -> float | None:
+    if not block:
+        return None
+    cell = block.get(dim) or {}
+    if isinstance(cell, dict):
+        s = cell.get("score")
+    else:
+        s = cell
+    return None if s is None else float(s)
+
+
+def blend_taste(
+    heuristic: dict[str, dict[str, Any]],
+    neighbors: list[tuple[float, dict[str, Any]]],
+    *,
+    model_taste: dict[str, dict[str, Any]] | None = None,
+    llm_taste: dict[str, dict[str, Any]] | None = None,
+) -> dict[str, dict[str, Any]]:
+    out: dict[str, dict[str, Any]] = {}
+    for dim in TASTE:
+        h = heuristic[dim]["score"]
+        gold_vals = []
+        notes = heuristic[dim].get("notes") or ""
+        for sim, card in neighbors:
+            cell = (card.get("taste") or {}).get(dim) or {}
+            if cell.get("score") is not None:
+                gold_vals.append((max(sim, 0.05), float(cell["score"])))
+                if cell.get("notes"):
+                    notes = str(cell["notes"])[:180]
+        if gold_vals:
+            wsum = sum(s * v for s, v in gold_vals)
+            w = sum(s for s, _ in gold_vals)
+            gscore = wsum / w if w else None
+        else:
+            gscore = None
+        mscore = _cell_score(model_taste, dim)
+        lscore = _cell_score(llm_taste, dim)
+        if lscore is not None and (llm_taste or {}).get(dim, {}).get("notes"):
+            notes = str(llm_taste[dim]["notes"])[:180]
+        parts: list[tuple[float, float, str]] = []
+        if lscore is not None:
+            # Qwen on william is the reader; comments keep it honest.
+            parts.append((0.45, lscore, "qwen"))
+            if gscore is not None:
+                parts.append((0.30, gscore, "comments"))
+            if mscore is not None:
+                parts.append((0.15, mscore, "knn"))
+            parts.append((0.10, h, "heuristic"))
+        elif gscore is not None and mscore is not None:
+            parts = [(0.30, h, "heuristic"), (0.45, gscore, "comments"), (0.25, mscore, "knn")]
+        elif gscore is not None:
+            parts = [(0.40, h, "heuristic"), (0.60, gscore, "comments")]
+        elif mscore is not None:
+            parts = [(0.50, h, "heuristic"), (0.50, mscore, "knn")]
+        else:
+            parts = [(1.0, h, "heuristic")]
+        wtot = sum(w for w, _, _ in parts) or 1.0
+        score = sum(w * v for w, v, _ in parts) / wtot
+        out[dim] = {
+            "score": round(_clamp(float(score)), 3),
+            "notes": notes,
+            "method": "+".join(n for _, _, n in parts),
+        }
+    return out
+
+
+def overall_taste(taste: dict[str, dict[str, Any]]) -> float:
+    acc = 0.0
+    wsum = 0.0
+    for dim, w in HEADLINE_W.items():
+        s = (taste.get(dim) or {}).get("score")
+        if s is None:
+            continue
+        acc += w * float(s)
+        wsum += w
+    if not wsum:
+        return 0.0
+    return round(acc / wsum * sum(HEADLINE_W.values()), 3)
+
+
+def verdict_from_overall(overall: float) -> str:
+    if overall >= 3.5:
+        return "pass"
+    if overall >= 2.4:
+        return "weak"
+    return "fail"
+
+
+def lessons_from_neighbors(neighbors: list[tuple[float, dict[str, Any]]], k: int = 6) -> list[str]:
+    lessons: list[str] = []
+    for _, card in neighbors:
+        for lesson in card.get("lessons") or []:
+            if lesson not in lessons:
+                lessons.append(lesson)
+            if len(lessons) >= k:
+                return lessons
+    return lessons

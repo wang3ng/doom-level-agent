@@ -11,6 +11,7 @@ LAYOUT_TASK = "layout"
 CRITIC_TASK = "critic"
 BRIEF_TASK = "brief"
 REPAIR_TASK = "repair"
+TASTE_TASK = "taste"
 
 
 @dataclass

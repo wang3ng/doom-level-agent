@@ -1,0 +1,136 @@
+{
+  "wad": "/workspace/data/maps/brine_pump_station.wad",
+  "map": "MAP01",
+  "kind": "udmf",
+  "verdict": "weak",
+  "headline": 3.183,
+  "taste": {
+    "fun": {
+      "score": 2.994,
+      "notes": "Popup combat and instant-death after a key.",
+      "method": "heuristic+comments+knn"
+    },
+    "intrigue": {
+      "score": 3.106,
+      "notes": "Key does not teach a fair next space.",
+      "method": "heuristic+comments+knn"
+    },
+    "story": {
+      "score": 3.678,
+      "notes": "Mansion brief is strong; layout does not deliver it.",
+      "method": "heuristic+comments+knn"
+    },
+    "design": {
+      "score": 3.106,
+      "notes": "Boxy rooms; players reported no-exit confusion.",
+      "method": "heuristic+comments+knn"
+    },
+    "art": {
+      "score": 3.2,
+      "notes": "Decoration good; doors did not read as lethal.",
+      "method": "heuristic+comments+knn"
+    }
+  },
+  "weights": {
+    "fun": 0.25,
+    "intrigue": 0.2,
+    "story": 0.15,
+    "design": 0.2,
+    "art": 0.2
+  },
+  "backend": "comments+wad",
+  "ollama_model": null,
+  "features": {
+    "n_sectors": 16,
+    "n_linedefs": 91,
+    "n_things": 16,
+    "n_monsters": 5,
+    "n_weapons": 1,
+    "n_keys": 1,
+    "n_secrets": 0,
+    "n_unique_walls": 7,
+    "n_unique_flats": 7,
+    "light_span": 100.0,
+    "height_span": 160.0,
+    "player_starts": 1,
+    "reached_exit": 1.0,
+    "path_length": 0,
+    "tags": [
+      "key",
+      "lock",
+      "exit",
+      "finishable",
+      "light-hierarchy",
+      "weapon",
+      "height"
+    ]
+  },
+  "nearest_comments": [
+    {
+      "id": "idgames:trouble.zip:2",
+      "title": "Trouble on Titan",
+      "source": "idgames",
+      "similarity": 0.0417,
+      "excerpt": "some errors found in jdoom, and not enough weapon"
+    },
+    {
+      "id": "cacoward_2015_valiant",
+      "title": "Valiant",
+      "source": "cacowards",
+      "similarity": 0.04,
+      "excerpt": "Pistol-start maps in themed episodes. Combat is the star: each map teaches a weapon or encounter pattern, then tests it. Visual identity stays consistent inside an episode so the p"
+    },
+    {
+      "id": "idgames:trouble.zip:1",
+      "title": "Trouble on Titan",
+      "source": "idgames",
+      "similarity": 0.027,
+      "excerpt": "Opening section is a mentally fatiguing puzzle slog. Ugly, but very complex, with lots of height variation and switch puzzles."
+    },
+    {
+      "id": "idgames_derceto",
+      "title": "Derceto",
+      "source": "idgames",
+      "similarity": 0.0256,
+      "excerpt": "Players called the layout rectangular and cramped. Monster popups/teleports got boring. After the yellow key, the nearest unopened door instakilled. Detail was praised; fairness wa"
+    }
+  ],
+  "lessons": [
+    "Avoid: some errors found in jdoom, and not enough weapon.",
+    "Give the shotgun before the first real fight.",
+    "Keep one visual family per episode or hub wing.",
+    "Avoid: Opening section is a mentally fatiguing puzzle slog.",
+    "Never instakill through the first door after a key pickup.",
+    "Avoid a chain of identical rectangles even if the brief is atmospheric."
+  ],
+  "wad_knn": {
+    "fun": {
+      "score": 2.975,
+      "notes": "near brine_pump_station",
+      "method": "wad-knn"
+    },
+    "intrigue": {
+      "score": 3.185,
+      "notes": "near brine_pump_station",
+      "method": "wad-knn"
+    },
+    "story": {
+      "score": 3.643,
+      "notes": "near brine_pump_station",
+      "method": "wad-knn"
+    },
+    "design": {
+      "score": 3.305,
+      "notes": "near brine_pump_station",
+      "method": "wad-knn"
+    },
+    "art": {
+      "score": 3.26,
+      "notes": "near brine_pump_station",
+      "method": "wad-knn"
+    }
+  },
+  "qwen": null,
+  "ollama_error": null,
+  "text": "WAD taste MAP01: headline 3.183/5  verdict=weak  (comments+wad)\n  fun=2.994  intrigue=3.106  story=3.678  design=3.106  art=3.2\n\n  geometry: 16 sectors, 5 monsters, 1 keys, 7 wall textures, kind=udmf\n\nNearest player comments / gold critics:\n  - Trouble on Titan (idgames) sim=0.0417\n    some errors found in jdoom, and not enough weapon\n  - Valiant (cacowards) sim=0.04\n    Pistol-start maps in themed episodes. Combat is the star: each map teaches a weapon or encounter pattern, then tests it. Visual identity stays consistent inside an episode so the p\n  - Trouble on Titan (idgames) sim=0.027\n    Opening section is a mentally fatiguing puzzle slog. Ugly, but very complex, with lots of height variation and switch puzzles.\n  - Derceto (idgames) sim=0.0256\n    Players called the layout rectangular and cramped. Monster popups/teleports got boring. After the yellow key, the nearest unopened door instakilled. Detail was praised; fairness wa\n\nLessons:\n  - Avoid: some errors found in jdoom, and not enough weapon.\n  - Give the shotgun before the first real fight.\n  - Keep one visual family per episode or hub wing.\n  - Avoid: Opening section is a mentally fatiguing puzzle slog.\n  - Never instakill through the first door after a key pickup.\n  - Avoid a chain of identical rectangles even if the brief is atmospheric.\n"
+}

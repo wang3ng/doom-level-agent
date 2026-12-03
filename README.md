@@ -95,7 +95,9 @@ doom-level-agent/
 │   ├── scrape_idgames.py     ← idgames metadata + reviews (fixtures / live)
 │   ├── build_sft_pack.py     ← verified + community → data/train/sft.jsonl
 │   ├── harvest_reviews.py    ← gold critic index (Cacoward catalog + idgames)
-│   └── eval_level.py         ← layered eval model for generated layouts
+│   ├── train_wad_critic.py   ← comments + WAD geometry → taste kNN / SFT
+│   ├── eval_level.py         ← layered eval model for generated layouts
+│   └── eval_wad.py           ← fun / intrigue / story / design / art for any .wad
 ├── tests/
 │   ├── test_build.py
 │   ├── test_hull_gate.py
@@ -126,12 +128,14 @@ doom-level-agent/
 | Layered metrics report | **v0** | `scripts/eval_level.py` — playable / trajectory / design / community → headline |
 | Training pack | **v0** | Verified layout SFT + idgames comment critic; `data/train/` |
 | Eval critic (gold) | **v0** | Cacoward/Wadazine/idgames holdout cards; gold-kNN (+ optional Ollama) |
+| WAD taste critic | **v0** | Any `.wad`: fun / intrigue / story / design / art — Qwen on william, comments+kNN offline |
 | Mid report + talk | **in progress** | Due Oct 19 (`mid-presentation.md`) |
 | Human eval protocol | **planned** | Final term; annotations already pluggable |
 | GitHub remote | **this repo** | |
 
 **Changelog (newest first)**
 
+- *WAD taste critic:* score any classic or UDMF `.wad` on **fun, intrigue, story, design, art**. On william, Qwen (Ollama) reads the WAD + nearest player comments; otherwise comments + geometry kNN. Gold stays layout-SFT holdout.
 - *Eval model:* harvest Cacoward catalogs + gold critic cards (holdout); layered scorer `playable / trajectory / design / community` via `scripts/eval_level.py`. Brine and nuclear **pass** (~3.8/5); proto maps stay weak. Optional `--ollama`. Gold stays out of SFT.
 - *Training pack:* hull-gated layouts + corpus cards → brief/layout/repair JSONL; idgames reviews (fixtures, live scrape when unblocked) → critic SFT and `community_lessons.json` injected into Stage 2. See `data/train/README.md`.
 - *Proposal + plan:* reframed proposal around a critical-path IR, verified compiler, layered metrics, and verifier-guided repair (RQ1–RQ3), grounded in Riedl (plot graphs, islands and bridges) and Rocktäschel (novel-but-learnable, self-improvement loops). Added `docs/plan_directions.md` and mid-presentation requirements.
@@ -240,7 +244,15 @@ python scripts/scrape_idgames.py
 python scripts/build_sft_pack.py
 python scripts/harvest_reviews.py
 python scripts/eval_level.py --all
+python scripts/train_wad_critic.py --offline
+python scripts/eval_wad.py --offline --wad data/corpus/wads/Project1.wad
+# on william (Ollama + Qwen; auto-detected):
+python scripts/eval_wad.py --wad data/corpus/wads/William.wad
+python scripts/eval_wad.py --qwen qwen2.5:7b
+python scripts/train_wad_critic.py --qwen qwen2.5:7b
 ```
+
+`eval_wad.py` scores **fun / intrigue / story / design / art** from the `.wad` itself. On william it uses local **Qwen via Ollama** (prefer `CRITIC_MODEL`, else a pulled `qwen*` tag, else `qwen3-coder:30b`) few-shot with nearest player comments; if Ollama is down it falls back to comments + geometry kNN. Headline pass is ≥ 3.5. Gold Cacoward cards stay out of layout SFT.
 
 ## Layout JSON (v0)
 

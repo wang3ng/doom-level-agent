@@ -1,0 +1,138 @@
+{
+  "wad": "/workspace/data/maps/nuclear_plant_v0.wad",
+  "map": "MAP01",
+  "kind": "udmf",
+  "verdict": "pass",
+  "headline": 3.537,
+  "taste": {
+    "fun": {
+      "score": 3.445,
+      "notes": "Teach then peak; pistol-start forces a fair curve.",
+      "method": "heuristic+comments+knn"
+    },
+    "intrigue": {
+      "score": 3.455,
+      "notes": "Opening section is a mentally fatiguing puzzle slog. Ugly, but very complex, with lots of height variation and switch puzzles.",
+      "method": "heuristic+comments+knn"
+    },
+    "story": {
+      "score": 4.027,
+      "notes": "Five themed episodes, not a texture grab-bag.",
+      "method": "heuristic+comments+knn"
+    },
+    "design": {
+      "score": 3.44,
+      "notes": "Opening section is a mentally fatiguing puzzle slog. Ugly, but very complex, with lots of height variation and switch puzzles.",
+      "method": "heuristic+comments+knn"
+    },
+    "art": {
+      "score": 3.465,
+      "notes": "Opening section is a mentally fatiguing puzzle slog. Ugly, but very complex, with lots of height variation and switch puzzles.",
+      "method": "heuristic+comments+knn"
+    }
+  },
+  "weights": {
+    "fun": 0.25,
+    "intrigue": 0.2,
+    "story": 0.15,
+    "design": 0.2,
+    "art": 0.2
+  },
+  "backend": "comments+wad",
+  "ollama_model": null,
+  "features": {
+    "n_sectors": 18,
+    "n_linedefs": 109,
+    "n_things": 19,
+    "n_monsters": 9,
+    "n_weapons": 1,
+    "n_keys": 1,
+    "n_secrets": 0,
+    "n_unique_walls": 14,
+    "n_unique_flats": 10,
+    "light_span": 191.0,
+    "height_span": 176.0,
+    "player_starts": 1,
+    "reached_exit": 1.0,
+    "path_length": 0,
+    "tags": [
+      "key",
+      "lock",
+      "exit",
+      "finishable",
+      "theming",
+      "light-hierarchy",
+      "combat",
+      "weapon",
+      "height"
+    ]
+  },
+  "nearest_comments": [
+    {
+      "id": "cacoward_2024_osterity",
+      "title": "Osterity",
+      "source": "cacowards",
+      "similarity": 0.0408,
+      "excerpt": "Non-linear dungeon-crawl layouts; combat is attritional rather than set-piece spam. Strong landmark theming (Phobos\u2013Deimos\u2013Hell progression) so the player always knows which 'world"
+    },
+    {
+      "id": "idgames:trouble.zip:2",
+      "title": "Trouble on Titan",
+      "source": "idgames",
+      "similarity": 0.04,
+      "excerpt": "some errors found in jdoom, and not enough weapon"
+    },
+    {
+      "id": "cacoward_2015_valiant",
+      "title": "Valiant",
+      "source": "cacowards",
+      "similarity": 0.0392,
+      "excerpt": "Pistol-start maps in themed episodes. Combat is the star: each map teaches a weapon or encounter pattern, then tests it. Visual identity stays consistent inside an episode so the p"
+    },
+    {
+      "id": "idgames:trouble.zip:1",
+      "title": "Trouble on Titan",
+      "source": "idgames",
+      "similarity": 0.0263,
+      "excerpt": "Opening section is a mentally fatiguing puzzle slog. Ugly, but very complex, with lots of height variation and switch puzzles."
+    }
+  ],
+  "lessons": [
+    "Prefer a readable landmark per zone over a straight key hallway.",
+    "Non-linear rooms still need a distinct visual identity.",
+    "Avoid: some errors found in jdoom, and not enough weapon.",
+    "Give the shotgun before the first real fight.",
+    "Keep one visual family per episode or hub wing.",
+    "Avoid: Opening section is a mentally fatiguing puzzle slog."
+  ],
+  "wad_knn": {
+    "fun": {
+      "score": 2.92,
+      "notes": "near nuclear_plant_v0",
+      "method": "wad-knn"
+    },
+    "intrigue": {
+      "score": 3.08,
+      "notes": "near nuclear_plant_v0",
+      "method": "wad-knn"
+    },
+    "story": {
+      "score": 3.69,
+      "notes": "near nuclear_plant_v0",
+      "method": "wad-knn"
+    },
+    "design": {
+      "score": 3.14,
+      "notes": "near nuclear_plant_v0",
+      "method": "wad-knn"
+    },
+    "art": {
+      "score": 3.24,
+      "notes": "near nuclear_plant_v0",
+      "method": "wad-knn"
+    }
+  },
+  "qwen": null,
+  "ollama_error": null,
+  "text": "WAD taste MAP01: headline 3.537/5  verdict=pass  (comments+wad)\n  fun=3.445  intrigue=3.455  story=4.027  design=3.44  art=3.465\n\n  geometry: 18 sectors, 9 monsters, 1 keys, 14 wall textures, kind=udmf\n\nNearest player comments / gold critics:\n  - Osterity (cacowards) sim=0.0408\n    Non-linear dungeon-crawl layouts; combat is attritional rather than set-piece spam. Strong landmark theming (Phobos\u2013Deimos\u2013Hell progression) so the player always knows which 'world\n  - Trouble on Titan (idgames) sim=0.04\n    some errors found in jdoom, and not enough weapon\n  - Valiant (cacowards) sim=0.0392\n    Pistol-start maps in themed episodes. Combat is the star: each map teaches a weapon or encounter pattern, then tests it. Visual identity stays consistent inside an episode so the p\n  - Trouble on Titan (idgames) sim=0.0263\n    Opening section is a mentally fatiguing puzzle slog. Ugly, but very complex, with lots of height variation and switch puzzles.\n\nLessons:\n  - Prefer a readable landmark per zone over a straight key hallway.\n  - Non-linear rooms still need a distinct visual identity.\n  - Avoid: some errors found in jdoom, and not enough weapon.\n  - Give the shotgun before the first real fight.\n  - Keep one visual family per episode or hub wing.\n  - Avoid: Opening section is a mentally fatiguing puzzle slog.\n"
+}
