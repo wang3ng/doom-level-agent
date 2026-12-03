@@ -40,7 +40,8 @@ Produce one report per map (`data/scores/<name>.metrics.json`):
 | `playable` | hull gate, zero issues | 0 or 5 |
 | `trajectory` | pass rate over the checks below | 0–5 |
 | `design` | existing five-pillar rubric (heuristic caps kept) | 0–5 |
-| `headline` | 0 if not playable, else 0.65·trajectory + 0.35·design | 0–5 |
+| `community` | gold Cacoward/Wadazine kNN (optional Ollama) | 0–5 |
+| `headline` | 0 if not playable, else 0.50·trajectory + 0.30·design + 0.20·community | 0–5 |
 
 Trajectory checks (from layout JSON, cheap):
 

@@ -93,11 +93,15 @@ doom-level-agent/
 │   ├── score_level.py
 │   ├── generate_brief.py
 │   ├── scrape_idgames.py     ← idgames metadata + reviews (fixtures / live)
-│   └── build_sft_pack.py     ← verified + community → data/train/sft.jsonl
+│   ├── build_sft_pack.py     ← verified + community → data/train/sft.jsonl
+│   ├── harvest_reviews.py    ← gold critic index (Cacoward catalog + idgames)
+│   └── eval_level.py         ← layered eval model for generated layouts
 ├── tests/
 │   ├── test_build.py
 │   ├── test_hull_gate.py
-│   └── test_scorer.py
+│   ├── test_scorer.py
+│   ├── test_train_sft.py
+│   └── test_eval_model.py
 └── docs/
     └── plan_directions.md    ← plan: IR, gate, metrics, repair loop, diversity
 ```
@@ -119,14 +123,16 @@ doom-level-agent/
 | VLM critic / GZDoom capture | **stub** | |
 | Proposal PDF | **revised** | Verified-generation framing, RQ1–RQ3, Riedl / Rocktäschel grounding |
 | Plan directions | **done** | `docs/plan_directions.md` |
-| Layered metrics report | **planned** | playable / trajectory / design → headline (see plan) |
+| Layered metrics report | **v0** | `scripts/eval_level.py` — playable / trajectory / design / community → headline |
 | Training pack | **v0** | Verified layout SFT + idgames comment critic; `data/train/` |
+| Eval critic (gold) | **v0** | Cacoward/Wadazine/idgames holdout cards; gold-kNN (+ optional Ollama) |
 | Mid report + talk | **in progress** | Due Oct 19 (`mid-presentation.md`) |
 | Human eval protocol | **planned** | Final term; annotations already pluggable |
 | GitHub remote | **this repo** | |
 
 **Changelog (newest first)**
 
+- *Eval model:* harvest Cacoward catalogs + gold critic cards (holdout); layered scorer `playable / trajectory / design / community` via `scripts/eval_level.py`. Brine and nuclear **pass** (~3.8/5); proto maps stay weak. Optional `--ollama`. Gold stays out of SFT.
 - *Training pack:* hull-gated layouts + corpus cards → brief/layout/repair JSONL; idgames reviews (fixtures, live scrape when unblocked) → critic SFT and `community_lessons.json` injected into Stage 2. See `data/train/README.md`.
 - *Proposal + plan:* reframed proposal around a critical-path IR, verified compiler, layered metrics, and verifier-guided repair (RQ1–RQ3), grounded in Riedl (plot graphs, islands and bridges) and Rocktäschel (novel-but-learnable, self-improvement loops). Added `docs/plan_directions.md` and mid-presentation requirements.
 - *Hull gate (required):* `pipeline.hull_gate` + `scripts/hull_audit.py` — overlaps, PROP_ON_PORTAL_MIDLINE, portal punch/lifts, PROP_VOID, r=16 walkability BFS spawn→exit. `stage3_build` **refuses to emit a WAD** on failure; scorer overall collapses to 0. Validator flags closet/room overlaps early. Stage 2 prompts bias landmark≥64–96u off portal mids and soft early combat.
@@ -232,6 +238,8 @@ Verified layouts plus idgames comments. Details: [`data/train/README.md`](data/t
 ```bash
 python scripts/scrape_idgames.py
 python scripts/build_sft_pack.py
+python scripts/harvest_reviews.py
+python scripts/eval_level.py --all
 ```
 
 ## Layout JSON (v0)
