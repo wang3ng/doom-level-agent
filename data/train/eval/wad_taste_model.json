@@ -78,11 +78,11 @@
         1.0
       ],
       "taste": {
-        "fun": 3.375,
-        "intrigue": 3.35,
-        "story": 3.55,
-        "design": 3.7,
-        "art": 3.475
+        "fun": 3.087,
+        "intrigue": 3.098,
+        "story": 3.023,
+        "design": 3.2,
+        "art": 3.083
       },
       "tags": [
         "key",
@@ -122,11 +122,11 @@
         1.0
       ],
       "taste": {
-        "fun": 3.55,
-        "intrigue": 3.2,
-        "story": 3.6,
-        "design": 3.6,
-        "art": 3.6
+        "fun": 3.229,
+        "intrigue": 3.237,
+        "story": 3.387,
+        "design": 3.324,
+        "art": 3.46
       },
       "tags": [
         "key",
@@ -168,15 +168,16 @@
         1.0
       ],
       "taste": {
-        "fun": 3.0,
-        "intrigue": 2.3,
-        "story": 2.4,
-        "design": 1.8,
-        "art": 2.5
+        "fun": 2.318,
+        "intrigue": 2.03,
+        "story": 2.481,
+        "design": 1.687,
+        "art": 2.19
       },
       "tags": [
         "weapon",
-        "compact"
+        "compact",
+        "straightforward"
       ]
     },
     {
@@ -207,11 +208,11 @@
         1.0
       ],
       "taste": {
-        "fun": 3.92,
-        "intrigue": 3.935,
-        "story": 3.55,
-        "design": 4.01,
-        "art": 3.55
+        "fun": 4.373,
+        "intrigue": 4.5,
+        "story": 4.2,
+        "design": 4.65,
+        "art": 4.3
       },
       "tags": [
         "key",
@@ -225,7 +226,9 @@
         "slaughter",
         "weapon",
         "height",
-        "hub"
+        "hub",
+        "full",
+        "complete"
       ]
     },
     {
@@ -256,11 +259,11 @@
         1.0
       ],
       "taste": {
-        "fun": 3.995,
-        "intrigue": 3.935,
-        "story": 3.55,
-        "design": 4.01,
-        "art": 3.55
+        "fun": 4.373,
+        "intrigue": 4.5,
+        "story": 4.2,
+        "design": 4.65,
+        "art": 4.3
       },
       "tags": [
         "key",
@@ -274,7 +277,9 @@
         "slaughter",
         "weapon",
         "height",
-        "hub"
+        "hub",
+        "full",
+        "complete"
       ]
     }
   ]

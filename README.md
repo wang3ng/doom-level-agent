@@ -128,13 +128,14 @@ doom-level-agent/
 | Layered metrics report | **v0** | `scripts/eval_level.py` — playable / trajectory / design / community → headline |
 | Training pack | **v0** | Verified layout SFT + idgames comment critic; `data/train/` |
 | Eval critic (gold) | **v0** | Cacoward/Wadazine/idgames holdout cards; gold-kNN (+ optional Ollama) |
-| WAD taste critic | **v0** | Any `.wad`: fun / intrigue / story / design / art — Qwen on william, comments+kNN offline |
+| WAD taste critic | **v0** | Full WADs score high 4s; our short maps stay weak. Fun/intrigue/story/design/art. Qwen on william, comments+kNN offline |
 | Mid report + talk | **in progress** | Due Oct 19 (`mid-presentation.md`) |
 | Human eval protocol | **planned** | Final term; annotations already pluggable |
 | GitHub remote | **this repo** | |
 
 **Changelog (newest first)**
 
+- *Fullness:* complete WADs (size, combat, art, path) score high 4s — Project1/William **4.46 pass**. Short generated maps stay weak: brine **3.00 weak**, nuclear **3.17 weak**, proto **2.34 fail**. Community comments cannot inflate a stub, and cannot drag a finished map below its geometry floor.
 - *Community harvest:* Cacoward / Wadazine / idgames / Doomworld comments in `data/train/community/reviews.json` train the WAD taste critic. Neighbors need tag overlap ≥ 0.12 so weak word-bag hits cannot steal another map's notes.
 - *WAD taste critic:* score any classic or UDMF `.wad` on **fun, intrigue, story, design, art**. On william, Qwen (Ollama) reads the WAD + nearest player comments; otherwise comments + geometry kNN. Gold stays layout-SFT holdout.
 - *Eval model:* harvest Cacoward catalogs + gold critic cards (holdout); layered scorer `playable / trajectory / design / community` via `scripts/eval_level.py`. Brine and nuclear **pass** (~3.8/5); proto maps stay weak. Optional `--ollama`. Gold stays out of SFT.

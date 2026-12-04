@@ -16,6 +16,7 @@ from critic.taste import (
     overall_taste,
     pillars_to_taste,
     taste_from_text,
+    wad_completeness,
     wad_taste_heuristics,
 )
 from critic.wad_eval import ollama_wad_taste
@@ -111,6 +112,7 @@ def labeled_wad_example(
     root = root or ROOT
     feats = extract_wad_features(wad)
     heur = wad_taste_heuristics(feats)
+    fullness = wad_completeness(feats)["score"]
     card = load_card_for_wad(wad, root)
     card_taste = taste_from_card(card) if card else None
     neighbors = nearest_taste(feats, bank=comment_bank())
@@ -121,10 +123,16 @@ def labeled_wad_example(
         except Exception:  # noqa: BLE001
             llm = None
     if card_taste and any((card_taste[d].get("score") is not None) for d in TASTE):
-        taste = blend_taste(heur, neighbors, model_taste=card_taste, llm_taste=llm)
+        taste = blend_taste(
+            heur,
+            neighbors,
+            model_taste=card_taste,
+            llm_taste=llm,
+            completeness=fullness,
+        )
         source = "card+comments+qwen" if llm else "card+comments"
     else:
-        taste = blend_taste(heur, neighbors, llm_taste=llm)
+        taste = blend_taste(heur, neighbors, llm_taste=llm, completeness=fullness)
         source = "comments+qwen" if llm else "comments+heuristic"
     return {
         "id": f"wad:{wad.stem}",

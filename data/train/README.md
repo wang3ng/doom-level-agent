@@ -73,6 +73,8 @@ python tests/test_wad_eval.py
 
 Neighbors need **tag overlap ≥ 0.12** before their scores blend — a 0.06 word-bag hit no longer pastes Osterity notes onto unrelated maps.
 
+**Full vs straightforward:** completeness (size, combat, population, art, path) decides how high a WAD can score. A finished 70-sector map with dozens of monsters can reach the high 4s (Project1 / William **4.46 pass**). A short hub-and-exit layout stays weak even if it has a key (brine **3.00 weak**, proto **2.34 fail**). Community praise cannot inflate a stub, and cannot drag a full map below its geometry floor.
+
 Chat schema (one JSON object per line):
 
 ```json

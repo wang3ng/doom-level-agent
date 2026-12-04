@@ -244,6 +244,10 @@ def _tags_from_feats(f: dict[str, Any]) -> list[str]:
         tags.append("hub")
     if (f.get("n_sectors") or 0) <= 6:
         tags.append("compact")
+    if (f.get("n_sectors") or 0) >= 40 and (f.get("n_monsters") or 0) >= 20:
+        tags += ["full", "complete"]
+    elif (f.get("n_sectors") or 0) <= 12:
+        tags.append("straightforward")
     return tags
 
 

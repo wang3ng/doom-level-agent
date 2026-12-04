@@ -2,31 +2,47 @@
   "wad": "/workspace/data/maps/nuclear_plant_v0.wad",
   "map": "MAP01",
   "kind": "udmf",
-  "verdict": "pass",
-  "headline": 3.508,
+  "verdict": "weak",
+  "headline": 3.172,
+  "completeness": {
+    "score": 0.458,
+    "label": "straightforward",
+    "checks": {
+      "size": 0.36,
+      "population": 0.211,
+      "combat": 0.375,
+      "art": 1.0,
+      "path": 0.2,
+      "shape": 1.0,
+      "finishable": 1.0,
+      "progression": 1.0
+    },
+    "finishable": true,
+    "progression": 1.0
+  },
   "taste": {
     "fun": {
-      "score": 3.55,
-      "notes": "9 monsters, 1 weapons, path 0",
+      "score": 3.103,
+      "notes": "9 monsters, 1 weapons, path 0 (straightforward)",
       "method": "heuristic+knn"
     },
     "intrigue": {
-      "score": 3.2,
+      "score": 3.109,
       "notes": "1 keys, 0 secrets, 0 locks",
       "method": "heuristic+knn"
     },
     "story": {
-      "score": 3.6,
+      "score": 3.223,
       "notes": "14 wall textures, height span 176",
       "method": "heuristic+knn"
     },
     "design": {
-      "score": 3.6,
+      "score": 3.175,
       "notes": "18 sectors, two-sided 0.34, exit=True",
       "method": "heuristic+knn"
     },
     "art": {
-      "score": 3.6,
+      "score": 3.279,
       "notes": "14 walls / 10 flats, light span 191",
       "method": "heuristic+knn"
     }
@@ -100,32 +116,32 @@
   "lessons": [],
   "wad_knn": {
     "fun": {
-      "score": 3.55,
+      "score": 3.229,
       "notes": "near nuclear_plant_v0",
       "method": "wad-knn"
     },
     "intrigue": {
-      "score": 3.2,
+      "score": 3.237,
       "notes": "near nuclear_plant_v0",
       "method": "wad-knn"
     },
     "story": {
-      "score": 3.6,
+      "score": 3.387,
       "notes": "near nuclear_plant_v0",
       "method": "wad-knn"
     },
     "design": {
-      "score": 3.6,
+      "score": 3.324,
       "notes": "near nuclear_plant_v0",
       "method": "wad-knn"
     },
     "art": {
-      "score": 3.6,
+      "score": 3.46,
       "notes": "near nuclear_plant_v0",
       "method": "wad-knn"
     }
   },
   "qwen": null,
   "ollama_error": null,
-  "text": "WAD taste MAP01: headline 3.508/5  verdict=pass  (comments+wad)\n  fun=3.55  intrigue=3.2  story=3.6  design=3.6  art=3.6\n\n  geometry: 18 sectors, 9 monsters, 1 keys, 14 wall textures, kind=udmf\n\nNearest player comments / gold critics:\n  - Ancient Aliens (doomworld) sim=0.1181\n    Just as visually striking as Valiant, gameplay amazing. Neon aesthetics, punchy running-and-gunning, weird settings. Music has wonderful texture.\n  - Valiant (doomworld) sim=0.1154\n    Excellent. Gameplay changes give identity. Visuals polished. Super chaingun is a joy. Suicide bombers teleporting on top of you are a grievance.\n  - Simulacrum (cacowards) sim=0.1136\n    Each map establishes a striking color identity and keeps it. Engaging challenges, polished gameplay, jaw-dropping set pieces. Two authors complement open exploration with tight enc\n  - Valiant (doomworld) sim=0.1117\n    Consistent quality. Maps always have something new. Monster and item placement is masterful. Visuals great. Map 31 was the most fun I've had in Doom single player. Blast on UV.\n"
+  "text": "WAD taste MAP01: headline 3.172/5  verdict=weak  (comments+wad)\n  fun=3.103  intrigue=3.109  story=3.223  design=3.175  art=3.279\n\n  geometry: 18 sectors, 9 monsters, 1 keys, 14 wall textures, kind=udmf\n  completeness: 0.458 (straightforward)  full maps score high; straightforward stubs stay low\n\nNearest player comments / gold critics:\n  - Ancient Aliens (doomworld) sim=0.1181\n    Just as visually striking as Valiant, gameplay amazing. Neon aesthetics, punchy running-and-gunning, weird settings. Music has wonderful texture.\n  - Valiant (doomworld) sim=0.1154\n    Excellent. Gameplay changes give identity. Visuals polished. Super chaingun is a joy. Suicide bombers teleporting on top of you are a grievance.\n  - Simulacrum (cacowards) sim=0.1136\n    Each map establishes a striking color identity and keeps it. Engaging challenges, polished gameplay, jaw-dropping set pieces. Two authors complement open exploration with tight enc\n  - Valiant (doomworld) sim=0.1117\n    Consistent quality. Maps always have something new. Monster and item placement is masterful. Visuals great. Map 31 was the most fun I've had in Doom single player. Blast on UV.\n"
 }

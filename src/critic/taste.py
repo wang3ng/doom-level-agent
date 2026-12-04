@@ -178,8 +178,84 @@ def taste_from_text(text: str, *, vote: float | None = None) -> dict[str, dict[s
     return out
 
 
+def wad_completeness(feats: dict[str, Any]) -> dict[str, Any]:
+    """How finished a WAD is — full maps score high; short hub-and-exit maps do not.
+
+    Size, combat, population, art variety, and a real path matter more than
+    merely having a key and an exit (our generated maps already have those).
+    """
+    n_sec = int(feats.get("n_sectors") or 0)
+    n_things = int(feats.get("n_things") or 0)
+    n_mon = int(feats.get("n_monsters") or 0)
+    n_wep = int(feats.get("n_weapons") or 0)
+    n_keys = int(feats.get("n_keys") or 0)
+    walls = int(feats.get("n_unique_walls") or 0)
+    flats = int(feats.get("n_unique_flats") or 0)
+    light_span = float(feats.get("light_span") or 0)
+    height = float(feats.get("height_span") or 0)
+    two = float(feats.get("two_sided_frac") or 0)
+    path_len = int(feats.get("path_length") or 0)
+    reached = float(feats.get("reached_exit") or 0)
+    n_exits = int(feats.get("n_exits") or 0)
+
+    size = min(1.0, n_sec / 50.0)
+    pop = min(1.0, n_things / 90.0)
+    combat = min(1.0, n_mon / 28.0) * 0.7 + min(1.0, n_wep / 2.0) * 0.3
+    art = min(1.0, walls / 12.0) * 0.45 + min(1.0, flats / 8.0) * 0.2 + min(
+        1.0, light_span / 90.0
+    ) * 0.2 + min(1.0, height / 96.0) * 0.15
+    if path_len > 0:
+        path = min(1.0, path_len / 8.0)
+    else:
+        path = 0.45 if n_sec >= 20 else 0.2 if n_sec >= 10 else 0.08
+    shape = min(1.0, two / 0.32) if two else 0.0
+    finish = 1.0 if reached or n_exits else 0.0
+    progression = 1.0 if n_keys and (finish or n_sec >= 20) else (0.45 if n_keys or n_exits else 0.0)
+
+    checks = {
+        "size": round(size, 3),
+        "population": round(pop, 3),
+        "combat": round(combat, 3),
+        "art": round(art, 3),
+        "path": round(path, 3),
+        "shape": round(shape, 3),
+        "finishable": round(finish, 3),
+        "progression": round(progression, 3),
+    }
+    # Fullness is the "complete level" signal — not just exit+key.
+    score = (
+        0.34 * size
+        + 0.24 * combat
+        + 0.14 * pop
+        + 0.14 * art
+        + 0.08 * path
+        + 0.06 * shape
+    )
+    if score >= 0.70:
+        label = "full"
+    elif score >= 0.50:
+        label = "complete"
+    elif score >= 0.30:
+        label = "straightforward"
+    else:
+        label = "stub"
+    return {
+        "score": round(_clamp(score, 0.0, 1.0), 3),
+        "label": label,
+        "checks": checks,
+        "finishable": bool(finish),
+        "progression": round(progression, 3),
+    }
+
+
+def _scale_by_fullness(score: float, fullness: float, *, floor: float = 2.7) -> float:
+    """Teacher scores only lift as far as the WAD is a full level."""
+    t = 0.12 + 0.88 * max(0.0, min(1.0, fullness))
+    return floor + (float(score) - floor) * t
+
+
 def wad_taste_heuristics(feats: dict[str, Any]) -> dict[str, dict[str, Any]]:
-    """Geometry-only taste prior. Caps below Cacoward so comments can lift."""
+    """Geometry prior. Full finished maps can reach ~4.8; stubs stay ~2.5–3.2."""
     n_sec = int(feats.get("n_sectors") or 0)
     n_mon = int(feats.get("n_monsters") or 0)
     n_wep = int(feats.get("n_weapons") or 0)
@@ -194,46 +270,41 @@ def wad_taste_heuristics(feats: dict[str, Any]) -> dict[str, dict[str, Any]]:
     branch = float(feats.get("avg_branching") or 0)
     reached = float(feats.get("reached_exit") or 0)
     locks = int(feats.get("n_locked_specials") or feats.get("n_locks_path") or 0)
+    full = wad_completeness(feats)
+    fullness = full["score"]
+    cap = 2.6 + 2.4 * fullness  # stub ~2.6, full map 5.0
 
-    fun = 2.4
-    fun += 0.55 if n_mon >= 8 else (0.25 if n_mon >= 3 else -0.6)
-    fun += 0.35 if n_wep >= 1 else -0.25
-    fun += 0.25 if path_len >= 6 or n_sec >= 12 else 0.0
-    fun -= 0.35 if n_sec <= 4 else 0.0
+    fun = 2.2 + 1.7 * fullness
+    fun += 0.25 if n_wep >= 1 else -0.3
+    fun += 0.2 if n_mon >= 20 else 0.0
+    fun -= 0.45 if n_sec <= 6 else 0.0
 
-    intrigue = 2.3
-    intrigue += 0.7 if n_keys else 0.0
-    intrigue += 0.35 if locks else 0.0
-    intrigue += 0.45 if n_sec_secret else 0.0
-    intrigue += 0.3 if branch >= 2 else 0.0
-    intrigue += 0.2 if n_sec >= 16 else 0.0
-    intrigue -= 0.4 if n_sec <= 4 and not n_keys else 0.0
+    intrigue = 2.1 + 1.5 * fullness
+    intrigue += 0.45 if n_keys else 0.0
+    intrigue += 0.25 if locks else 0.0
+    intrigue += 0.3 if n_sec_secret else 0.0
+    intrigue += 0.2 if branch >= 2 else 0.0
+    intrigue -= 0.35 if n_sec <= 6 else 0.0
 
-    story = 2.4
-    story += 0.45 if walls >= 6 else 0.0
-    story += 0.35 if height >= 48 else 0.0
-    story += 0.25 if light_span >= 80 else 0.0
-    story += 0.2 if n_keys and n_sec >= 8 else 0.0
+    story = 2.2 + 1.5 * fullness
+    story += 0.3 if walls >= 8 else 0.0
+    story += 0.2 if height >= 64 else 0.0
 
-    design = 2.5
-    if 8 <= n_sec <= 48:
-        design += 0.5
-    elif n_sec >= 6:
-        design += 0.2
-    else:
-        design -= 0.4
-    design += 0.35 if two >= 0.25 else 0.0
-    design += 0.4 if reached else -0.3
-    design += 0.25 if branch >= 1.5 else 0.0
+    design = 2.1 + 1.8 * fullness
+    if n_sec >= 40:
+        design += 0.35
+    elif n_sec <= 6:
+        design -= 0.5
+    design += 0.2 if two >= 0.28 else 0.0
+    design += 0.2 if reached else -0.25
 
-    art = 2.3
-    art += 0.5 if walls >= 8 else (0.2 if walls >= 4 else -0.3)
-    art += 0.35 if flats >= 4 else 0.0
-    art += 0.4 if light_span >= 80 else (0.15 if light_span >= 40 else 0.0)
-    art += 0.2 if height >= 64 else 0.0
+    art = 2.15 + 1.55 * fullness
+    art += 0.25 if walls >= 10 else (-0.25 if walls <= 2 else 0.0)
+    art += 0.2 if light_span >= 80 else 0.0
+    art += 0.15 if flats >= 6 else 0.0
 
     notes = {
-        "fun": f"{n_mon} monsters, {n_wep} weapons, path {path_len}",
+        "fun": f"{n_mon} monsters, {n_wep} weapons, path {path_len} ({full['label']})",
         "intrigue": f"{n_keys} keys, {n_sec_secret} secrets, {locks} locks",
         "story": f"{walls} wall textures, height span {height:.0f}",
         "design": f"{n_sec} sectors, two-sided {two:.2f}, exit={bool(reached)}",
@@ -248,7 +319,7 @@ def wad_taste_heuristics(feats: dict[str, Any]) -> dict[str, dict[str, Any]]:
     }
     return {
         dim: {
-            "score": round(_clamp(scores[dim], 1.0, 3.6), 3),
+            "score": round(_clamp(scores[dim], 1.0, cap), 3),
             "notes": notes[dim],
             "method": "wad-heuristic",
         }
@@ -429,6 +500,7 @@ def blend_taste(
     *,
     model_taste: dict[str, dict[str, Any]] | None = None,
     llm_taste: dict[str, dict[str, Any]] | None = None,
+    completeness: float | None = None,
 ) -> dict[str, dict[str, Any]]:
     out: dict[str, dict[str, Any]] = {}
     for dim in TASTE:
@@ -449,6 +521,21 @@ def blend_taste(
             gscore = None
         mscore = _cell_score(model_taste, dim)
         lscore = _cell_score(llm_taste, dim)
+        fullness = 0.55 if completeness is None else float(completeness)
+        if gscore is not None:
+            gscore = _scale_by_fullness(gscore, fullness)
+        if mscore is not None:
+            mscore = _scale_by_fullness(mscore, fullness)
+        if lscore is not None:
+            lscore = _scale_by_fullness(lscore, fullness)
+        # A full finished WAD's geometry is a floor: comments may lift, not drag.
+        if fullness >= 0.70:
+            if gscore is not None:
+                gscore = max(gscore, h)
+            if mscore is not None:
+                mscore = max(mscore, h)
+            if lscore is not None:
+                lscore = max(lscore, h)
         if lscore is not None and (llm_taste or {}).get(dim, {}).get("notes"):
             notes = str(llm_taste[dim]["notes"])[:180]
         parts: list[tuple[float, float, str]] = []

@@ -2,31 +2,47 @@
   "wad": "/workspace/data/maps/proto_techbase_v1.wad",
   "map": "MAP01",
   "kind": "udmf",
-  "verdict": "weak",
-  "headline": 2.43,
+  "verdict": "fail",
+  "headline": 2.336,
+  "completeness": {
+    "score": 0.187,
+    "label": "stub",
+    "checks": {
+      "size": 0.1,
+      "population": 0.1,
+      "combat": 0.225,
+      "art": 0.336,
+      "path": 0.08,
+      "shape": 0.522,
+      "finishable": 0.0,
+      "progression": 0.0
+    },
+    "finishable": false,
+    "progression": 0.0
+  },
   "taste": {
     "fun": {
-      "score": 3.0,
-      "notes": "3 monsters, 1 weapons, path 0",
+      "score": 2.455,
+      "notes": "3 monsters, 1 weapons, path 0 (stub)",
       "method": "heuristic+knn"
     },
     "intrigue": {
-      "score": 2.3,
+      "score": 2.27,
       "notes": "0 keys, 0 secrets, 0 locks",
       "method": "heuristic+knn"
     },
     "story": {
-      "score": 2.4,
+      "score": 2.559,
       "notes": "1 wall textures, height span 40",
       "method": "heuristic+knn"
     },
     "design": {
-      "score": 1.8,
+      "score": 2.049,
       "notes": "5 sectors, two-sided 0.17, exit=False",
       "method": "heuristic+knn"
     },
     "art": {
-      "score": 2.5,
+      "score": 2.372,
       "notes": "1 walls / 5 flats, light span 50",
       "method": "heuristic+knn"
     }
@@ -57,7 +73,8 @@
     "path_length": 0,
     "tags": [
       "weapon",
-      "compact"
+      "compact",
+      "straightforward"
     ]
   },
   "nearest_comments": [
@@ -65,60 +82,60 @@
       "id": "forum_sleepwalking_steph",
       "title": "Sleepwalking",
       "source": "doomworld",
-      "similarity": 0.1097,
+      "similarity": 0.0959,
       "excerpt": "Incredible atmosphere and architecture, excellent non-linear design that's a blast to romp through. Weapons feel great. A+."
     },
     {
       "id": "caco24_pirate_doom2",
       "title": "Pirate Doom II",
       "source": "cacowards",
-      "similarity": 0.1062,
+      "similarity": 0.0926,
       "excerpt": "Bite-sized maps full of character, not long hauls. Varied and a quick gallivant; bigger is not the point. Substantial and well-rounded."
     },
     {
       "id": "forum_claustrophobia_maze",
       "title": "Claustrophobia 1024",
       "source": "doomworld",
-      "similarity": 0.1062,
+      "similarity": 0.0926,
       "excerpt": "The boring maze, and then archviles resurrect everything they can. Cramped 1024 layouts can feel like a chore when the idea is only tightness."
     },
     {
       "id": "forum_valiant_whwilou",
       "title": "Valiant",
       "source": "doomworld",
-      "similarity": 0.1057,
+      "similarity": 0.0922,
       "excerpt": "Excellent. Gameplay changes give identity. Visuals polished. Super chaingun is a joy. Suicide bombers teleporting on top of you are a grievance."
     }
   ],
   "lessons": [],
   "wad_knn": {
     "fun": {
-      "score": 3.0,
+      "score": 2.318,
       "notes": "near proto_techbase_v1",
       "method": "wad-knn"
     },
     "intrigue": {
-      "score": 2.3,
+      "score": 2.03,
       "notes": "near proto_techbase_v1",
       "method": "wad-knn"
     },
     "story": {
-      "score": 2.4,
+      "score": 2.481,
       "notes": "near proto_techbase_v1",
       "method": "wad-knn"
     },
     "design": {
-      "score": 1.8,
+      "score": 1.687,
       "notes": "near proto_techbase_v1",
       "method": "wad-knn"
     },
     "art": {
-      "score": 2.5,
+      "score": 2.19,
       "notes": "near proto_techbase_v1",
       "method": "wad-knn"
     }
   },
   "qwen": null,
   "ollama_error": null,
-  "text": "WAD taste MAP01: headline 2.43/5  verdict=weak  (comments+wad)\n  fun=3.0  intrigue=2.3  story=2.4  design=1.8  art=2.5\n\n  geometry: 5 sectors, 3 monsters, 0 keys, 1 wall textures, kind=udmf\n\nNearest player comments / gold critics:\n  - Sleepwalking (doomworld) sim=0.1097\n    Incredible atmosphere and architecture, excellent non-linear design that's a blast to romp through. Weapons feel great. A+.\n  - Pirate Doom II (cacowards) sim=0.1062\n    Bite-sized maps full of character, not long hauls. Varied and a quick gallivant; bigger is not the point. Substantial and well-rounded.\n  - Claustrophobia 1024 (doomworld) sim=0.1062\n    The boring maze, and then archviles resurrect everything they can. Cramped 1024 layouts can feel like a chore when the idea is only tightness.\n  - Valiant (doomworld) sim=0.1057\n    Excellent. Gameplay changes give identity. Visuals polished. Super chaingun is a joy. Suicide bombers teleporting on top of you are a grievance.\n"
+  "text": "WAD taste MAP01: headline 2.336/5  verdict=fail  (comments+wad)\n  fun=2.455  intrigue=2.27  story=2.559  design=2.049  art=2.372\n\n  geometry: 5 sectors, 3 monsters, 0 keys, 1 wall textures, kind=udmf\n  completeness: 0.187 (stub)  full maps score high; straightforward stubs stay low\n\nNearest player comments / gold critics:\n  - Sleepwalking (doomworld) sim=0.0959\n    Incredible atmosphere and architecture, excellent non-linear design that's a blast to romp through. Weapons feel great. A+.\n  - Pirate Doom II (cacowards) sim=0.0926\n    Bite-sized maps full of character, not long hauls. Varied and a quick gallivant; bigger is not the point. Substantial and well-rounded.\n  - Claustrophobia 1024 (doomworld) sim=0.0926\n    The boring maze, and then archviles resurrect everything they can. Cramped 1024 layouts can feel like a chore when the idea is only tightness.\n  - Valiant (doomworld) sim=0.0922\n    Excellent. Gameplay changes give identity. Visuals polished. Super chaingun is a joy. Suicide bombers teleporting on top of you are a grievance.\n"
 }

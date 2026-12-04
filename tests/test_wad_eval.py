@@ -98,6 +98,28 @@ def test_evaluate_wad_project1_has_taste():
     assert report["kind"] == "classic"
 
 
+def test_full_wad_scores_high_straightforward_stays_low():
+    full = evaluate_wad(
+        ROOT / "data" / "corpus" / "wads" / "Project1.wad", use_ollama=False
+    )
+    william = evaluate_wad(
+        ROOT / "data" / "corpus" / "wads" / "William.wad", use_ollama=False
+    )
+    brine = evaluate_wad(
+        ROOT / "data" / "maps" / "brine_pump_station.wad", use_ollama=False
+    )
+    proto = evaluate_wad(
+        ROOT / "data" / "maps" / "proto_techbase_v1.wad", use_ollama=False
+    )
+    assert full["completeness"]["label"] == "full"
+    assert full["completeness"]["score"] >= 0.70
+    assert full["headline"] >= 4.4
+    assert william["headline"] >= 4.4
+    assert proto["completeness"]["label"] in {"stub", "straightforward"}
+    assert proto["headline"] < 3.3
+    assert brine["headline"] < full["headline"] - 0.4
+
+
 def test_evaluate_wad_brine_udmf():
     wad = ROOT / "data" / "maps" / "brine_pump_station.wad"
     report = evaluate_wad(wad, use_ollama=False)
@@ -152,6 +174,7 @@ if __name__ == "__main__":
     test_udmf_wad_features_brine()
     test_project1_neighbors_are_combat_not_noise()
     test_evaluate_wad_project1_has_taste()
+    test_full_wad_scores_high_straightforward_stays_low()
     test_evaluate_wad_brine_udmf()
     test_train_wad_critic_writes_model()
     test_pick_qwen_prefers_small_then_coder()

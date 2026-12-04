@@ -25,6 +25,7 @@ from critic.taste import (
     overall_taste,
     rank_taste,
     verdict_from_overall,
+    wad_completeness,
     wad_taste_heuristics,
 )
 from critic.wad_features import extract_wad_features
@@ -45,6 +46,7 @@ def evaluate_wad(
     ranked = rank_taste(feats, bank=bank)
     neighbors = nearest_taste(feats, bank=bank)
     heur = wad_taste_heuristics(feats)
+    completeness = wad_completeness(feats)
     knn = predict_wad_taste(
         feats, load_wad_model(model_path) if model_path else load_wad_model()
     )
@@ -60,7 +62,13 @@ def evaluate_wad(
         except Exception as exc:  # noqa: BLE001
             ollama_error = str(exc)
             llm = None
-    taste = blend_taste(heur, neighbors, model_taste=knn, llm_taste=llm)
+    taste = blend_taste(
+        heur,
+        neighbors,
+        model_taste=knn,
+        llm_taste=llm,
+        completeness=completeness["score"],
+    )
     if llm is not None:
         backend = f"qwen:{ollama_model}"
     elif ollama_error:
@@ -87,6 +95,7 @@ def evaluate_wad(
         "kind": feats.get("kind"),
         "verdict": verdict,
         "headline": overall,
+        "completeness": completeness,
         "taste": {dim: taste[dim] for dim in TASTE},
         "weights": HEADLINE_W,
         "backend": backend,
@@ -221,6 +230,12 @@ def format_wad_eval(report: dict[str, Any]) -> str:
         f"{feats.get('n_unique_walls')} wall textures, "
         f"kind={report.get('kind')}"
     )
+    comp = report.get("completeness") or {}
+    if comp:
+        lines.append(
+            f"  completeness: {comp.get('score')} ({comp.get('label')})  "
+            "full maps score high; straightforward stubs stay low"
+        )
     if report.get("ollama_model"):
         lines.append(f"  qwen: {report['ollama_model']}")
     lines.append("")

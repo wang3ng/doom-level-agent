@@ -3,30 +3,46 @@
   "map": "MAP01",
   "kind": "classic",
   "verdict": "pass",
-  "headline": 3.992,
+  "headline": 4.464,
+  "completeness": {
+    "score": 1.0,
+    "label": "full",
+    "checks": {
+      "size": 1.0,
+      "population": 1.0,
+      "combat": 1.0,
+      "art": 1.0,
+      "path": 1.0,
+      "shape": 1.0,
+      "finishable": 1.0,
+      "progression": 1.0
+    },
+    "finishable": true,
+    "progression": 1.0
+  },
   "taste": {
     "fun": {
-      "score": 4.173,
+      "score": 4.508,
       "notes": "Teach then peak; pistol-start forces a fair curve.",
       "method": "heuristic+comments+knn"
     },
     "intrigue": {
-      "score": 4.173,
+      "score": 4.585,
       "notes": "Weapon/encounter teaching is explicit.",
       "method": "heuristic+comments+knn"
     },
     "story": {
-      "score": 3.768,
+      "score": 4.2,
       "notes": "Five themed episodes, not a texture grab-bag.",
       "method": "heuristic+comments+knn"
     },
     "design": {
-      "score": 3.976,
+      "score": 4.65,
       "notes": "Episode landmarks; maps stay compact and readable.",
       "method": "heuristic+comments+knn"
     },
     "art": {
-      "score": 3.768,
+      "score": 4.3,
       "notes": "Episode texture families stay consistent.",
       "method": "heuristic+comments+knn"
     }
@@ -67,7 +83,9 @@
       "slaughter",
       "weapon",
       "height",
-      "hub"
+      "hub",
+      "full",
+      "complete"
     ]
   },
   "nearest_comments": [
@@ -75,28 +93,28 @@
       "id": "caco25_doghouse",
       "title": "In the Doghouse",
       "source": "cacowards",
-      "similarity": 0.1466,
+      "similarity": 0.1307,
       "excerpt": "Starts accessible then escalates to slaughter. Organic combat, ammo abundance, linear and non-linear layouts, big hubs. Humor plus a sense of author evolution. Fun if you like acti"
     },
     {
       "id": "cacoward_2015_valiant",
       "title": "Valiant",
       "source": "cacowards",
-      "similarity": 0.1355,
+      "similarity": 0.1216,
       "excerpt": "Pistol-start maps in themed episodes. Combat is the star: each map teaches a weapon or encounter pattern, then tests it. Visual identity stays consistent inside an episode so the p"
     },
     {
       "id": "caco24_squenched",
       "title": "Squenched Avacausage",
       "source": "cacowards",
-      "similarity": 0.1047,
+      "similarity": 0.0947,
       "excerpt": "Environmental storytelling on top of running and gunning. Hub-like factory with keys, then claw back down as everything resurrects. Surreal comedy between combat maps."
     },
     {
       "id": "forum_ancient_aliens",
       "title": "Ancient Aliens",
       "source": "doomworld",
-      "similarity": 0.0977,
+      "similarity": 0.0878,
       "excerpt": "Just as visually striking as Valiant, gameplay amazing. Neon aesthetics, punchy running-and-gunning, weird settings. Music has wonderful texture."
     }
   ],
@@ -107,32 +125,32 @@
   ],
   "wad_knn": {
     "fun": {
-      "score": 3.995,
+      "score": 4.373,
       "notes": "near William",
       "method": "wad-knn"
     },
     "intrigue": {
-      "score": 3.935,
+      "score": 4.5,
       "notes": "near William",
       "method": "wad-knn"
     },
     "story": {
-      "score": 3.55,
+      "score": 4.2,
       "notes": "near William",
       "method": "wad-knn"
     },
     "design": {
-      "score": 4.01,
+      "score": 4.65,
       "notes": "near William",
       "method": "wad-knn"
     },
     "art": {
-      "score": 3.55,
+      "score": 4.3,
       "notes": "near William",
       "method": "wad-knn"
     }
   },
   "qwen": null,
   "ollama_error": null,
-  "text": "WAD taste MAP01: headline 3.992/5  verdict=pass  (comments+wad)\n  fun=4.173  intrigue=4.173  story=3.768  design=3.976  art=3.768\n\n  geometry: 100 sectors, 76 monsters, 2 keys, 23 wall textures, kind=classic\n\nNearest player comments / gold critics:\n  - In the Doghouse (cacowards) sim=0.1466\n    Starts accessible then escalates to slaughter. Organic combat, ammo abundance, linear and non-linear layouts, big hubs. Humor plus a sense of author evolution. Fun if you like acti\n  - Valiant (cacowards) sim=0.1355\n    Pistol-start maps in themed episodes. Combat is the star: each map teaches a weapon or encounter pattern, then tests it. Visual identity stays consistent inside an episode so the p\n  - Squenched Avacausage (cacowards) sim=0.1047\n    Environmental storytelling on top of running and gunning. Hub-like factory with keys, then claw back down as everything resurrects. Surreal comedy between combat maps.\n  - Ancient Aliens (doomworld) sim=0.0977\n    Just as visually striking as Valiant, gameplay amazing. Neon aesthetics, punchy running-and-gunning, weird settings. Music has wonderful texture.\n\nLessons:\n  - Keep: Starts accessible then escalates to slaughter.\n  - Give the shotgun before the first real fight.\n  - Keep one visual family per episode or hub wing.\n"
+  "text": "WAD taste MAP01: headline 4.464/5  verdict=pass  (comments+wad)\n  fun=4.508  intrigue=4.585  story=4.2  design=4.65  art=4.3\n\n  geometry: 100 sectors, 76 monsters, 2 keys, 23 wall textures, kind=classic\n  completeness: 1.0 (full)  full maps score high; straightforward stubs stay low\n\nNearest player comments / gold critics:\n  - In the Doghouse (cacowards) sim=0.1307\n    Starts accessible then escalates to slaughter. Organic combat, ammo abundance, linear and non-linear layouts, big hubs. Humor plus a sense of author evolution. Fun if you like acti\n  - Valiant (cacowards) sim=0.1216\n    Pistol-start maps in themed episodes. Combat is the star: each map teaches a weapon or encounter pattern, then tests it. Visual identity stays consistent inside an episode so the p\n  - Squenched Avacausage (cacowards) sim=0.0947\n    Environmental storytelling on top of running and gunning. Hub-like factory with keys, then claw back down as everything resurrects. Surreal comedy between combat maps.\n  - Ancient Aliens (doomworld) sim=0.0878\n    Just as visually striking as Valiant, gameplay amazing. Neon aesthetics, punchy running-and-gunning, weird settings. Music has wonderful texture.\n\nLessons:\n  - Keep: Starts accessible then escalates to slaughter.\n  - Give the shotgun before the first real fight.\n  - Keep one visual family per episode or hub wing.\n"
 }
