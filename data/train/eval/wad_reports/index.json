@@ -43,27 +43,27 @@
     {
       "wad": "Project1",
       "kind": "classic",
-      "headline": 4.464,
+      "headline": 4.476,
       "verdict": "pass",
       "taste": {
-        "fun": 4.508,
+        "fun": 4.538,
         "intrigue": 4.585,
         "story": 4.2,
-        "design": 4.65,
+        "design": 4.67,
         "art": 4.3
       }
     },
     {
       "wad": "William",
       "kind": "classic",
-      "headline": 4.464,
+      "headline": 4.481,
       "verdict": "pass",
       "taste": {
-        "fun": 4.508,
-        "intrigue": 4.585,
-        "story": 4.2,
+        "fun": 4.503,
+        "intrigue": 4.623,
+        "story": 4.245,
         "design": 4.65,
-        "art": 4.3
+        "art": 4.32
       }
     }
   ]

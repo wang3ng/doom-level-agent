@@ -1,0 +1,115 @@
+{
+  "pairwise": {
+    "headlines": {
+      "Project1": 4.476,
+      "William": 4.481,
+      "brine_pump_station": 2.996,
+      "nuclear_plant_v0": 3.172,
+      "proto_techbase_v1": 2.336
+    },
+    "pairs": [
+      {
+        "left": "Project1",
+        "right": "proto_techbase_v1",
+        "left_headline": 4.476,
+        "right_headline": 2.336,
+        "ok": true
+      },
+      {
+        "left": "Project1",
+        "right": "brine_pump_station",
+        "left_headline": 4.476,
+        "right_headline": 2.996,
+        "ok": true
+      },
+      {
+        "left": "William",
+        "right": "proto_techbase_v1",
+        "left_headline": 4.481,
+        "right_headline": 2.336,
+        "ok": true
+      },
+      {
+        "left": "William",
+        "right": "brine_pump_station",
+        "left_headline": 4.481,
+        "right_headline": 2.996,
+        "ok": true
+      },
+      {
+        "left": "nuclear_plant_v0",
+        "right": "proto_techbase_v1",
+        "left_headline": 3.172,
+        "right_headline": 2.336,
+        "ok": true
+      },
+      {
+        "left": "Project1",
+        "right": "nuclear_plant_v0",
+        "left_headline": 4.476,
+        "right_headline": 3.172,
+        "ok": true
+      }
+    ],
+    "accuracy": 1.0,
+    "n": 6,
+    "wins": 6
+  },
+  "gold": {
+    "n": 8,
+    "spearman": 0.722,
+    "rows": [
+      {
+        "title": "Osterity",
+        "gold": 4.5,
+        "teacher": 3.7
+      },
+      {
+        "title": "Valiant",
+        "gold": 4.4,
+        "teacher": 4.05
+      },
+      {
+        "title": "Going Down",
+        "gold": 4.3,
+        "teacher": 3.7
+      },
+      {
+        "title": "Nuclear Plant (E1M2 homage notes)",
+        "gold": 4.6,
+        "teacher": 4.05
+      },
+      {
+        "title": "Derceto",
+        "gold": 2.4,
+        "teacher": 2.0
+      },
+      {
+        "title": "Trouble on Titan",
+        "gold": 2.4,
+        "teacher": 2.0
+      },
+      {
+        "title": "dickie02",
+        "gold": 3.1,
+        "teacher": 3.7
+      },
+      {
+        "title": "Wadazine Master Recommendation pattern",
+        "gold": 3.9,
+        "teacher": 4.05
+      }
+    ]
+  },
+  "project1_headline": 4.476,
+  "gates": {
+    "pairwise_ge_90": true,
+    "generated_below_3_3": true,
+    "full_at_least_4_3": true,
+    "gold_spearman_ge_0_6": true,
+    "proto_feedback_grounded": true,
+    "brine_feedback_grounded": true,
+    "proto_not_osterity": true
+  },
+  "pass": true
+}

@@ -11,10 +11,13 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from critic.taste import (  # noqa: E402
     TASTE,
+    apply_vote_fallback,
     load_taste_bank,
     overall_taste,
     pillars_to_taste,
     taste_from_text,
+    taste_has_score,
+    verdict_from_overall,
 )
 from critic.ollama_client import parse_ollama_json, pick_critic_model  # noqa: E402
 from critic.wad_eval import evaluate_wad  # noqa: E402
@@ -158,6 +161,76 @@ def test_pick_qwen_prefers_small_then_coder():
     assert parsed["taste"]["fun"]["score"] == 4
 
 
+def test_vote_fallback_praise_is_not_fail():
+    empty = {dim: {"score": None, "notes": ""} for dim in TASTE}
+    filled = apply_vote_fallback(
+        empty,
+        vote=5,
+        text="Bite-sized maps full of character, not long hauls.",
+    )
+    assert taste_has_score(filled)
+    assert overall_taste(filled) >= 3.5
+    assert verdict_from_overall(overall_taste(filled)) == "pass"
+
+
+def test_feedback_cites_this_map_not_analog():
+    proto = evaluate_wad(
+        ROOT / "data" / "maps" / "proto_techbase_v1.wad", use_ollama=False
+    )
+    brine = evaluate_wad(
+        ROOT / "data" / "maps" / "brine_pump_station.wad", use_ollama=False
+    )
+    full = evaluate_wad(
+        ROOT / "data" / "corpus" / "wads" / "Project1.wad", use_ollama=False
+    )
+    assert proto["feedback"]
+    blob = json.dumps(proto["feedback"]).lower()
+    assert "osterity" not in blob
+    assert "labyrinth" not in blob
+    assert "sector" in blob or str(proto["features"]["n_sectors"]) in blob
+    assert "monster" in blob or str(proto["features"]["n_monsters"]) in blob
+    brine_blob = json.dumps(brine["feedback"]).lower()
+    assert "combat" in brine_blob or "monster" in brine_blob
+    assert "wing" in brine_blob or "hub" in brine_blob
+    assert full["lessons"]
+    assert all("bleh" not in x.lower() for x in proto["lessons"])
+    assert "fun" in proto["text"] and "fix:" in proto["text"]
+
+
+def test_project1_william_training_labels_differ():
+    from train.wad_critic import labeled_wad_example
+
+    p = labeled_wad_example(ROOT / "data" / "corpus" / "wads" / "Project1.wad")
+    w = labeled_wad_example(ROOT / "data" / "corpus" / "wads" / "William.wad")
+    diffs = [
+        dim
+        for dim in TASTE
+        if abs(p["taste"][dim]["score"] - w["taste"][dim]["score"]) >= 0.08
+    ]
+    assert len(diffs) >= 2
+    assert p["taste"]["fun"]["score"] != w["taste"]["fun"]["score"]
+    assert "military" in p["taste"]["fun"]["notes"].lower() or "spine" in p["taste"]["fun"]["notes"].lower()
+    assert "key" in w["taste"]["intrigue"]["notes"].lower() or "castle" in w["taste"]["story"]["notes"].lower()
+
+
+def test_hollow_clones_expand_knn():
+    records, model = build_taste_pack(root=ROOT, use_ollama=False)
+    ids = " ".join(r.id for r in records)
+    assert "synth:" in ids
+    assert "hollow_combat" in ids
+    assert model["n"] >= 8
+    assert "cacoward" not in ids
+    praise = [
+        json.loads(r.messages[-1]["content"])
+        for r in records
+        if "pirate" in r.id.lower() or "eviternity" in r.id.lower()
+    ]
+    assert praise
+    for row in praise:
+        assert row["verdict"] != "fail"
+        assert (row.get("overall") or 0) >= 3.5
+
+
 def test_auto_ollama_falls_back_offline():
     wad = ROOT / "data" / "corpus" / "wads" / "Project1.wad"
     report = evaluate_wad(wad)  # auto: this VM has no Ollama
@@ -178,5 +251,9 @@ if __name__ == "__main__":
     test_evaluate_wad_brine_udmf()
     test_train_wad_critic_writes_model()
     test_pick_qwen_prefers_small_then_coder()
+    test_vote_fallback_praise_is_not_fail()
+    test_feedback_cites_this_map_not_analog()
+    test_project1_william_training_labels_differ()
+    test_hollow_clones_expand_knn()
     test_auto_ollama_falls_back_offline()
     print("ok")

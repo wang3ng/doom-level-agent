@@ -20,6 +20,26 @@
     "finishable": true,
     "progression": 1.0
   },
+  "feedback": [
+    {
+      "axis": "design",
+      "severity": "major",
+      "evidence": "path_length 0, reached_exit=True",
+      "fix": "One locked door and a reachable exit must sit on a walkable path."
+    },
+    {
+      "axis": "fun",
+      "severity": "moderate",
+      "evidence": "9 monsters in 18 sectors \u2014 combat never peaks",
+      "fix": "Double the mid-map fight and give the shotgun before it."
+    },
+    {
+      "axis": "design",
+      "severity": "moderate",
+      "evidence": "18 sectors, completeness 0.458",
+      "fix": "Add rooms until the map reads as a place, not a corridor with a lock."
+    }
+  ],
   "taste": {
     "fun": {
       "score": 3.103,
@@ -57,6 +77,7 @@
   "backend": "comments+wad",
   "ollama_model": null,
   "features": {
+    "title": "nuclear_plant_v0",
     "n_sectors": 18,
     "n_linedefs": 109,
     "n_things": 19,
@@ -113,7 +134,11 @@
       "excerpt": "Consistent quality. Maps always have something new. Monster and item placement is masterful. Visuals great. Map 31 was the most fun I've had in Doom single player. Blast on UV."
     }
   ],
-  "lessons": [],
+  "lessons": [
+    "One locked door and a reachable exit must sit on a walkable path.",
+    "Double the mid-map fight and give the shotgun before it.",
+    "Add rooms until the map reads as a place, not a corridor with a lock."
+  ],
   "wad_knn": {
     "fun": {
       "score": 3.229,
@@ -143,5 +168,5 @@
   },
   "qwen": null,
   "ollama_error": null,
-  "text": "WAD taste MAP01: headline 3.172/5  verdict=weak  (comments+wad)\n  fun=3.103  intrigue=3.109  story=3.223  design=3.175  art=3.279\n\n  geometry: 18 sectors, 9 monsters, 1 keys, 14 wall textures, kind=udmf\n  completeness: 0.458 (straightforward)  full maps score high; straightforward stubs stay low\n\nNearest player comments / gold critics:\n  - Ancient Aliens (doomworld) sim=0.1181\n    Just as visually striking as Valiant, gameplay amazing. Neon aesthetics, punchy running-and-gunning, weird settings. Music has wonderful texture.\n  - Valiant (doomworld) sim=0.1154\n    Excellent. Gameplay changes give identity. Visuals polished. Super chaingun is a joy. Suicide bombers teleporting on top of you are a grievance.\n  - Simulacrum (cacowards) sim=0.1136\n    Each map establishes a striking color identity and keeps it. Engaging challenges, polished gameplay, jaw-dropping set pieces. Two authors complement open exploration with tight enc\n  - Valiant (doomworld) sim=0.1117\n    Consistent quality. Maps always have something new. Monster and item placement is masterful. Visuals great. Map 31 was the most fun I've had in Doom single player. Blast on UV.\n"
+  "text": "WAD taste MAP01: headline 3.172/5  verdict=weak  (comments+wad)\n  fun=3.103  intrigue=3.109  story=3.223  design=3.175  art=3.279\n\n  geometry: 18 sectors, 9 monsters, 1 keys, 14 wall textures, kind=udmf\n  completeness: 0.458 (straightforward)  full maps score high; straightforward stubs stay low\n\nFeedback (this map's geometry, not analog paste):\n  - [design/major] path_length 0, reached_exit=True\n      fix: One locked door and a reachable exit must sit on a walkable path.\n  - [fun/moderate] 9 monsters in 18 sectors \u2014 combat never peaks\n      fix: Double the mid-map fight and give the shotgun before it.\n  - [design/moderate] 18 sectors, completeness 0.458\n      fix: Add rooms until the map reads as a place, not a corridor with a lock.\n\nRelated community takes (style only):\n  - Ancient Aliens (doomworld) sim=0.1181\n    Just as visually striking as Valiant, gameplay amazing. Neon aesthetics, punchy running-and-gunning, weird settings. Music has wonderful texture.\n  - Valiant (doomworld) sim=0.1154\n    Excellent. Gameplay changes give identity. Visuals polished. Super chaingun is a joy. Suicide bombers teleporting on top of you are a grievance.\n  - Simulacrum (cacowards) sim=0.1136\n    Each map establishes a striking color identity and keeps it. Engaging challenges, polished gameplay, jaw-dropping set pieces. Two authors complement open exploration with tight enc\n  - Valiant (doomworld) sim=0.1117\n    Consistent quality. Maps always have something new. Monster and item placement is masterful. Visuals great. Map 31 was the most fun I've had in Doom single player. Blast on UV.\n\nLessons:\n  - One locked door and a reachable exit must sit on a walkable path.\n  - Double the mid-map fight and give the shotgun before it.\n  - Add rooms until the map reads as a place, not a corridor with a lock.\n"
 }

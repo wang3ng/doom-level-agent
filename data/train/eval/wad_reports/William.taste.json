@@ -3,7 +3,7 @@
   "map": "MAP01",
   "kind": "classic",
   "verdict": "pass",
-  "headline": 4.464,
+  "headline": 4.481,
   "completeness": {
     "score": 1.0,
     "label": "full",
@@ -20,19 +20,33 @@
     "finishable": true,
     "progression": 1.0
   },
+  "feedback": [
+    {
+      "axis": "intrigue",
+      "severity": "moderate",
+      "evidence": "100 sectors, 0 secrets, 2 keys",
+      "fix": "Hint one optional wing that is not required to finish."
+    },
+    {
+      "axis": "design",
+      "severity": "polish",
+      "evidence": "completeness 1.0 (full): 100 sectors, 76 monsters",
+      "fix": "This already reads as a full level; only polish pacing and landmarks."
+    }
+  ],
   "taste": {
     "fun": {
-      "score": 4.508,
+      "score": 4.503,
       "notes": "Teach then peak; pistol-start forces a fair curve.",
       "method": "heuristic+comments+knn"
     },
     "intrigue": {
-      "score": 4.585,
+      "score": 4.623,
       "notes": "Weapon/encounter teaching is explicit.",
       "method": "heuristic+comments+knn"
     },
     "story": {
-      "score": 4.2,
+      "score": 4.245,
       "notes": "Five themed episodes, not a texture grab-bag.",
       "method": "heuristic+comments+knn"
     },
@@ -42,7 +56,7 @@
       "method": "heuristic+comments+knn"
     },
     "art": {
-      "score": 4.3,
+      "score": 4.32,
       "notes": "Episode texture families stay consistent.",
       "method": "heuristic+comments+knn"
     }
@@ -57,6 +71,7 @@
   "backend": "comments+wad",
   "ollama_model": null,
   "features": {
+    "title": "William",
     "n_sectors": 100,
     "n_linedefs": 556,
     "n_things": 164,
@@ -119,23 +134,22 @@
     }
   ],
   "lessons": [
-    "Keep: Starts accessible then escalates to slaughter.",
-    "Give the shotgun before the first real fight.",
-    "Keep one visual family per episode or hub wing."
+    "Hint one optional wing that is not required to finish.",
+    "This already reads as a full level; only polish pacing and landmarks."
   ],
   "wad_knn": {
     "fun": {
-      "score": 4.373,
+      "score": 4.293,
       "notes": "near William",
       "method": "wad-knn"
     },
     "intrigue": {
-      "score": 4.5,
+      "score": 4.65,
       "notes": "near William",
       "method": "wad-knn"
     },
     "story": {
-      "score": 4.2,
+      "score": 4.38,
       "notes": "near William",
       "method": "wad-knn"
     },
@@ -145,12 +159,12 @@
       "method": "wad-knn"
     },
     "art": {
-      "score": 4.3,
+      "score": 4.38,
       "notes": "near William",
       "method": "wad-knn"
     }
   },
   "qwen": null,
   "ollama_error": null,
-  "text": "WAD taste MAP01: headline 4.464/5  verdict=pass  (comments+wad)\n  fun=4.508  intrigue=4.585  story=4.2  design=4.65  art=4.3\n\n  geometry: 100 sectors, 76 monsters, 2 keys, 23 wall textures, kind=classic\n  completeness: 1.0 (full)  full maps score high; straightforward stubs stay low\n\nNearest player comments / gold critics:\n  - In the Doghouse (cacowards) sim=0.1307\n    Starts accessible then escalates to slaughter. Organic combat, ammo abundance, linear and non-linear layouts, big hubs. Humor plus a sense of author evolution. Fun if you like acti\n  - Valiant (cacowards) sim=0.1216\n    Pistol-start maps in themed episodes. Combat is the star: each map teaches a weapon or encounter pattern, then tests it. Visual identity stays consistent inside an episode so the p\n  - Squenched Avacausage (cacowards) sim=0.0947\n    Environmental storytelling on top of running and gunning. Hub-like factory with keys, then claw back down as everything resurrects. Surreal comedy between combat maps.\n  - Ancient Aliens (doomworld) sim=0.0878\n    Just as visually striking as Valiant, gameplay amazing. Neon aesthetics, punchy running-and-gunning, weird settings. Music has wonderful texture.\n\nLessons:\n  - Keep: Starts accessible then escalates to slaughter.\n  - Give the shotgun before the first real fight.\n  - Keep one visual family per episode or hub wing.\n"
+  "text": "WAD taste MAP01: headline 4.481/5  verdict=pass  (comments+wad)\n  fun=4.503  intrigue=4.623  story=4.245  design=4.65  art=4.32\n\n  geometry: 100 sectors, 76 monsters, 2 keys, 23 wall textures, kind=classic\n  completeness: 1.0 (full)  full maps score high; straightforward stubs stay low\n\nFeedback (this map's geometry, not analog paste):\n  - [intrigue/moderate] 100 sectors, 0 secrets, 2 keys\n      fix: Hint one optional wing that is not required to finish.\n  - [design/polish] completeness 1.0 (full): 100 sectors, 76 monsters\n      fix: This already reads as a full level; only polish pacing and landmarks.\n\nRelated community takes (style only):\n  - In the Doghouse (cacowards) sim=0.1307\n    Starts accessible then escalates to slaughter. Organic combat, ammo abundance, linear and non-linear layouts, big hubs. Humor plus a sense of author evolution. Fun if you like acti\n  - Valiant (cacowards) sim=0.1216\n    Pistol-start maps in themed episodes. Combat is the star: each map teaches a weapon or encounter pattern, then tests it. Visual identity stays consistent inside an episode so the p\n  - Squenched Avacausage (cacowards) sim=0.0947\n    Environmental storytelling on top of running and gunning. Hub-like factory with keys, then claw back down as everything resurrects. Surreal comedy between combat maps.\n  - Ancient Aliens (doomworld) sim=0.0878\n    Just as visually striking as Valiant, gameplay amazing. Neon aesthetics, punchy running-and-gunning, weird settings. Music has wonderful texture.\n\nLessons:\n  - Hint one optional wing that is not required to finish.\n  - This already reads as a full level; only polish pacing and landmarks.\n"
 }

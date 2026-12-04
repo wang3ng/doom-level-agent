@@ -14,12 +14,12 @@ from critic.ollama_client import (
     parse_ollama_json,
     pick_critic_model,
 )
+from critic.feedback import feedback_from_features, lessons_from_feedback
 from critic.taste import (
     HEADLINE_W,
     TASTE,
     WAD_TASTE_SYSTEM,
     blend_taste,
-    lessons_from_neighbors,
     load_taste_bank,
     nearest_taste,
     overall_taste,
@@ -88,7 +88,8 @@ def evaluate_wad(
         }
         for sim, c in ranked[:4]
     ]
-    lessons = lessons_from_neighbors(neighbors)
+    feedback = feedback_from_features(feats, completeness)
+    lessons = lessons_from_feedback(feedback)
     report = {
         "wad": str(path),
         "map": feats.get("map"),
@@ -96,6 +97,7 @@ def evaluate_wad(
         "verdict": verdict,
         "headline": overall,
         "completeness": completeness,
+        "feedback": feedback,
         "taste": {dim: taste[dim] for dim in TASTE},
         "weights": HEADLINE_W,
         "backend": backend,
@@ -103,6 +105,7 @@ def evaluate_wad(
         "features": {
             k: feats.get(k)
             for k in (
+                "title",
                 "n_sectors",
                 "n_linedefs",
                 "n_things",
@@ -239,9 +242,18 @@ def format_wad_eval(report: dict[str, Any]) -> str:
     if report.get("ollama_model"):
         lines.append(f"  qwen: {report['ollama_model']}")
     lines.append("")
+    feedback = report.get("feedback") or []
+    if feedback:
+        lines.append("Feedback (this map's geometry, not analog paste):")
+        for row in feedback:
+            lines.append(
+                f"  - [{row.get('axis')}/{row.get('severity')}] {row.get('evidence')}"
+            )
+            lines.append(f"      fix: {row.get('fix')}")
+        lines.append("")
     nearest = report.get("nearest_comments") or []
     if nearest:
-        lines.append("Nearest player comments / gold critics:")
+        lines.append("Related community takes (style only):")
         for n in nearest:
             lines.append(
                 f"  - {n.get('title')} ({n.get('source')}) sim={n.get('similarity')}"

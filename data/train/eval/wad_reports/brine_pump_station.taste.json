@@ -20,6 +20,32 @@
     "finishable": true,
     "progression": 1.0
   },
+  "feedback": [
+    {
+      "axis": "fun",
+      "severity": "major",
+      "evidence": "5 monsters in 16 sectors",
+      "fix": "Place a combat peak of 8\u201312 after the first weapon, then a rest."
+    },
+    {
+      "axis": "design",
+      "severity": "major",
+      "evidence": "path_length 0, reached_exit=True",
+      "fix": "One locked door and a reachable exit must sit on a walkable path."
+    },
+    {
+      "axis": "design",
+      "severity": "moderate",
+      "evidence": "16 sectors, completeness 0.386",
+      "fix": "Add rooms until the map reads as a place, not a corridor with a lock."
+    },
+    {
+      "axis": "art",
+      "severity": "moderate",
+      "evidence": "7 wall textures / 7 flats",
+      "fix": "Split the map into two texture families so wings read as different places."
+    }
+  ],
   "taste": {
     "fun": {
       "score": 2.992,
@@ -57,6 +83,7 @@
   "backend": "comments+wad",
   "ollama_model": null,
   "features": {
+    "title": "brine_pump_station",
     "n_sectors": 16,
     "n_linedefs": 91,
     "n_things": 16,
@@ -111,7 +138,12 @@
       "excerpt": "Incredible atmosphere and architecture, excellent non-linear design that's a blast to romp through. Weapons feel great. A+."
     }
   ],
-  "lessons": [],
+  "lessons": [
+    "Place a combat peak of 8\u201312 after the first weapon, then a rest.",
+    "One locked door and a reachable exit must sit on a walkable path.",
+    "Add rooms until the map reads as a place, not a corridor with a lock.",
+    "Split the map into two texture families so wings read as different places."
+  ],
   "wad_knn": {
     "fun": {
       "score": 3.087,
@@ -141,5 +173,5 @@
   },
   "qwen": null,
   "ollama_error": null,
-  "text": "WAD taste MAP01: headline 2.996/5  verdict=weak  (comments+wad)\n  fun=2.992  intrigue=3.006  story=2.914  design=3.062  art=2.987\n\n  geometry: 16 sectors, 5 monsters, 1 keys, 7 wall textures, kind=udmf\n  completeness: 0.386 (straightforward)  full maps score high; straightforward stubs stay low\n\nNearest player comments / gold critics:\n  - Valiant (doomworld) sim=0.0743\n    Excellent. Gameplay changes give identity. Visuals polished. Super chaingun is a joy. Suicide bombers teleporting on top of you are a grievance.\n  - Squenched Avacausage (cacowards) sim=0.0725\n    Environmental storytelling on top of running and gunning. Hub-like factory with keys, then claw back down as everything resurrects. Surreal comedy between combat maps.\n  - Valiant (doomworld) sim=0.0705\n    Consistent quality. Maps always have something new. Monster and item placement is masterful. Visuals great. Map 31 was the most fun I've had in Doom single player. Blast on UV.\n  - Sleepwalking (doomworld) sim=0.0645\n    Incredible atmosphere and architecture, excellent non-linear design that's a blast to romp through. Weapons feel great. A+.\n"
+  "text": "WAD taste MAP01: headline 2.996/5  verdict=weak  (comments+wad)\n  fun=2.992  intrigue=3.006  story=2.914  design=3.062  art=2.987\n\n  geometry: 16 sectors, 5 monsters, 1 keys, 7 wall textures, kind=udmf\n  completeness: 0.386 (straightforward)  full maps score high; straightforward stubs stay low\n\nFeedback (this map's geometry, not analog paste):\n  - [fun/major] 5 monsters in 16 sectors\n      fix: Place a combat peak of 8\u201312 after the first weapon, then a rest.\n  - [design/major] path_length 0, reached_exit=True\n      fix: One locked door and a reachable exit must sit on a walkable path.\n  - [design/moderate] 16 sectors, completeness 0.386\n      fix: Add rooms until the map reads as a place, not a corridor with a lock.\n  - [art/moderate] 7 wall textures / 7 flats\n      fix: Split the map into two texture families so wings read as different places.\n\nRelated community takes (style only):\n  - Valiant (doomworld) sim=0.0743\n    Excellent. Gameplay changes give identity. Visuals polished. Super chaingun is a joy. Suicide bombers teleporting on top of you are a grievance.\n  - Squenched Avacausage (cacowards) sim=0.0725\n    Environmental storytelling on top of running and gunning. Hub-like factory with keys, then claw back down as everything resurrects. Surreal comedy between combat maps.\n  - Valiant (doomworld) sim=0.0705\n    Consistent quality. Maps always have something new. Monster and item placement is masterful. Visuals great. Map 31 was the most fun I've had in Doom single player. Blast on UV.\n  - Sleepwalking (doomworld) sim=0.0645\n    Incredible atmosphere and architecture, excellent non-linear design that's a blast to romp through. Weapons feel great. A+.\n\nLessons:\n  - Place a combat peak of 8\u201312 after the first weapon, then a rest.\n  - One locked door and a reachable exit must sit on a walkable path.\n  - Add rooms until the map reads as a place, not a corridor with a lock.\n  - Split the map into two texture families so wings read as different places.\n"
 }

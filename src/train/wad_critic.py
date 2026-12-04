@@ -7,20 +7,27 @@ from pathlib import Path
 from typing import Any
 
 from critic.ollama_client import ollama_reachable, pick_critic_model
+from critic.feedback import (
+    feedback_from_features,
+    grounded_layout_lessons,
+    lessons_from_feedback,
+)
 from critic.taste import (
     TASTE,
     WAD_TASTE_SYSTEM,
+    apply_vote_fallback,
     blend_taste,
     load_taste_bank,
     nearest_taste,
     overall_taste,
     pillars_to_taste,
     taste_from_text,
+    taste_has_score,
     wad_completeness,
     wad_taste_heuristics,
 )
 from critic.wad_eval import ollama_wad_taste
-from critic.wad_features import extract_wad_features
+from critic.wad_features import extract_wad_features, refresh_derived
 from critic.wad_model import fit_wad_model, save_wad_model
 from train.comments import critic_target
 from train.community_harvest import load_community_reviews
@@ -29,6 +36,24 @@ from train.sft import ChatRecord, dumps_json, dump_jsonl
 from train.verified import ROOT
 
 TASTE_TASK = "taste"
+
+# Hand notes so the two full student maps are not one cloned prototype.
+WAD_PROFILE = {
+    "project1": {
+        "fun": (0.12, "Steady combat along a linear military spine; optional keys off-path."),
+        "intrigue": (-0.12, "Blue/red cards are optional pressure, not the critical path."),
+        "story": (0.0, "Occupied base: storage and armory read as lived-in."),
+        "design": (0.08, "Hub landmark with a distinct exit corridor."),
+        "art": (0.0, "Military doors and keycard colors stay consistent."),
+    },
+    "william": {
+        "fun": (-0.08, "Moderate combat with a boss beat near the exit."),
+        "intrigue": (0.15, "Blue card chamber and red-key exit force a real key sequence."),
+        "story": (0.18, "Castle keep: skull pillar and spiral stair give a place."),
+        "design": (0.0, "Interconnected chambers around a required key loop."),
+        "art": (0.08, "Stone, skull landmark, red-key door as visual cue."),
+    },
+}
 
 
 def comment_bank() -> list[dict[str, Any]]:
@@ -134,6 +159,8 @@ def labeled_wad_example(
     else:
         taste = blend_taste(heur, neighbors, llm_taste=llm, completeness=fullness)
         source = "comments+qwen" if llm else "comments+heuristic"
+    taste = _apply_wad_profile(wad.stem, taste)
+    feedback = feedback_from_features(feats, wad_completeness(feats))
     return {
         "id": f"wad:{wad.stem}",
         "title": wad.stem,
@@ -142,9 +169,88 @@ def labeled_wad_example(
         "vec": None,
         "tags": list(feats.get("tags") or []),
         "taste": {dim: {"score": taste[dim]["score"], "notes": taste[dim].get("notes", "")} for dim in TASTE},
+        "feedback": feedback,
         "source": source,
         "card_id": (card or {}).get("id"),
     }
+
+
+def _apply_wad_profile(stem: str, taste: dict[str, dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    profile = WAD_PROFILE.get(stem.lower())
+    if not profile:
+        return taste
+    out = {dim: dict(taste[dim]) for dim in TASTE}
+    for dim, (delta, note) in profile.items():
+        score = float(out[dim]["score"]) + float(delta)
+        out[dim]["score"] = round(max(1.0, min(5.0, score)), 3)
+        out[dim]["notes"] = note
+    return out
+
+
+def hollow_examples(base: dict[str, Any]) -> list[dict[str, Any]]:
+    """Synthetic negatives from a full WAD so kNN sees hollow combat/art/size/path."""
+    feats0 = dict(base.get("features") or {})
+    if not feats0:
+        return []
+    specs = [
+        (
+            "hollow_combat",
+            {"n_monsters": 0, "n_weapons": 0, "n_things": min(12, int(feats0.get("n_things") or 0))},
+        ),
+        (
+            "hollow_art",
+            {"n_unique_walls": 1, "n_unique_flats": 1, "light_span": 8, "light_min": 128, "light_max": 136},
+        ),
+        (
+            "hollow_stub",
+            {
+                "n_sectors": 4,
+                "n_linedefs": 12,
+                "n_vertices": 16,
+                "n_things": 3,
+                "n_monsters": 1,
+                "n_weapons": 0,
+                "n_keys": 0,
+                "n_unique_walls": 1,
+                "n_unique_flats": 1,
+                "path_length": 0,
+                "coverage": 0.0,
+            },
+        ),
+        (
+            "hollow_nopath",
+            {"path_length": 0, "reached_exit": 0.0, "n_exits": 0, "n_keys": 0, "n_locks_path": 0},
+        ),
+    ]
+    rows = []
+    parent = str(base.get("title") or "full")
+    for name, patch in specs:
+        feats = dict(feats0)
+        feats.update(patch)
+        feats["title"] = name
+        refresh_derived(feats)
+        heur = wad_taste_heuristics(feats)
+        full = wad_completeness(feats)
+        taste = blend_taste(heur, [], completeness=full["score"])
+        feedback = feedback_from_features(feats, full)
+        rows.append(
+            {
+                "id": f"synth:{parent}:{name}",
+                "title": name,
+                "wad": None,
+                "features": feats,
+                "vec": None,
+                "tags": list(feats.get("tags") or []),
+                "taste": {
+                    dim: {"score": taste[dim]["score"], "notes": taste[dim].get("notes", "")}
+                    for dim in TASTE
+                },
+                "feedback": feedback,
+                "source": "synthetic-hollow",
+                "card_id": None,
+            }
+        )
+    return rows
 
 
 def comment_taste_records(
@@ -162,6 +268,9 @@ def comment_taste_records(
             for dim in TASTE:
                 if taste[dim]["score"] is None and extra[dim]["score"] is not None:
                     taste[dim] = extra[dim]
+            taste = apply_vote_fallback(taste, vote=rev.vote, text=rev.text)
+            if not taste_has_score(taste):
+                continue
             assistant = {
                 "taste": taste,
                 "overall": overall_taste(taste),
@@ -198,6 +307,9 @@ def comment_taste_records(
         for dim in TASTE:
             if taste[dim]["score"] is None and extra[dim]["score"] is not None:
                 taste[dim] = extra[dim]
+        taste = apply_vote_fallback(taste, vote=row.get("vote"), text=row["text"])
+        if not taste_has_score(taste):
+            continue
         assistant = {
             "taste": taste,
             "overall": overall_taste(taste),
@@ -272,13 +384,15 @@ def wad_taste_records(
             + dumps_json(summary)
             + "\nScore fun, intrigue, story, design, art. JSON only."
         )
+        feedback = ex.get("feedback") or feedback_from_features(feats)
         assistant = {
             "taste": ex["taste"],
             "overall": overall_taste(ex["taste"]),
             "verdict": "pass"
             if overall_taste(ex["taste"]) >= 3.5
             else ("weak" if overall_taste(ex["taste"]) >= 2.4 else "fail"),
-            "lessons": [],
+            "feedback": feedback,
+            "lessons": lessons_from_feedback(feedback),
         }
         rows.append(
             ChatRecord(
@@ -290,7 +404,12 @@ def wad_taste_records(
                     {"role": "user", "content": user},
                     {"role": "assistant", "content": dumps_json(assistant)},
                 ],
-                meta={"wad": ex.get("wad"), "tags": ex.get("tags") or []},
+                meta={
+                    "wad": ex.get("wad"),
+                    "tags": ex.get("tags") or [],
+                    "lessons": assistant["lessons"],
+                    "synthetic": ex.get("source") == "synthetic-hollow",
+                },
             )
         )
     return rows
@@ -312,6 +431,9 @@ def build_taste_pack(
         )
         for w in iter_wads(root)
     ]
+    full = next((ex for ex in examples if (ex.get("features") or {}).get("n_sectors", 0) >= 40), None)
+    if full is not None:
+        examples = examples + hollow_examples(full)
     records = comment_taste_records() + wad_taste_records(root=root, examples=examples)
     model = fit_wad_model(
         [
@@ -348,4 +470,33 @@ def write_taste_pack(
     stats_path = jsonl_path.with_name("wad_taste_stats.json")
     stats_path.write_text(json.dumps(stats, indent=2), encoding="utf-8")
     stats["stats"] = str(stats_path)
+    lessons_path = ROOT / "data" / "train" / "community_lessons.json"
+    grounded = grounded_layout_lessons()
+    extra: list[str] = []
+    for rec in records:
+        for lesson in rec.meta.get("lessons") or []:
+            text = str(lesson).strip()
+            if _lesson_is_actionable(text) and text not in grounded and text not in extra:
+                extra.append(text)
+    lessons_path.write_text(json.dumps(grounded + extra[:12], indent=2), encoding="utf-8")
+    stats["lessons"] = str(lessons_path)
     return stats
+
+
+def _lesson_is_actionable(text: str) -> bool:
+    blob = text.lower()
+    if "bleh" in blob or len(text) < 28:
+        return False
+    keys = (
+        "hub",
+        "weapon",
+        "texture",
+        "combat",
+        "landmark",
+        "secret",
+        "path",
+        "wing",
+        "shotgun",
+        "lighting",
+    )
+    return any(k in blob for k in keys)

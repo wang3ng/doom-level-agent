@@ -123,10 +123,12 @@ Output ONLY JSON:
   },
   "overall": 0-5,
   "verdict": "pass" | "weak" | "fail",
+  "feedback": [{"axis": "...", "severity": "major|moderate|polish", "evidence": "geometry fact", "fix": "layout rule"}],
   "lessons": ["short actionable notes"]
 }
 5 = Cacoward-tier, 3 = competent idgames map, 1 = dull/ugly/confusing.
-Use the player comments as the taste teacher; geometry is supporting evidence.
+Use player comments as taste context. Cite THIS map's sector/monster/texture/path counts in evidence.
+Do not copy another WAD's title or lessons. Geometry is the floor for full maps.
 No markdown fences.
 """
 
@@ -346,6 +348,7 @@ def _card_from_comment(
     for dim in TASTE:
         if taste[dim]["score"] is None and extra[dim]["score"] is not None:
             taste[dim] = extra[dim]
+    taste = apply_vote_fallback(taste, vote=vote, text=text)
     return {
         "id": rec_id,
         "source": source,
@@ -386,18 +389,19 @@ def load_taste_bank(
         if cid in seen:
             continue
         seen.add(cid)
-        cards.append(
-            _card_from_comment(
-                rec_id=cid,
-                source=row["source"],
-                title=row["title"],
-                excerpt=row.get("excerpt") or row["text"][:240],
-                tags=list(row.get("tags") or []),
-                text=row["text"],
-                vote=row.get("vote"),
-                split=row.get("split") or "train",
-            )
+        card = _card_from_comment(
+            rec_id=cid,
+            source=row["source"],
+            title=row["title"],
+            excerpt=row.get("excerpt") or row["text"][:240],
+            tags=list(row.get("tags") or []),
+            text=row["text"],
+            vote=row.get("vote"),
+            split=row.get("split") or "train",
         )
+        if not taste_has_score(card.get("taste")):
+            continue
+        cards.append(card)
     fixtures_dir = fixtures_dir or (ROOT / "data" / "train" / "fixtures")
     if fixtures_dir.is_dir():
         for rec in load_fixture_files(fixtures_dir):
@@ -412,6 +416,9 @@ def load_taste_bank(
                 for dim in TASTE:
                     if taste[dim]["score"] is None and text_taste[dim]["score"] is not None:
                         taste[dim] = text_taste[dim]
+                taste = apply_vote_fallback(taste, vote=rev.vote, text=rev.text)
+                if not taste_has_score(taste):
+                    continue
                 tags = sorted(set(tag_pillars(rev.text)) | set(tag_pillars(rec.title or "")))
                 cards.append(
                     {
@@ -451,21 +458,47 @@ def _tag_jaccard(query_tags: list[str], card: dict[str, Any]) -> float:
     return len(q & g) / max(1, len(q | g))
 
 
+def _norm_title(value: Any) -> str:
+    return "".join(ch for ch in str(value or "").lower() if ch.isalnum() or ch.isspace()).strip()
+
+
+def _title_sim(query_title: str, card: dict[str, Any]) -> float:
+    """Prefer comments that name this WAD over a tag-bag analog."""
+    a = _norm_title(query_title)
+    b = _norm_title(card.get("title"))
+    if not a or not b:
+        return 0.0
+    if a == b:
+        return 1.0
+    if a in b or b in a:
+        return 0.9
+    at, bt = set(a.split()), set(b.split())
+    if not at or not bt:
+        return 0.0
+    return len(at & bt) / max(1, len(at | bt))
+
+
 def rank_taste(
     feats: dict[str, Any],
     *,
     k: int = 6,
     bank: list[dict[str, Any]] | None = None,
 ) -> list[tuple[float, dict[str, Any]]]:
-    """Rank community comments against a WAD. Tag overlap beats raw word bag."""
+    """Rank comments against a WAD. Title match beats tag overlap beats word bag."""
     bank = bank if bank is not None else load_taste_bank()
     q = str(feats.get("blob") or "").lower()
     tags = [str(t) for t in (feats.get("tags") or [])]
     extra = " ".join(tags)
     q = (q + " " + extra).strip()
+    title = str(feats.get("title") or feats.get("map") or "")
     scored = []
     for c in bank:
-        sim = 0.55 * _tag_jaccard(tags, c) + 0.45 * _overlap(q, c)
+        title_hit = _title_sim(title, c)
+        bag = 0.55 * _tag_jaccard(tags, c) + 0.45 * _overlap(q, c)
+        if title_hit >= 0.7:
+            sim = 0.75 * title_hit + 0.25 * bag
+        else:
+            sim = bag
         scored.append((sim, c))
     scored.sort(key=lambda t: -t[0])
     return scored[:k]
@@ -479,7 +512,13 @@ def nearest_taste(
     min_sim: float = MIN_NEIGHBOR_SIM,
 ) -> list[tuple[float, dict[str, Any]]]:
     ranked = rank_taste(feats, k=max(k, 6), bank=bank)
-    hits = [(s, c) for s, c in ranked if s >= min_sim][:k]
+    hits = []
+    for s, c in ranked:
+        title_hit = _title_sim(str(feats.get("title") or feats.get("map") or ""), c)
+        if s >= min_sim or title_hit >= 0.7:
+            hits.append((s, c))
+        if len(hits) >= k:
+            break
     return hits
 
 
@@ -563,6 +602,35 @@ def blend_taste(
             "method": "+".join(n for _, _, n in parts),
         }
     return out
+
+
+def taste_has_score(taste: dict[str, dict[str, Any]] | None) -> bool:
+    if not taste:
+        return False
+    return any((taste.get(dim) or {}).get("score") is not None for dim in TASTE)
+
+
+def apply_vote_fallback(
+    taste: dict[str, dict[str, Any]],
+    *,
+    vote: float | None,
+    text: str = "",
+) -> dict[str, dict[str, Any]]:
+    """If polarity/terms missed every axis, still use the idgames vote.
+
+    Empty JSON must not become verdict=fail — that marked Pirate Doom II praise
+    as a fail. Skip the row entirely when there is no vote either.
+    """
+    if taste_has_score(taste):
+        return taste
+    if vote is None:
+        return taste
+    score = round(_clamp(float(vote) * 0.7 + 3.0 * 0.3), 3)
+    note = (text or "vote-only; no axis terms in the comment")[:180]
+    return {
+        dim: {"score": score, "notes": note, "method": "vote-fallback"}
+        for dim in TASTE
+    }
 
 
 def overall_taste(taste: dict[str, dict[str, Any]]) -> float:

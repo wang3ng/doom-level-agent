@@ -20,6 +20,26 @@
     "finishable": false,
     "progression": 0.0
   },
+  "feedback": [
+    {
+      "axis": "fun",
+      "severity": "major",
+      "evidence": "3 monsters in 5 sectors",
+      "fix": "Place a combat peak of 8\u201312 after the first weapon, then a rest."
+    },
+    {
+      "axis": "design",
+      "severity": "major",
+      "evidence": "5 sectors (stub)",
+      "fix": "A key plus an exit is not a level \u2014 add a second wing off the hub."
+    },
+    {
+      "axis": "art",
+      "severity": "major",
+      "evidence": "1 wall textures / 5 flats",
+      "fix": "Give each zone a wall family and one landmark texture."
+    }
+  ],
   "taste": {
     "fun": {
       "score": 2.455,
@@ -57,6 +77,7 @@
   "backend": "comments+wad",
   "ollama_model": null,
   "features": {
+    "title": "proto_techbase_v1",
     "n_sectors": 5,
     "n_linedefs": 24,
     "n_things": 9,
@@ -107,7 +128,11 @@
       "excerpt": "Excellent. Gameplay changes give identity. Visuals polished. Super chaingun is a joy. Suicide bombers teleporting on top of you are a grievance."
     }
   ],
-  "lessons": [],
+  "lessons": [
+    "Place a combat peak of 8\u201312 after the first weapon, then a rest.",
+    "A key plus an exit is not a level \u2014 add a second wing off the hub.",
+    "Give each zone a wall family and one landmark texture."
+  ],
   "wad_knn": {
     "fun": {
       "score": 2.318,
@@ -137,5 +162,5 @@
   },
   "qwen": null,
   "ollama_error": null,
-  "text": "WAD taste MAP01: headline 2.336/5  verdict=fail  (comments+wad)\n  fun=2.455  intrigue=2.27  story=2.559  design=2.049  art=2.372\n\n  geometry: 5 sectors, 3 monsters, 0 keys, 1 wall textures, kind=udmf\n  completeness: 0.187 (stub)  full maps score high; straightforward stubs stay low\n\nNearest player comments / gold critics:\n  - Sleepwalking (doomworld) sim=0.0959\n    Incredible atmosphere and architecture, excellent non-linear design that's a blast to romp through. Weapons feel great. A+.\n  - Pirate Doom II (cacowards) sim=0.0926\n    Bite-sized maps full of character, not long hauls. Varied and a quick gallivant; bigger is not the point. Substantial and well-rounded.\n  - Claustrophobia 1024 (doomworld) sim=0.0926\n    The boring maze, and then archviles resurrect everything they can. Cramped 1024 layouts can feel like a chore when the idea is only tightness.\n  - Valiant (doomworld) sim=0.0922\n    Excellent. Gameplay changes give identity. Visuals polished. Super chaingun is a joy. Suicide bombers teleporting on top of you are a grievance.\n"
+  "text": "WAD taste MAP01: headline 2.336/5  verdict=fail  (comments+wad)\n  fun=2.455  intrigue=2.27  story=2.559  design=2.049  art=2.372\n\n  geometry: 5 sectors, 3 monsters, 0 keys, 1 wall textures, kind=udmf\n  completeness: 0.187 (stub)  full maps score high; straightforward stubs stay low\n\nFeedback (this map's geometry, not analog paste):\n  - [fun/major] 3 monsters in 5 sectors\n      fix: Place a combat peak of 8\u201312 after the first weapon, then a rest.\n  - [design/major] 5 sectors (stub)\n      fix: A key plus an exit is not a level \u2014 add a second wing off the hub.\n  - [art/major] 1 wall textures / 5 flats\n      fix: Give each zone a wall family and one landmark texture.\n\nRelated community takes (style only):\n  - Sleepwalking (doomworld) sim=0.0959\n    Incredible atmosphere and architecture, excellent non-linear design that's a blast to romp through. Weapons feel great. A+.\n  - Pirate Doom II (cacowards) sim=0.0926\n    Bite-sized maps full of character, not long hauls. Varied and a quick gallivant; bigger is not the point. Substantial and well-rounded.\n  - Claustrophobia 1024 (doomworld) sim=0.0926\n    The boring maze, and then archviles resurrect everything they can. Cramped 1024 layouts can feel like a chore when the idea is only tightness.\n  - Valiant (doomworld) sim=0.0922\n    Excellent. Gameplay changes give identity. Visuals polished. Super chaingun is a joy. Suicide bombers teleporting on top of you are a grievance.\n\nLessons:\n  - Place a combat peak of 8\u201312 after the first weapon, then a rest.\n  - A key plus an exit is not a level \u2014 add a second wing off the hub.\n  - Give each zone a wall family and one landmark texture.\n"
 }

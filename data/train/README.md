@@ -52,8 +52,10 @@ Geometry heuristics cannot tell if a map is *fun*. Player comments can. `scripts
 
 ```bash
 python tests/test_wad_eval.py
-python scripts/train_wad_critic.py
-python scripts/eval_wad.py --wad data/corpus/wads/William.wad
+python tests/test_judge_eval.py
+python scripts/train_wad_critic.py --offline
+python scripts/eval_wad.py --offline --wad data/corpus/wads/William.wad
+python scripts/eval_judge.py
 python scripts/eval_wad.py   # every tracked map + corpus WAD
 ```
 
@@ -74,6 +76,8 @@ python tests/test_wad_eval.py
 Neighbors need **tag overlap ≥ 0.12** before their scores blend — a 0.06 word-bag hit no longer pastes Osterity notes onto unrelated maps.
 
 **Full vs straightforward:** completeness (size, combat, population, art, path) decides how high a WAD can score. A finished 70-sector map with dozens of monsters can reach the high 4s (Project1 / William **4.46 pass**). A short hub-and-exit layout stays weak even if it has a key (brine **3.00 weak**, proto **2.34 fail**). Community praise cannot inflate a stub, and cannot drag a full map below its geometry floor.
+
+**Judge v0.2:** reports include `feedback[]` (`axis`, `severity`, `evidence`, `fix`) from this WAD's geometry — proto cites 5 sectors / 3 monsters, not Osterity. Empty-parse praise (Pirate Doom II, Eviternity) is no longer `fail`. Title-matched comments beat tag-kNN. Four synthetic hollow clones (no combat / no art / stub size / no path) expand the kNN so it can tell a full map from a hollow one. `scripts/eval_judge.py` checks pairwise ranking and Spearman vs gold excerpts. Gold cards stay holdout.
 
 Chat schema (one JSON object per line):
 

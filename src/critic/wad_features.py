@@ -314,6 +314,14 @@ def extract_wad_features(
     feats["wad"] = str(path)
     feats["kind"] = kind
     feats["maps"] = names
+    feats["title"] = path.stem
+    return feats
+
+
+def refresh_derived(feats: dict[str, Any]) -> dict[str, Any]:
+    """Recompute tags/blob after mutating geometry counts (synthetic clones)."""
+    feats["tags"] = _tags_from_feats(feats)
+    feats["blob"] = _blob_from_feats(feats)
     return feats
 
 

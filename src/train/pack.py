@@ -68,7 +68,20 @@ def write_pack(
     stats_path: Path | None = None,
 ) -> dict[str, Any]:
     dump_jsonl(records, jsonl_path)
-    lessons = lessons_from_records(records)
+    from critic.feedback import grounded_layout_lessons
+
+    grounded = grounded_layout_lessons()
+    comment_lessons = [
+        x
+        for x in lessons_from_records(records)
+        if x not in grounded
+        and "bleh" not in x.lower()
+        and any(
+            k in x.lower()
+            for k in ("hub", "weapon", "texture", "combat", "landmark", "secret", "path", "wing")
+        )
+    ]
+    lessons = grounded + comment_lessons
     if lessons_path is None:
         lessons_path = jsonl_path.with_name("community_lessons.json")
     lessons_path.write_text(json.dumps(lessons, indent=2), encoding="utf-8")

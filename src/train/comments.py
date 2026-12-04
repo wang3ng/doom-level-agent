@@ -104,8 +104,63 @@ NEG = (
     "no-go",
     "no exit",
     "error",
+    "cramped",
+    "rectangular",
+    "instakill",
+    "popup",
+    "slog",
+    "fatiguing",
 )
-POS = ("good", "great", "fun", "favorite", "atmosphere", "nice", "improves")
+HIGH_CUES = (
+    "landmark",
+    "taught",
+    "pistol-start",
+    "episodes",
+    "readable",
+    "identity",
+    "visual storytelling",
+    "optional maze",
+    "themed episodes",
+)
+LOW_CUES = (
+    "cramped",
+    "rectangular",
+    "instakill",
+    "popup",
+    "slog",
+    "fatiguing",
+    "ugly",
+    "lost",
+    "boring",
+    "unfinished",
+    "no-exit",
+)
+POS = (
+    "good",
+    "great",
+    "fun",
+    "favorite",
+    "atmosphere",
+    "nice",
+    "improves",
+    "inspiration",
+    "wow",
+    "character",
+    "well-rounded",
+    "unique",
+    "elegant",
+    "gorgeous",
+    "blast",
+    "love",
+    "masterpiece",
+    "excellent",
+    "substantial",
+    "strong",
+    "readable",
+    "praised",
+    "fair",
+    "identity",
+)
 PLAYABILITY = (
     "lost",
     "bug",
@@ -166,12 +221,30 @@ def _lesson(review: Review, polarity: float) -> str:
     return f"Note: {first}."
 
 
+def _cue_vote(text: str) -> float | None:
+    blob = text.lower()
+    hi = sum(1 for w in HIGH_CUES if w in blob)
+    lo = sum(1 for w in LOW_CUES if w in blob)
+    if lo >= 2 and lo > hi:
+        return 2.0
+    if hi >= 2 and hi > lo:
+        return 4.5
+    if lo > hi:
+        return 2.2
+    if hi > lo:
+        return 4.0
+    return None
+
+
 def critic_target(review: Review, file_rec: FileRecord | None = None) -> dict[str, Any]:
     weights = tag_pillars(review.text)
     polarity = _polarity(review.text)
     vote = review.vote
     if vote is None:
-        if polarity > 0:
+        cue = _cue_vote(review.text)
+        if cue is not None:
+            vote = cue
+        elif polarity > 0:
             vote = 4
         elif polarity < 0:
             vote = 2
