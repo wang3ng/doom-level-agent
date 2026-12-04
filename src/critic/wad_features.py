@@ -234,6 +234,8 @@ def _tags_from_feats(f: dict[str, Any]) -> list[str]:
         tags.append("light-hierarchy")
     if (f.get("n_monsters") or 0) >= 8:
         tags.append("combat")
+    if (f.get("n_monsters") or 0) >= 24:
+        tags.append("slaughter")
     if (f.get("n_weapons") or 0) >= 1:
         tags.append("weapon")
     if (f.get("height_span") or 0) >= 48:

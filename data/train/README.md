@@ -61,6 +61,18 @@ Headline is `0.25·fun + 0.20·intrigue + 0.15·story + 0.20·design + 0.20·art
 
 On **william**, leave Ollama running. The critic auto-picks a Qwen tag (`CRITIC_MODEL`, else `qwen2.5:7b` if pulled — fits the 6 GB card — else the layout `qwen3-coder:30b`). Qwen reads the WAD summary + nearest comments; the kNN/heuristic keep it calibrated. `--offline` skips the LLM.
 
+## Community harvest (train the taste critic)
+
+Player comments are in `data/train/community/reviews.json` (Cacoward writeups, Wadazine reviews, idgames votes, Doomworld threads). Direct doomworld.com HTTP is Cloudflare 403 here; the file was filled via Exa. Gold cards stay eval holdout.
+
+```bash
+python scripts/harvest_community.py
+python scripts/train_wad_critic.py --offline
+python tests/test_wad_eval.py
+```
+
+Neighbors need **tag overlap ≥ 0.12** before their scores blend — a 0.06 word-bag hit no longer pastes Osterity notes onto unrelated maps.
+
 Chat schema (one JSON object per line):
 
 ```json

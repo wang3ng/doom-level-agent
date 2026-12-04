@@ -3,32 +3,32 @@
   "map": "MAP01",
   "kind": "udmf",
   "verdict": "weak",
-  "headline": 3.183,
+  "headline": 3.442,
   "taste": {
     "fun": {
-      "score": 2.994,
-      "notes": "Popup combat and instant-death after a key.",
-      "method": "heuristic+comments+knn"
+      "score": 3.312,
+      "notes": "5 monsters, 1 weapons, path 0",
+      "method": "heuristic+knn"
     },
     "intrigue": {
-      "score": 3.106,
-      "notes": "Key does not teach a fair next space.",
-      "method": "heuristic+comments+knn"
+      "score": 3.275,
+      "notes": "1 keys, 0 secrets, 0 locks",
+      "method": "heuristic+knn"
     },
     "story": {
-      "score": 3.678,
-      "notes": "Mansion brief is strong; layout does not deliver it.",
-      "method": "heuristic+comments+knn"
+      "score": 3.575,
+      "notes": "7 wall textures, height span 160",
+      "method": "heuristic+knn"
     },
     "design": {
-      "score": 3.106,
-      "notes": "Boxy rooms; players reported no-exit confusion.",
-      "method": "heuristic+comments+knn"
+      "score": 3.65,
+      "notes": "16 sectors, two-sided 0.34, exit=True",
+      "method": "heuristic+knn"
     },
     "art": {
-      "score": 3.2,
-      "notes": "Decoration good; doors did not read as lethal.",
-      "method": "heuristic+comments+knn"
+      "score": 3.463,
+      "notes": "7 walls / 7 flats, light span 100",
+      "method": "heuristic+knn"
     }
   },
   "weights": {
@@ -67,70 +67,63 @@
   },
   "nearest_comments": [
     {
-      "id": "idgames:trouble.zip:2",
-      "title": "Trouble on Titan",
-      "source": "idgames",
-      "similarity": 0.0417,
-      "excerpt": "some errors found in jdoom, and not enough weapon"
-    },
-    {
-      "id": "cacoward_2015_valiant",
+      "id": "forum_valiant_whwilou",
       "title": "Valiant",
+      "source": "doomworld",
+      "similarity": 0.0743,
+      "excerpt": "Excellent. Gameplay changes give identity. Visuals polished. Super chaingun is a joy. Suicide bombers teleporting on top of you are a grievance."
+    },
+    {
+      "id": "caco24_squenched",
+      "title": "Squenched Avacausage",
       "source": "cacowards",
-      "similarity": 0.04,
-      "excerpt": "Pistol-start maps in themed episodes. Combat is the star: each map teaches a weapon or encounter pattern, then tests it. Visual identity stays consistent inside an episode so the p"
+      "similarity": 0.0725,
+      "excerpt": "Environmental storytelling on top of running and gunning. Hub-like factory with keys, then claw back down as everything resurrects. Surreal comedy between combat maps."
     },
     {
-      "id": "idgames:trouble.zip:1",
-      "title": "Trouble on Titan",
-      "source": "idgames",
-      "similarity": 0.027,
-      "excerpt": "Opening section is a mentally fatiguing puzzle slog. Ugly, but very complex, with lots of height variation and switch puzzles."
+      "id": "forum_valiant_dcasali",
+      "title": "Valiant",
+      "source": "doomworld",
+      "similarity": 0.0705,
+      "excerpt": "Consistent quality. Maps always have something new. Monster and item placement is masterful. Visuals great. Map 31 was the most fun I've had in Doom single player. Blast on UV."
     },
     {
-      "id": "idgames_derceto",
-      "title": "Derceto",
-      "source": "idgames",
-      "similarity": 0.0256,
-      "excerpt": "Players called the layout rectangular and cramped. Monster popups/teleports got boring. After the yellow key, the nearest unopened door instakilled. Detail was praised; fairness wa"
+      "id": "forum_sleepwalking_steph",
+      "title": "Sleepwalking",
+      "source": "doomworld",
+      "similarity": 0.0645,
+      "excerpt": "Incredible atmosphere and architecture, excellent non-linear design that's a blast to romp through. Weapons feel great. A+."
     }
   ],
-  "lessons": [
-    "Avoid: some errors found in jdoom, and not enough weapon.",
-    "Give the shotgun before the first real fight.",
-    "Keep one visual family per episode or hub wing.",
-    "Avoid: Opening section is a mentally fatiguing puzzle slog.",
-    "Never instakill through the first door after a key pickup.",
-    "Avoid a chain of identical rectangles even if the brief is atmospheric."
-  ],
+  "lessons": [],
   "wad_knn": {
     "fun": {
-      "score": 2.975,
+      "score": 3.375,
       "notes": "near brine_pump_station",
       "method": "wad-knn"
     },
     "intrigue": {
-      "score": 3.185,
+      "score": 3.35,
       "notes": "near brine_pump_station",
       "method": "wad-knn"
     },
     "story": {
-      "score": 3.643,
+      "score": 3.55,
       "notes": "near brine_pump_station",
       "method": "wad-knn"
     },
     "design": {
-      "score": 3.305,
+      "score": 3.7,
       "notes": "near brine_pump_station",
       "method": "wad-knn"
     },
     "art": {
-      "score": 3.26,
+      "score": 3.475,
       "notes": "near brine_pump_station",
       "method": "wad-knn"
     }
   },
   "qwen": null,
   "ollama_error": null,
-  "text": "WAD taste MAP01: headline 3.183/5  verdict=weak  (comments+wad)\n  fun=2.994  intrigue=3.106  story=3.678  design=3.106  art=3.2\n\n  geometry: 16 sectors, 5 monsters, 1 keys, 7 wall textures, kind=udmf\n\nNearest player comments / gold critics:\n  - Trouble on Titan (idgames) sim=0.0417\n    some errors found in jdoom, and not enough weapon\n  - Valiant (cacowards) sim=0.04\n    Pistol-start maps in themed episodes. Combat is the star: each map teaches a weapon or encounter pattern, then tests it. Visual identity stays consistent inside an episode so the p\n  - Trouble on Titan (idgames) sim=0.027\n    Opening section is a mentally fatiguing puzzle slog. Ugly, but very complex, with lots of height variation and switch puzzles.\n  - Derceto (idgames) sim=0.0256\n    Players called the layout rectangular and cramped. Monster popups/teleports got boring. After the yellow key, the nearest unopened door instakilled. Detail was praised; fairness wa\n\nLessons:\n  - Avoid: some errors found in jdoom, and not enough weapon.\n  - Give the shotgun before the first real fight.\n  - Keep one visual family per episode or hub wing.\n  - Avoid: Opening section is a mentally fatiguing puzzle slog.\n  - Never instakill through the first door after a key pickup.\n  - Avoid a chain of identical rectangles even if the brief is atmospheric.\n"
+  "text": "WAD taste MAP01: headline 3.442/5  verdict=weak  (comments+wad)\n  fun=3.312  intrigue=3.275  story=3.575  design=3.65  art=3.463\n\n  geometry: 16 sectors, 5 monsters, 1 keys, 7 wall textures, kind=udmf\n\nNearest player comments / gold critics:\n  - Valiant (doomworld) sim=0.0743\n    Excellent. Gameplay changes give identity. Visuals polished. Super chaingun is a joy. Suicide bombers teleporting on top of you are a grievance.\n  - Squenched Avacausage (cacowards) sim=0.0725\n    Environmental storytelling on top of running and gunning. Hub-like factory with keys, then claw back down as everything resurrects. Surreal comedy between combat maps.\n  - Valiant (doomworld) sim=0.0705\n    Consistent quality. Maps always have something new. Monster and item placement is masterful. Visuals great. Map 31 was the most fun I've had in Doom single player. Blast on UV.\n  - Sleepwalking (doomworld) sim=0.0645\n    Incredible atmosphere and architecture, excellent non-linear design that's a blast to romp through. Weapons feel great. A+.\n"
 }

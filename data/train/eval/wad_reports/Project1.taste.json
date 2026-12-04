@@ -3,31 +3,31 @@
   "map": "MAP01",
   "kind": "classic",
   "verdict": "pass",
-  "headline": 3.742,
+  "headline": 3.987,
   "taste": {
     "fun": {
-      "score": 3.842,
-      "notes": "Short maps, high intensity, chaotic-evil.",
+      "score": 4.155,
+      "notes": "Teach then peak; pistol-start forces a fair curve.",
       "method": "heuristic+comments+knn"
     },
     "intrigue": {
-      "score": 3.815,
-      "notes": "Key-gated lift is the teach/test loop.",
+      "score": 4.173,
+      "notes": "Weapon/encounter teaching is explicit.",
       "method": "heuristic+comments+knn"
     },
     "story": {
-      "score": 3.924,
-      "notes": "UAC HQ descent is the whole story.",
+      "score": 3.768,
+      "notes": "Five themed episodes, not a texture grab-bag.",
       "method": "heuristic+comments+knn"
     },
     "design": {
-      "score": 3.632,
-      "notes": "One rule (go down) plus a lift landmark.",
+      "score": 3.976,
+      "notes": "Episode landmarks; maps stay compact and readable.",
       "method": "heuristic+comments+knn"
     },
     "art": {
-      "score": 3.519,
-      "notes": "Lift + key colors stay consistent.",
+      "score": 3.768,
+      "notes": "Episode texture families stay consistent.",
       "method": "heuristic+comments+knn"
     }
   },
@@ -64,6 +64,7 @@
       "theming",
       "light-hierarchy",
       "combat",
+      "slaughter",
       "weapon",
       "height",
       "hub"
@@ -71,70 +72,67 @@
   },
   "nearest_comments": [
     {
-      "id": "cacoward_2024_osterity",
-      "title": "Osterity",
+      "id": "caco25_doghouse",
+      "title": "In the Doghouse",
       "source": "cacowards",
-      "similarity": 0.06,
-      "excerpt": "Non-linear dungeon-crawl layouts; combat is attritional rather than set-piece spam. Strong landmark theming (Phobos\u2013Deimos\u2013Hell progression) so the player always knows which 'world"
+      "similarity": 0.1466,
+      "excerpt": "Starts accessible then escalates to slaughter. Organic combat, ammo abundance, linear and non-linear layouts, big hubs. Humor plus a sense of author evolution. Fun if you like acti"
     },
     {
       "id": "cacoward_2015_valiant",
       "title": "Valiant",
       "source": "cacowards",
-      "similarity": 0.0577,
+      "similarity": 0.1355,
       "excerpt": "Pistol-start maps in themed episodes. Combat is the star: each map teaches a weapon or encounter pattern, then tests it. Visual identity stays consistent inside an episode so the p"
     },
     {
-      "id": "idgames:trouble.zip:1",
-      "title": "Trouble on Titan",
-      "source": "idgames",
-      "similarity": 0.0513,
-      "excerpt": "Opening section is a mentally fatiguing puzzle slog. Ugly, but very complex, with lots of height variation and switch puzzles."
+      "id": "caco24_squenched",
+      "title": "Squenched Avacausage",
+      "source": "cacowards",
+      "similarity": 0.1047,
+      "excerpt": "Environmental storytelling on top of running and gunning. Hub-like factory with keys, then claw back down as everything resurrects. Surreal comedy between combat maps."
     },
     {
-      "id": "idgames_going_down",
-      "title": "Going Down",
-      "source": "idgames",
-      "similarity": 0.0465,
-      "excerpt": "Each map is a floor; each floor has a lift; each lift needs a key. Small, hard, high body-count. The loop is taught once and then repeated with escalating chaos."
+      "id": "forum_ancient_aliens",
+      "title": "Ancient Aliens",
+      "source": "doomworld",
+      "similarity": 0.0977,
+      "excerpt": "Just as visually striking as Valiant, gameplay amazing. Neon aesthetics, punchy running-and-gunning, weird settings. Music has wonderful texture."
     }
   ],
   "lessons": [
-    "Prefer a readable landmark per zone over a straight key hallway.",
-    "Non-linear rooms still need a distinct visual identity.",
+    "Keep: Starts accessible then escalates to slaughter.",
     "Give the shotgun before the first real fight.",
-    "Keep one visual family per episode or hub wing.",
-    "Avoid: Opening section is a mentally fatiguing puzzle slog.",
-    "A repeating mechanical loop (lift + key) is a landmark."
+    "Keep one visual family per episode or hub wing."
   ],
   "wad_knn": {
     "fun": {
-      "score": 3.29,
+      "score": 3.92,
       "notes": "near Project1",
       "method": "wad-knn"
     },
     "intrigue": {
-      "score": 3.45,
+      "score": 3.935,
       "notes": "near Project1",
       "method": "wad-knn"
     },
     "story": {
-      "score": 3.53,
+      "score": 3.55,
       "notes": "near Project1",
       "method": "wad-knn"
     },
     "design": {
-      "score": 3.399,
+      "score": 4.01,
       "notes": "near Project1",
       "method": "wad-knn"
     },
     "art": {
-      "score": 3.152,
+      "score": 3.55,
       "notes": "near Project1",
       "method": "wad-knn"
     }
   },
   "qwen": null,
   "ollama_error": null,
-  "text": "WAD taste MAP01: headline 3.742/5  verdict=pass  (comments+wad)\n  fun=3.842  intrigue=3.815  story=3.924  design=3.632  art=3.519\n\n  geometry: 72 sectors, 56 monsters, 2 keys, 21 wall textures, kind=classic\n\nNearest player comments / gold critics:\n  - Osterity (cacowards) sim=0.06\n    Non-linear dungeon-crawl layouts; combat is attritional rather than set-piece spam. Strong landmark theming (Phobos\u2013Deimos\u2013Hell progression) so the player always knows which 'world\n  - Valiant (cacowards) sim=0.0577\n    Pistol-start maps in themed episodes. Combat is the star: each map teaches a weapon or encounter pattern, then tests it. Visual identity stays consistent inside an episode so the p\n  - Trouble on Titan (idgames) sim=0.0513\n    Opening section is a mentally fatiguing puzzle slog. Ugly, but very complex, with lots of height variation and switch puzzles.\n  - Going Down (idgames) sim=0.0465\n    Each map is a floor; each floor has a lift; each lift needs a key. Small, hard, high body-count. The loop is taught once and then repeated with escalating chaos.\n\nLessons:\n  - Prefer a readable landmark per zone over a straight key hallway.\n  - Non-linear rooms still need a distinct visual identity.\n  - Give the shotgun before the first real fight.\n  - Keep one visual family per episode or hub wing.\n  - Avoid: Opening section is a mentally fatiguing puzzle slog.\n  - A repeating mechanical loop (lift + key) is a landmark.\n"
+  "text": "WAD taste MAP01: headline 3.987/5  verdict=pass  (comments+wad)\n  fun=4.155  intrigue=4.173  story=3.768  design=3.976  art=3.768\n\n  geometry: 72 sectors, 56 monsters, 2 keys, 21 wall textures, kind=classic\n\nNearest player comments / gold critics:\n  - In the Doghouse (cacowards) sim=0.1466\n    Starts accessible then escalates to slaughter. Organic combat, ammo abundance, linear and non-linear layouts, big hubs. Humor plus a sense of author evolution. Fun if you like acti\n  - Valiant (cacowards) sim=0.1355\n    Pistol-start maps in themed episodes. Combat is the star: each map teaches a weapon or encounter pattern, then tests it. Visual identity stays consistent inside an episode so the p\n  - Squenched Avacausage (cacowards) sim=0.1047\n    Environmental storytelling on top of running and gunning. Hub-like factory with keys, then claw back down as everything resurrects. Surreal comedy between combat maps.\n  - Ancient Aliens (doomworld) sim=0.0977\n    Just as visually striking as Valiant, gameplay amazing. Neon aesthetics, punchy running-and-gunning, weird settings. Music has wonderful texture.\n\nLessons:\n  - Keep: Starts accessible then escalates to slaughter.\n  - Give the shotgun before the first real fight.\n  - Keep one visual family per episode or hub wing.\n"
 }

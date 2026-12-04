@@ -23,6 +23,7 @@ from critic.taste import (
     load_taste_bank,
     nearest_taste,
     overall_taste,
+    rank_taste,
     verdict_from_overall,
     wad_taste_heuristics,
 )
@@ -41,6 +42,7 @@ def evaluate_wad(
     path = Path(path)
     feats = extract_wad_features(path, map_name=map_name)
     bank = load_taste_bank()
+    ranked = rank_taste(feats, bank=bank)
     neighbors = nearest_taste(feats, bank=bank)
     heur = wad_taste_heuristics(feats)
     knn = predict_wad_taste(
@@ -54,7 +56,7 @@ def evaluate_wad(
     if use_ollama:
         try:
             ollama_model = pick_critic_model(requested=model)
-            llm = ollama_wad_taste(feats, neighbors, model=ollama_model)
+            llm = ollama_wad_taste(feats, ranked[:4], model=ollama_model)
         except Exception as exc:  # noqa: BLE001
             ollama_error = str(exc)
             llm = None
@@ -76,7 +78,7 @@ def evaluate_wad(
             "similarity": round(sim, 4),
             "excerpt": (c.get("excerpt") or "")[:180],
         }
-        for sim, c in neighbors
+        for sim, c in ranked[:4]
     ]
     lessons = lessons_from_neighbors(neighbors)
     report = {

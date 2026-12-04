@@ -35,13 +35,20 @@ def test_comment_maps_onto_taste_axes():
 
 
 def test_taste_bank_includes_gold_and_idgames():
+    from train.community_harvest import load_community_reviews
+
+    harvested = load_community_reviews()
+    assert len(harvested) >= 25
+    assert {r["source"] for r in harvested} >= {"cacowards", "wadazine", "idgames"}
     bank = load_taste_bank()
     sources = {c["source"] for c in bank}
     assert "cacowards" in sources
     assert "idgames" in sources
+    assert "wadazine" in sources
     assert any(c.get("taste", {}).get("fun", {}).get("score") for c in bank)
     blob = json.dumps(bank).lower()
     assert "mapper@example.com" not in blob
+    assert len(bank) >= 30
 
 
 def test_classic_wad_features_project1():
@@ -61,6 +68,22 @@ def test_udmf_wad_features_brine():
     feats = extract_wad_features(wad)
     assert feats["player_starts"] >= 1
     assert feats["n_sectors"] >= 4
+
+
+def test_project1_neighbors_are_combat_not_noise():
+    from critic.taste import rank_taste
+    from critic.wad_features import extract_wad_features
+
+    feats = extract_wad_features(ROOT / "data" / "corpus" / "wads" / "Project1.wad")
+    ranked = rank_taste(feats, k=4)
+    assert ranked
+    top_sim, top = ranked[0]
+    titles = " ".join(c.get("title") or "" for _, c in ranked).lower()
+    # Tag overlap should prefer combat/key megawads over a 0.06 labyrinth miss.
+    assert top_sim >= 0.12 or any(
+        name in titles for name in ("valiant", "going down", "doghouse", "simulacrum")
+    )
+    assert "osterity" not in (top.get("title") or "").lower() or top_sim >= 0.15
 
 
 def test_evaluate_wad_project1_has_taste():
@@ -87,7 +110,7 @@ def test_evaluate_wad_brine_udmf():
 def test_train_wad_critic_writes_model():
     records, model = build_taste_pack(root=ROOT, use_ollama=False)
     assert model["n"] >= 4
-    assert len(records) >= 8
+    assert len(records) >= 30
     assert all(r.task == "taste" for r in records)
     # Gold cards are used at eval time; SFT is comments + wad summaries.
     ids = " ".join(r.id for r in records)
@@ -127,6 +150,7 @@ if __name__ == "__main__":
     test_taste_bank_includes_gold_and_idgames()
     test_classic_wad_features_project1()
     test_udmf_wad_features_brine()
+    test_project1_neighbors_are_combat_not_noise()
     test_evaluate_wad_project1_has_taste()
     test_evaluate_wad_brine_udmf()
     test_train_wad_critic_writes_model()

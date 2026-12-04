@@ -4,66 +4,66 @@
     {
       "wad": "brine_pump_station",
       "kind": "udmf",
-      "headline": 3.183,
+      "headline": 3.442,
       "verdict": "weak",
       "taste": {
-        "fun": 2.994,
-        "intrigue": 3.106,
-        "story": 3.678,
-        "design": 3.106,
-        "art": 3.2
+        "fun": 3.312,
+        "intrigue": 3.275,
+        "story": 3.575,
+        "design": 3.65,
+        "art": 3.463
       }
     },
     {
       "wad": "nuclear_plant_v0",
       "kind": "udmf",
-      "headline": 3.537,
+      "headline": 3.508,
       "verdict": "pass",
       "taste": {
-        "fun": 3.445,
-        "intrigue": 3.455,
-        "story": 4.027,
-        "design": 3.44,
-        "art": 3.465
+        "fun": 3.55,
+        "intrigue": 3.2,
+        "story": 3.6,
+        "design": 3.6,
+        "art": 3.6
       }
     },
     {
       "wad": "proto_techbase_v1",
       "kind": "udmf",
-      "headline": 3.083,
+      "headline": 2.43,
       "verdict": "weak",
       "taste": {
-        "fun": 3.123,
-        "intrigue": 3.29,
-        "story": 3.007,
-        "design": 2.79,
-        "art": 3.175
+        "fun": 3.0,
+        "intrigue": 2.3,
+        "story": 2.4,
+        "design": 1.8,
+        "art": 2.5
       }
     },
     {
       "wad": "Project1",
       "kind": "classic",
-      "headline": 3.742,
+      "headline": 3.987,
       "verdict": "pass",
       "taste": {
-        "fun": 3.842,
-        "intrigue": 3.815,
-        "story": 3.924,
-        "design": 3.632,
-        "art": 3.519
+        "fun": 4.155,
+        "intrigue": 4.173,
+        "story": 3.768,
+        "design": 3.976,
+        "art": 3.768
       }
     },
     {
       "wad": "William",
       "kind": "classic",
-      "headline": 3.747,
+      "headline": 3.992,
       "verdict": "pass",
       "taste": {
-        "fun": 3.861,
-        "intrigue": 3.815,
-        "story": 3.924,
-        "design": 3.632,
-        "art": 3.519
+        "fun": 4.173,
+        "intrigue": 4.173,
+        "story": 3.768,
+        "design": 3.976,
+        "art": 3.768
       }
     }
   ]

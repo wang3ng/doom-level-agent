@@ -11,8 +11,11 @@ from typing import Any
 
 from critic.community import load_gold
 from train.comments import critic_target, tag_pillars
-from train.idgames import load_fixture_files
+from train.community_harvest import load_community_reviews
+from train.idgames import Review, load_fixture_files
 from train.verified import ROOT
+
+MIN_NEIGHBOR_SIM = 0.12
 
 TASTE = ("fun", "intrigue", "story", "design", "art")
 
@@ -253,18 +256,53 @@ def wad_taste_heuristics(feats: dict[str, Any]) -> dict[str, dict[str, Any]]:
     }
 
 
+def _card_from_comment(
+    *,
+    rec_id: str,
+    source: str,
+    title: str,
+    excerpt: str,
+    tags: list[str],
+    text: str,
+    vote: float | None,
+    split: str,
+    lessons: list[str] | None = None,
+) -> dict[str, Any]:
+    fake = Review(username="player", text=text, vote=vote)
+    target = critic_target(fake, None)
+    taste = pillars_to_taste(target.get("pillars"))
+    extra = taste_from_text(text, vote=vote)
+    for dim in TASTE:
+        if taste[dim]["score"] is None and extra[dim]["score"] is not None:
+            taste[dim] = extra[dim]
+    return {
+        "id": rec_id,
+        "source": source,
+        "split": split,
+        "title": title,
+        "excerpt": excerpt,
+        "tags": tags,
+        "taste": taste,
+        "lessons": lessons if lessons is not None else (target.get("lessons") or []),
+    }
+
+
 def load_taste_bank(
     *,
     gold: list[dict[str, Any]] | None = None,
     fixtures_dir: Path | None = None,
 ) -> list[dict[str, Any]]:
-    """Gold critic cards + idgames player comments, already on taste axes."""
+    """Gold holdout + harvested community comments + idgames fixtures."""
     cards: list[dict[str, Any]] = []
+    seen: set[str] = set()
     for g in gold if gold is not None else load_gold():
+        cid = str(g.get("id"))
+        seen.add(cid)
         cards.append(
             {
-                "id": g.get("id"),
+                "id": cid,
                 "source": g.get("source"),
+                "split": g.get("split") or "gold",
                 "title": g.get("title"),
                 "excerpt": g.get("excerpt") or "",
                 "tags": list(g.get("tags") or []),
@@ -272,23 +310,46 @@ def load_taste_bank(
                 "lessons": list(g.get("lessons") or []),
             }
         )
+    for row in load_community_reviews():
+        cid = str(row["id"])
+        if cid in seen:
+            continue
+        seen.add(cid)
+        cards.append(
+            _card_from_comment(
+                rec_id=cid,
+                source=row["source"],
+                title=row["title"],
+                excerpt=row.get("excerpt") or row["text"][:240],
+                tags=list(row.get("tags") or []),
+                text=row["text"],
+                vote=row.get("vote"),
+                split=row.get("split") or "train",
+            )
+        )
     fixtures_dir = fixtures_dir or (ROOT / "data" / "train" / "fixtures")
     if fixtures_dir.is_dir():
         for rec in load_fixture_files(fixtures_dir):
             for i, rev in enumerate(rec.reviews):
+                cid = f"idgames:{rec.filename}:{i}"
+                if cid in seen:
+                    continue
+                seen.add(cid)
                 target = critic_target(rev, rec)
                 taste = pillars_to_taste(target.get("pillars"))
                 text_taste = taste_from_text(rev.text, vote=rev.vote)
                 for dim in TASTE:
                     if taste[dim]["score"] is None and text_taste[dim]["score"] is not None:
                         taste[dim] = text_taste[dim]
+                tags = sorted(set(tag_pillars(rev.text)) | set(tag_pillars(rec.title or "")))
                 cards.append(
                     {
-                        "id": f"idgames:{rec.filename}:{i}",
+                        "id": cid,
                         "source": "idgames",
+                        "split": "train",
                         "title": rec.title,
                         "excerpt": rev.text[:240],
-                        "tags": sorted(tag_pillars(rev.text)),
+                        "tags": tags,
                         "taste": taste,
                         "lessons": target.get("lessons") or [],
                     }
@@ -311,23 +372,44 @@ def _overlap(query: str, card: dict[str, Any]) -> float:
     return len(q & gt) / max(1, len(q | gt))
 
 
+def _tag_jaccard(query_tags: list[str], card: dict[str, Any]) -> float:
+    q = {t.lower() for t in query_tags if t}
+    g = {str(t).lower() for t in (card.get("tags") or []) if t}
+    if not q or not g:
+        return 0.0
+    return len(q & g) / max(1, len(q | g))
+
+
+def rank_taste(
+    feats: dict[str, Any],
+    *,
+    k: int = 6,
+    bank: list[dict[str, Any]] | None = None,
+) -> list[tuple[float, dict[str, Any]]]:
+    """Rank community comments against a WAD. Tag overlap beats raw word bag."""
+    bank = bank if bank is not None else load_taste_bank()
+    q = str(feats.get("blob") or "").lower()
+    tags = [str(t) for t in (feats.get("tags") or [])]
+    extra = " ".join(tags)
+    q = (q + " " + extra).strip()
+    scored = []
+    for c in bank:
+        sim = 0.55 * _tag_jaccard(tags, c) + 0.45 * _overlap(q, c)
+        scored.append((sim, c))
+    scored.sort(key=lambda t: -t[0])
+    return scored[:k]
+
+
 def nearest_taste(
     feats: dict[str, Any],
     *,
     k: int = 4,
     bank: list[dict[str, Any]] | None = None,
+    min_sim: float = MIN_NEIGHBOR_SIM,
 ) -> list[tuple[float, dict[str, Any]]]:
-    bank = bank if bank is not None else load_taste_bank()
-    q = str(feats.get("blob") or "").lower()
-    extra = " ".join(str(t) for t in (feats.get("tags") or []))
-    q = (q + " " + extra).strip()
-    scored = [(_overlap(q, c), c) for c in bank]
-    scored.sort(key=lambda t: -t[0])
-    hits = [(s, c) for s, c in scored[:k] if s > 0]
-    if hits:
-        return hits
-    # Still surface a couple of gold cards so the critic is never silent.
-    return [(0.01, c) for c in bank[: min(k, len(bank))]]
+    ranked = rank_taste(feats, k=max(k, 6), bank=bank)
+    hits = [(s, c) for s, c in ranked if s >= min_sim][:k]
+    return hits
 
 
 def _cell_score(block: dict[str, Any] | None, dim: str) -> float | None:

@@ -22,7 +22,8 @@ from critic.wad_eval import ollama_wad_taste
 from critic.wad_features import extract_wad_features
 from critic.wad_model import fit_wad_model, save_wad_model
 from train.comments import critic_target
-from train.idgames import load_fixture_files
+from train.community_harvest import load_community_reviews
+from train.idgames import Review, load_fixture_files
 from train.sft import ChatRecord, dumps_json, dump_jsonl
 from train.verified import ROOT
 
@@ -30,8 +31,8 @@ TASTE_TASK = "taste"
 
 
 def comment_bank() -> list[dict[str, Any]]:
-    """idgames comments only — gold cards stay eval-time holdout."""
-    return [c for c in load_taste_bank() if str(c.get("source")) == "idgames"]
+    """Harvested player comments — gold cards stay eval-time holdout."""
+    return [c for c in load_taste_bank() if str(c.get("split")) != "gold"]
 
 HINT_TO_PILLAR = {
     "navigation": "navigation",
@@ -181,6 +182,40 @@ def comment_taste_records(
                     meta={"filename": rec.filename, "lessons": assistant["lessons"]},
                 )
             )
+    for row in load_community_reviews():
+        fake = Review(username=row["username"], text=row["text"], vote=row.get("vote"))
+        target = critic_target(fake, None)
+        taste = pillars_to_taste(target.get("pillars"))
+        extra = taste_from_text(row["text"], vote=row.get("vote"))
+        for dim in TASTE:
+            if taste[dim]["score"] is None and extra[dim]["score"] is not None:
+                taste[dim] = extra[dim]
+        assistant = {
+            "taste": taste,
+            "overall": overall_taste(taste),
+            "verdict": "pass"
+            if (overall_taste(taste) or 0) >= 3.5
+            else ("weak" if (overall_taste(taste) or 0) >= 2.4 else "fail"),
+            "lessons": target.get("lessons") or [],
+        }
+        user = (
+            f"community review of {row['title']} ({row['source']})\n"
+            f"player comment ({row['username']}, vote={row.get('vote')}): {row['text']}\n"
+            "Score fun, intrigue, story, design, art. JSON only."
+        )
+        rows.append(
+            ChatRecord(
+                id=f"taste:harvest:{row['id']}",
+                source="community",
+                task=TASTE_TASK,
+                messages=[
+                    {"role": "system", "content": WAD_TASTE_SYSTEM},
+                    {"role": "user", "content": user},
+                    {"role": "assistant", "content": dumps_json(assistant)},
+                ],
+                meta={"url": row.get("url"), "lessons": assistant["lessons"]},
+            )
+        )
     return rows
 
 

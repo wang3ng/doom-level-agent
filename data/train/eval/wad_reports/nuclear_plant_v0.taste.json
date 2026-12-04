@@ -3,32 +3,32 @@
   "map": "MAP01",
   "kind": "udmf",
   "verdict": "pass",
-  "headline": 3.537,
+  "headline": 3.508,
   "taste": {
     "fun": {
-      "score": 3.445,
-      "notes": "Teach then peak; pistol-start forces a fair curve.",
-      "method": "heuristic+comments+knn"
+      "score": 3.55,
+      "notes": "9 monsters, 1 weapons, path 0",
+      "method": "heuristic+knn"
     },
     "intrigue": {
-      "score": 3.455,
-      "notes": "Opening section is a mentally fatiguing puzzle slog. Ugly, but very complex, with lots of height variation and switch puzzles.",
-      "method": "heuristic+comments+knn"
+      "score": 3.2,
+      "notes": "1 keys, 0 secrets, 0 locks",
+      "method": "heuristic+knn"
     },
     "story": {
-      "score": 4.027,
-      "notes": "Five themed episodes, not a texture grab-bag.",
-      "method": "heuristic+comments+knn"
+      "score": 3.6,
+      "notes": "14 wall textures, height span 176",
+      "method": "heuristic+knn"
     },
     "design": {
-      "score": 3.44,
-      "notes": "Opening section is a mentally fatiguing puzzle slog. Ugly, but very complex, with lots of height variation and switch puzzles.",
-      "method": "heuristic+comments+knn"
+      "score": 3.6,
+      "notes": "18 sectors, two-sided 0.34, exit=True",
+      "method": "heuristic+knn"
     },
     "art": {
-      "score": 3.465,
-      "notes": "Opening section is a mentally fatiguing puzzle slog. Ugly, but very complex, with lots of height variation and switch puzzles.",
-      "method": "heuristic+comments+knn"
+      "score": 3.6,
+      "notes": "14 walls / 10 flats, light span 191",
+      "method": "heuristic+knn"
     }
   },
   "weights": {
@@ -69,70 +69,63 @@
   },
   "nearest_comments": [
     {
-      "id": "cacoward_2024_osterity",
-      "title": "Osterity",
-      "source": "cacowards",
-      "similarity": 0.0408,
-      "excerpt": "Non-linear dungeon-crawl layouts; combat is attritional rather than set-piece spam. Strong landmark theming (Phobos\u2013Deimos\u2013Hell progression) so the player always knows which 'world"
+      "id": "forum_ancient_aliens",
+      "title": "Ancient Aliens",
+      "source": "doomworld",
+      "similarity": 0.1181,
+      "excerpt": "Just as visually striking as Valiant, gameplay amazing. Neon aesthetics, punchy running-and-gunning, weird settings. Music has wonderful texture."
     },
     {
-      "id": "idgames:trouble.zip:2",
-      "title": "Trouble on Titan",
-      "source": "idgames",
-      "similarity": 0.04,
-      "excerpt": "some errors found in jdoom, and not enough weapon"
-    },
-    {
-      "id": "cacoward_2015_valiant",
+      "id": "forum_valiant_whwilou",
       "title": "Valiant",
-      "source": "cacowards",
-      "similarity": 0.0392,
-      "excerpt": "Pistol-start maps in themed episodes. Combat is the star: each map teaches a weapon or encounter pattern, then tests it. Visual identity stays consistent inside an episode so the p"
+      "source": "doomworld",
+      "similarity": 0.1154,
+      "excerpt": "Excellent. Gameplay changes give identity. Visuals polished. Super chaingun is a joy. Suicide bombers teleporting on top of you are a grievance."
     },
     {
-      "id": "idgames:trouble.zip:1",
-      "title": "Trouble on Titan",
-      "source": "idgames",
-      "similarity": 0.0263,
-      "excerpt": "Opening section is a mentally fatiguing puzzle slog. Ugly, but very complex, with lots of height variation and switch puzzles."
+      "id": "caco24_simulacrum",
+      "title": "Simulacrum",
+      "source": "cacowards",
+      "similarity": 0.1136,
+      "excerpt": "Each map establishes a striking color identity and keeps it. Engaging challenges, polished gameplay, jaw-dropping set pieces. Two authors complement open exploration with tight enc"
+    },
+    {
+      "id": "forum_valiant_dcasali",
+      "title": "Valiant",
+      "source": "doomworld",
+      "similarity": 0.1117,
+      "excerpt": "Consistent quality. Maps always have something new. Monster and item placement is masterful. Visuals great. Map 31 was the most fun I've had in Doom single player. Blast on UV."
     }
   ],
-  "lessons": [
-    "Prefer a readable landmark per zone over a straight key hallway.",
-    "Non-linear rooms still need a distinct visual identity.",
-    "Avoid: some errors found in jdoom, and not enough weapon.",
-    "Give the shotgun before the first real fight.",
-    "Keep one visual family per episode or hub wing.",
-    "Avoid: Opening section is a mentally fatiguing puzzle slog."
-  ],
+  "lessons": [],
   "wad_knn": {
     "fun": {
-      "score": 2.92,
+      "score": 3.55,
       "notes": "near nuclear_plant_v0",
       "method": "wad-knn"
     },
     "intrigue": {
-      "score": 3.08,
+      "score": 3.2,
       "notes": "near nuclear_plant_v0",
       "method": "wad-knn"
     },
     "story": {
-      "score": 3.69,
+      "score": 3.6,
       "notes": "near nuclear_plant_v0",
       "method": "wad-knn"
     },
     "design": {
-      "score": 3.14,
+      "score": 3.6,
       "notes": "near nuclear_plant_v0",
       "method": "wad-knn"
     },
     "art": {
-      "score": 3.24,
+      "score": 3.6,
       "notes": "near nuclear_plant_v0",
       "method": "wad-knn"
     }
   },
   "qwen": null,
   "ollama_error": null,
-  "text": "WAD taste MAP01: headline 3.537/5  verdict=pass  (comments+wad)\n  fun=3.445  intrigue=3.455  story=4.027  design=3.44  art=3.465\n\n  geometry: 18 sectors, 9 monsters, 1 keys, 14 wall textures, kind=udmf\n\nNearest player comments / gold critics:\n  - Osterity (cacowards) sim=0.0408\n    Non-linear dungeon-crawl layouts; combat is attritional rather than set-piece spam. Strong landmark theming (Phobos\u2013Deimos\u2013Hell progression) so the player always knows which 'world\n  - Trouble on Titan (idgames) sim=0.04\n    some errors found in jdoom, and not enough weapon\n  - Valiant (cacowards) sim=0.0392\n    Pistol-start maps in themed episodes. Combat is the star: each map teaches a weapon or encounter pattern, then tests it. Visual identity stays consistent inside an episode so the p\n  - Trouble on Titan (idgames) sim=0.0263\n    Opening section is a mentally fatiguing puzzle slog. Ugly, but very complex, with lots of height variation and switch puzzles.\n\nLessons:\n  - Prefer a readable landmark per zone over a straight key hallway.\n  - Non-linear rooms still need a distinct visual identity.\n  - Avoid: some errors found in jdoom, and not enough weapon.\n  - Give the shotgun before the first real fight.\n  - Keep one visual family per episode or hub wing.\n  - Avoid: Opening section is a mentally fatiguing puzzle slog.\n"
+  "text": "WAD taste MAP01: headline 3.508/5  verdict=pass  (comments+wad)\n  fun=3.55  intrigue=3.2  story=3.6  design=3.6  art=3.6\n\n  geometry: 18 sectors, 9 monsters, 1 keys, 14 wall textures, kind=udmf\n\nNearest player comments / gold critics:\n  - Ancient Aliens (doomworld) sim=0.1181\n    Just as visually striking as Valiant, gameplay amazing. Neon aesthetics, punchy running-and-gunning, weird settings. Music has wonderful texture.\n  - Valiant (doomworld) sim=0.1154\n    Excellent. Gameplay changes give identity. Visuals polished. Super chaingun is a joy. Suicide bombers teleporting on top of you are a grievance.\n  - Simulacrum (cacowards) sim=0.1136\n    Each map establishes a striking color identity and keeps it. Engaging challenges, polished gameplay, jaw-dropping set pieces. Two authors complement open exploration with tight enc\n  - Valiant (doomworld) sim=0.1117\n    Consistent quality. Maps always have something new. Monster and item placement is masterful. Visuals great. Map 31 was the most fun I've had in Doom single player. Blast on UV.\n"
 }

@@ -135,6 +135,7 @@ doom-level-agent/
 
 **Changelog (newest first)**
 
+- *Community harvest:* Cacoward / Wadazine / idgames / Doomworld comments in `data/train/community/reviews.json` train the WAD taste critic. Neighbors need tag overlap ≥ 0.12 so weak word-bag hits cannot steal another map's notes.
 - *WAD taste critic:* score any classic or UDMF `.wad` on **fun, intrigue, story, design, art**. On william, Qwen (Ollama) reads the WAD + nearest player comments; otherwise comments + geometry kNN. Gold stays layout-SFT holdout.
 - *Eval model:* harvest Cacoward catalogs + gold critic cards (holdout); layered scorer `playable / trajectory / design / community` via `scripts/eval_level.py`. Brine and nuclear **pass** (~3.8/5); proto maps stay weak. Optional `--ollama`. Gold stays out of SFT.
 - *Training pack:* hull-gated layouts + corpus cards → brief/layout/repair JSONL; idgames reviews (fixtures, live scrape when unblocked) → critic SFT and `community_lessons.json` injected into Stage 2. See `data/train/README.md`.
@@ -244,6 +245,7 @@ python scripts/scrape_idgames.py
 python scripts/build_sft_pack.py
 python scripts/harvest_reviews.py
 python scripts/eval_level.py --all
+python scripts/harvest_community.py
 python scripts/train_wad_critic.py --offline
 python scripts/eval_wad.py --offline --wad data/corpus/wads/Project1.wad
 # on william (Ollama + Qwen; auto-detected):
