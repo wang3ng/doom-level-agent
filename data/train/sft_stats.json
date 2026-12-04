@@ -1,12 +1,12 @@
 {
-  "n": 38,
+  "n": 41,
   "by_source": {
-    "verified": 25,
+    "verified": 28,
     "community": 13
   },
   "by_task": {
     "layout": 12,
-    "repair": 2,
+    "repair": 5,
     "brief": 12,
     "critic": 12
   },

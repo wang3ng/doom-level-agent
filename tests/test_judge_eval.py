@@ -27,6 +27,9 @@ def test_evaluate_judge_gates():
     assert report["gates"]["proto_not_osterity"]
     assert report["gold"]["n"] >= 6
     assert report["gates"]["gold_spearman_ge_0_6"]
+    assert report["gates"]["holdout_unseen"]
+    assert report["gates"]["holdout_stub_below_full"]
+    assert report["holdout"]["stub_n"] >= 2
     assert report["pass"]
 
 

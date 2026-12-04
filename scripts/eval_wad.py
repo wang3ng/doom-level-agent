@@ -17,15 +17,9 @@ from critic.wad_eval import evaluate_wad, format_wad_eval  # noqa: E402
 def _iter_wads(args: argparse.Namespace) -> list[Path]:
     if args.wad:
         return [args.wad]
-    found: list[Path] = []
-    for folder in (ROOT / "data" / "maps", ROOT / "data" / "corpus" / "wads"):
-        if folder.is_dir():
-            found.extend(
-                w
-                for w in sorted(folder.glob("*.wad"))
-                if w.stem.lower() != "test_map01"
-            )
-    return found
+    from train.wad_critic import iter_wads
+
+    return iter_wads(ROOT, include_holdout=True)
 
 
 def main() -> int:

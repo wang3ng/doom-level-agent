@@ -237,7 +237,145 @@ def test_auto_ollama_falls_back_offline():
     assert report["headline"] > 0
     assert report["backend"] in {"comments+wad", "comments+wad (ollama-fallback)"} or report[
         "backend"
-    ].startswith("qwen:")
+    ].startswith("qwen")
+
+
+def test_title_matched_pans_drag_trouble():
+    trouble = evaluate_wad(
+        ROOT / "data" / "corpus" / "wads" / "public" / "trouble.wad",
+        use_ollama=False,
+    )
+    full = evaluate_wad(
+        ROOT / "data" / "corpus" / "wads" / "Project1.wad", use_ollama=False
+    )
+    assert trouble["completeness"]["label"] == "full"
+    assert trouble["headline"] < 3.5
+    assert full["headline"] - trouble["headline"] >= 0.8
+
+
+def test_qwen_notes_do_not_own_headline():
+    from critic import wad_eval
+    from critic.taste import TASTE
+
+    wad = ROOT / "data" / "corpus" / "wads" / "Project1.wad"
+    fake = {
+        dim: {"score": 1.0, "notes": f"{dim} cites 99 sectors", "method": "qwen:fake"}
+        for dim in TASTE
+    }
+    fake["_feedback"] = [
+        {
+            "axis": "fun",
+            "severity": "major",
+            "evidence": "3 monsters in 5 sectors",
+            "fix": "Add a second fight after the shotgun.",
+        }
+    ]
+    orig_taste = wad_eval.ollama_wad_taste
+    orig_pick = wad_eval.pick_critic_model
+    wad_eval.ollama_wad_taste = lambda *a, **k: fake
+    wad_eval.pick_critic_model = lambda requested=None, api_base=None: "qwen2.5:7b"
+    try:
+        offline = evaluate_wad(wad, use_ollama=False)
+        online = evaluate_wad(wad, use_ollama=True)
+    finally:
+        wad_eval.ollama_wad_taste = orig_taste
+        wad_eval.pick_critic_model = orig_pick
+    assert online["headline"] == offline["headline"]
+    assert online["backend"].startswith("qwen-notes:")
+    assert "99 sectors" in online["taste"]["fun"]["notes"]
+    extra = json.dumps(online["feedback"]).lower()
+    assert "3 monsters" in extra
+
+
+def test_holdout_stems_not_in_knn():
+    from train.holdout import load_holdout_stems
+    from train.wad_critic import build_taste_pack
+
+    stems = load_holdout_stems(ROOT)
+    assert "simple" in stems and "proto_two_rooms" in stems
+    records, model = build_taste_pack(root=ROOT, use_ollama=False)
+    blob = " ".join(
+        f"{ex.get('id')} {ex.get('title')}" for ex in model.get("examples") or []
+    ).lower()
+    ids = " ".join(r.id for r in records).lower()
+    for stem in stems:
+        assert f"wad:{stem}" not in blob
+        assert f"wad:{stem}" not in ids
+        assert f" {stem} " not in f" {blob} "
+
+
+def test_repair_adds_monsters_and_textures():
+    from train.wad_repair import apply_feedback_repairs
+
+    layout = json.loads(
+        (ROOT / "data" / "layouts" / "proto_techbase_v1.json").read_text(encoding="utf-8")
+    )
+    monsters = {"Zombieman", "ShotgunGuy", "Imp", "Demon"}
+    n0 = sum(1 for t in layout.get("things") or [] if t.get("type") in monsters)
+    walls0 = {r.get("wall_texture") for r in layout.get("rooms") or []}
+    repaired = apply_feedback_repairs(
+        layout,
+        [
+            {
+                "axis": "fun",
+                "severity": "major",
+                "evidence": "3 monsters",
+                "fix": "Add a combat peak.",
+            },
+            {
+                "axis": "art",
+                "severity": "moderate",
+                "evidence": "1 wall texture",
+                "fix": "Diversify textures.",
+            },
+            {
+                "axis": "design",
+                "severity": "major",
+                "evidence": "5 sectors",
+                "fix": "Add an optional wing.",
+            },
+        ],
+    )
+    n1 = sum(1 for t in repaired.get("things") or [] if t.get("type") in monsters)
+    walls1 = {r.get("wall_texture") for r in repaired.get("rooms") or []}
+    assert n1 > n0
+    assert n1 >= 10
+    assert len(walls1) >= max(2, len(walls0))
+    assert any(r.get("id") == "critic_wing" for r in repaired.get("rooms") or [])
+
+
+def test_stage2_prompt_includes_feedback():
+    from pipeline import stage2_layout
+
+    captured: dict[str, str] = {}
+
+    def fake_chat(prompt, model="x", api_base="y"):
+        captured["prompt"] = prompt
+        return json.dumps({"name": "x", "rooms": [], "things": []})
+
+    orig = stage2_layout._chat
+    stage2_layout._chat = fake_chat
+    try:
+        stage2_layout.brief_to_layout(
+            "a small techbase",
+            use_few_shot=False,
+            use_classic=False,
+            use_lessons=True,
+            critic_feedback=[
+                {
+                    "axis": "fun",
+                    "severity": "major",
+                    "evidence": "3 monsters in 5 sectors",
+                    "fix": "Add a second fight after the shotgun.",
+                }
+            ],
+        )
+    finally:
+        stage2_layout._chat = orig
+    prompt = captured.get("prompt") or ""
+    assert "3 monsters in 5 sectors" in prompt
+    assert "Add a second fight after the shotgun." in prompt
+    assert "critic report" in prompt.lower()
 
 
 if __name__ == "__main__":
@@ -256,4 +394,9 @@ if __name__ == "__main__":
     test_project1_william_training_labels_differ()
     test_hollow_clones_expand_knn()
     test_auto_ollama_falls_back_offline()
+    test_title_matched_pans_drag_trouble()
+    test_qwen_notes_do_not_own_headline()
+    test_holdout_stems_not_in_knn()
+    test_repair_adds_monsters_and_textures()
+    test_stage2_prompt_includes_feedback()
     print("ok")

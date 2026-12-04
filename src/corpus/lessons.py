@@ -52,3 +52,28 @@ def format_lessons_block(theme_query: str, *, k: int = 4) -> str:
     if not items:
         return ""
     return "\n".join(f"- {x}" for x in items)
+
+
+def load_layout_feedback(name: str, root: Path | None = None) -> list[dict]:
+    """Per-map critic feedback from the last eval_wad report, if present."""
+    root = root or ROOT
+    path = root / "data" / "train" / "eval" / "wad_reports" / f"{name}.taste.json"
+    if not path.is_file():
+        return []
+    try:
+        report = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return []
+    rows = report.get("feedback") or []
+    return [r for r in rows if isinstance(r, dict) and r.get("fix")]
+
+
+def format_feedback_block(feedback: list[dict], *, k: int = 6) -> str:
+    lines = []
+    for row in feedback[:k]:
+        axis = row.get("axis") or "design"
+        sev = row.get("severity") or "moderate"
+        evidence = row.get("evidence") or ""
+        fix = row.get("fix") or ""
+        lines.append(f"- [{axis}/{sev}] {evidence}. Fix: {fix}")
+    return "\n".join(lines)

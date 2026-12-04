@@ -29,6 +29,14 @@ WAD_PAIRS = [
     ("Project1", "nuclear_plant_v0"),
 ]
 
+# Unseen files (not in kNN fit).
+HOLDOUT_PAIRS = [
+    ("Project1", "simple"),
+    ("Project1", "proto_two_rooms"),
+    ("William", "simple"),
+    ("William", "proto_two_rooms"),
+]
+
 
 def _pearson(xs: list[float], ys: list[float]) -> float:
     n = len(xs)
@@ -92,11 +100,12 @@ def _index_wads(root: Path | None = None) -> dict[str, Path]:
     return {p.stem: p for p in iter_wads(root)}
 
 
-def pairwise_wad_report(root: Path | None = None) -> dict[str, Any]:
+def score_named_wads(
+    names: list[str], root: Path | None = None
+) -> tuple[dict[str, float], dict[str, dict[str, Any]]]:
     wads = _index_wads(root)
     headlines: dict[str, float] = {}
     reports: dict[str, dict[str, Any]] = {}
-    names = sorted({a for a, _ in WAD_PAIRS} | {b for _, b in WAD_PAIRS})
     for name in names:
         path = wads.get(name)
         if path is None:
@@ -104,10 +113,16 @@ def pairwise_wad_report(root: Path | None = None) -> dict[str, Any]:
         report = evaluate_wad(path, use_ollama=False)
         reports[name] = report
         headlines[name] = float(report["headline"])
+    return headlines, reports
+
+
+def _pair_rows(
+    pairs: list[tuple[str, str]], headlines: dict[str, float]
+) -> dict[str, Any]:
     rows = []
     wins = 0
     n = 0
-    for left, right in WAD_PAIRS:
+    for left, right in pairs:
         if left not in headlines or right not in headlines:
             continue
         ok = headlines[left] > headlines[right]
@@ -123,13 +138,75 @@ def pairwise_wad_report(root: Path | None = None) -> dict[str, Any]:
             }
         )
     return {
-        "headlines": headlines,
         "pairs": rows,
         "accuracy": round(wins / n, 3) if n else 0.0,
         "n": n,
         "wins": wins,
-        "reports": reports,
     }
+
+
+def pairwise_wad_report(root: Path | None = None) -> dict[str, Any]:
+    names = sorted({a for a, _ in WAD_PAIRS} | {b for _, b in WAD_PAIRS})
+    headlines, reports = score_named_wads(names, root)
+    scored = _pair_rows(WAD_PAIRS, headlines)
+    return {
+        "headlines": headlines,
+        "reports": reports,
+        **scored,
+    }
+
+
+def holdout_pairwise_report(
+    headlines: dict[str, float],
+    reports: dict[str, dict[str, Any]],
+) -> dict[str, Any]:
+    scored = _pair_rows(HOLDOUT_PAIRS, headlines)
+    stub_ok = True
+    stub_n = 0
+    for left, right in HOLDOUT_PAIRS:
+        if right != "proto_two_rooms":
+            continue
+        if left not in headlines or right not in headlines:
+            continue
+        stub_n += 1
+        stub_ok = stub_ok and headlines[left] > headlines[right]
+    simple_ok = True
+    simple_n = 0
+    simple = reports.get("simple") or {}
+    simple_label = (simple.get("completeness") or {}).get("label")
+    if simple_label in {"stub", "straightforward"}:
+        for left, right in HOLDOUT_PAIRS:
+            if right != "simple":
+                continue
+            if left not in headlines or right not in headlines:
+                continue
+            simple_n += 1
+            simple_ok = simple_ok and headlines[left] > headlines[right]
+    return {
+        **scored,
+        "stub_ok": stub_ok if stub_n else False,
+        "stub_n": stub_n,
+        "simple_ok": simple_ok if simple_n else True,
+        "simple_n": simple_n,
+        "simple_label": simple_label,
+    }
+
+
+def holdout_leak_report(root: Path | None = None) -> dict[str, Any]:
+    from critic.wad_model import load_wad_model
+    from train.holdout import load_holdout_stems
+
+    stems = load_holdout_stems(root)
+    model = load_wad_model() or {}
+    blob = " ".join(
+        f"{ex.get('id')} {ex.get('title')}" for ex in (model.get("examples") or [])
+    ).lower()
+    leaked = []
+    for stem in stems:
+        token = stem.lower()
+        if f"wad:{token}" in blob or f" {token} " in f" {blob} ":
+            leaked.append(stem)
+    return {"stems": sorted(stems), "leaked": leaked, "ok": not leaked}
 
 
 def gold_spearman_report() -> dict[str, Any]:
@@ -174,22 +251,29 @@ def feedback_grounded(report: dict[str, Any]) -> bool:
 
 def evaluate_judge(root: Path | None = None) -> dict[str, Any]:
     root = root or ROOT
-    pair = pairwise_wad_report(root)
+    names = sorted(
+        {a for a, _ in WAD_PAIRS + HOLDOUT_PAIRS}
+        | {b for _, b in WAD_PAIRS + HOLDOUT_PAIRS}
+    )
+    headlines, reports = score_named_wads(names, root)
+    pair = {"headlines": headlines, **_pair_rows(WAD_PAIRS, headlines)}
+    holdout = holdout_pairwise_report(headlines, reports)
+    leak = holdout_leak_report(root)
     gold = gold_spearman_report()
-    proto = (pair.get("reports") or {}).get("proto_techbase_v1") or {}
-    brine = (pair.get("reports") or {}).get("brine_pump_station") or {}
-    project1 = (pair.get("reports") or {}).get("Project1") or {}
+    proto = reports.get("proto_techbase_v1") or {}
+    brine = reports.get("brine_pump_station") or {}
+    project1 = reports.get("Project1") or {}
     gates = {
         "pairwise_ge_90": pair["accuracy"] >= 0.9,
         "generated_below_3_3": all(
-            pair["headlines"].get(n, 9) < 3.3
+            headlines.get(n, 9) < 3.3
             for n in ("proto_techbase_v1", "brine_pump_station")
-            if n in pair["headlines"]
+            if n in headlines
         ),
         "full_at_least_4_3": all(
-            pair["headlines"].get(n, 0) >= 4.3
+            headlines.get(n, 0) >= 4.3
             for n in ("Project1", "William")
-            if n in pair["headlines"]
+            if n in headlines
         ),
         "gold_spearman_ge_0_6": gold["spearman"] >= 0.6,
         "proto_feedback_grounded": feedback_grounded(proto) if proto else False,
@@ -200,9 +284,13 @@ def evaluate_judge(root: Path | None = None) -> dict[str, Any]:
         ).lower()
         if proto
         else False,
+        "holdout_unseen": leak["ok"],
+        "holdout_stub_below_full": holdout["stub_ok"],
     }
     return {
-        "pairwise": {k: v for k, v in pair.items() if k != "reports"},
+        "pairwise": pair,
+        "holdout": holdout,
+        "holdout_leak": leak,
         "gold": gold,
         "project1_headline": (project1 or {}).get("headline"),
         "gates": gates,

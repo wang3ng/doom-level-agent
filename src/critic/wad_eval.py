@@ -66,11 +66,15 @@ def evaluate_wad(
         heur,
         neighbors,
         model_taste=knn,
-        llm_taste=llm,
         completeness=completeness["score"],
+        query_title=str(feats.get("title") or path.stem),
     )
     if llm is not None:
-        backend = f"qwen:{ollama_model}"
+        backend = f"qwen-notes:{ollama_model}"
+        for dim in TASTE:
+            note = (llm.get(dim) or {}).get("notes")
+            if note:
+                taste[dim]["notes"] = str(note)[:180]
     elif ollama_error:
         backend = "comments+wad (ollama-fallback)"
     else:
@@ -89,6 +93,9 @@ def evaluate_wad(
         for sim, c in ranked[:4]
     ]
     feedback = feedback_from_features(feats, completeness)
+    extra = (llm or {}).get("_feedback") if isinstance(llm, dict) else None
+    if extra:
+        feedback = _merge_qwen_feedback(feedback, extra, feats)
     lessons = lessons_from_feedback(feedback)
     report = {
         "wad": str(path),
@@ -169,9 +176,10 @@ def ollama_wad_taste(
         )
     }
     user = (
-        "Player comments / gold critics (style only; do not copy titles):\n"
+        "Player comments (style only; do not copy titles):\n"
         + json.dumps(shots, ensure_ascii=False)
-        + "\n\nScore this WAD on fun, intrigue, story, design, art. JSON only.\n"
+        + "\n\nRewrite NOTES for this WAD. Cite sector/monster/texture/path counts from geometry.\n"
+        "You may add at most 3 extra feedback items. Do NOT output a headline; scores are calibrated elsewhere.\n"
         + json.dumps(summary, ensure_ascii=False)
     )
     body = {
@@ -200,17 +208,52 @@ def ollama_wad_taste(
         cell = taste.get(dim) or {}
         if not isinstance(cell, dict):
             cell = {"score": cell, "notes": ""}
-        if cell.get("score") is None:
+        notes = cell.get("notes") or ""
+        score = cell.get("score")
+        if score is None and not notes:
             continue
         out[dim] = {
-            "score": float(cell["score"]),
-            "notes": cell.get("notes") or "",
+            "score": None if score is None else float(score),
+            "notes": notes,
             "method": f"qwen:{model}",
         }
-    if len(out) < 3:
-        raise ValueError(f"Qwen taste JSON missing axes: {sorted(out)}")
+    extra_fb = raw.get("feedback")
+    if isinstance(extra_fb, list):
+        out["_feedback"] = extra_fb[:3]
+    if len([d for d in TASTE if out.get(d, {}).get("notes")]) < 1 and not out.get("_feedback"):
+        raise ValueError(f"Qwen notes JSON empty: {sorted(out)}")
     for dim in TASTE:
         out.setdefault(dim, {"score": None, "notes": "", "method": f"qwen:{model}"})
+    return out
+
+
+def _merge_qwen_feedback(
+    feedback: list[dict[str, Any]],
+    extra: list[Any],
+    feats: dict[str, Any],
+) -> list[dict[str, Any]]:
+    out = list(feedback)
+    for row in extra:
+        if not isinstance(row, dict):
+            continue
+        evidence = str(row.get("evidence") or "")
+        fix = str(row.get("fix") or "")
+        if not evidence or not fix:
+            continue
+        if not any(ch.isdigit() for ch in evidence):
+            continue
+        if "osterity" in (evidence + fix).lower():
+            continue
+        item = {
+            "axis": str(row.get("axis") or "design"),
+            "severity": str(row.get("severity") or "polish"),
+            "evidence": evidence[:180],
+            "fix": fix[:220],
+        }
+        if item not in out:
+            out.append(item)
+        if len(out) >= 8:
+            break
     return out
 
 

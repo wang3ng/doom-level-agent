@@ -1,5 +1,5 @@
 {
-  "n": 5,
+  "n": 10,
   "maps": [
     {
       "wad": "brine_pump_station",
@@ -41,6 +41,19 @@
       }
     },
     {
+      "wad": "proto_two_rooms",
+      "kind": "udmf",
+      "headline": 2.402,
+      "verdict": "weak",
+      "taste": {
+        "fun": 2.431,
+        "intrigue": 2.314,
+        "story": 2.558,
+        "design": 2.347,
+        "art": 2.393
+      }
+    },
+    {
       "wad": "Project1",
       "kind": "classic",
       "headline": 4.476,
@@ -64,6 +77,58 @@
         "story": 4.245,
         "design": 4.65,
         "art": 4.32
+      }
+    },
+    {
+      "wad": "dickie02",
+      "kind": "classic",
+      "headline": 3.513,
+      "verdict": "pass",
+      "taste": {
+        "fun": 3.623,
+        "intrigue": 3.618,
+        "story": 3.77,
+        "design": 3.315,
+        "art": 3.278
+      }
+    },
+    {
+      "wad": "hero",
+      "kind": "classic",
+      "headline": 4.465,
+      "verdict": "pass",
+      "taste": {
+        "fun": 4.51,
+        "intrigue": 4.585,
+        "story": 4.2,
+        "design": 4.65,
+        "art": 4.3
+      }
+    },
+    {
+      "wad": "simple",
+      "kind": "classic",
+      "headline": 4.465,
+      "verdict": "pass",
+      "taste": {
+        "fun": 4.503,
+        "intrigue": 4.598,
+        "story": 4.2,
+        "design": 4.65,
+        "art": 4.3
+      }
+    },
+    {
+      "wad": "trouble",
+      "kind": "classic",
+      "headline": 3.092,
+      "verdict": "weak",
+      "taste": {
+        "fun": 2.55,
+        "intrigue": 3.405,
+        "story": 3.494,
+        "design": 3.108,
+        "art": 3.141
       }
     }
   ]

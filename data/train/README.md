@@ -75,9 +75,11 @@ python tests/test_wad_eval.py
 
 Neighbors need **tag overlap ≥ 0.12** before their scores blend — a 0.06 word-bag hit no longer pastes Osterity notes onto unrelated maps.
 
-**Full vs straightforward:** completeness (size, combat, population, art, path) decides how high a WAD can score. A finished 70-sector map with dozens of monsters can reach the high 4s (Project1 / William **4.46 pass**). A short hub-and-exit layout stays weak even if it has a key (brine **3.00 weak**, proto **2.34 fail**). Community praise cannot inflate a stub, and cannot drag a full map below its geometry floor.
+**Full vs straightforward:** completeness (size, combat, population, art, path) decides how high a WAD can score. A finished 70-sector map with dozens of monsters can reach the high 4s (Project1 / William **4.48 pass**). A short hub-and-exit layout stays weak even if it has a key (brine **3.00 weak**, proto **2.34 fail**). Community praise cannot inflate a stub. Title-matched comments *can* drag a finished map (Trouble **3.09 weak**).
 
 **Judge v0.2:** reports include `feedback[]` (`axis`, `severity`, `evidence`, `fix`) from this WAD's geometry — proto cites 5 sectors / 3 monsters, not Osterity. Empty-parse praise (Pirate Doom II, Eviternity) is no longer `fail`. Title-matched comments beat tag-kNN. Four synthetic hollow clones (no combat / no art / stub size / no path) expand the kNN so it can tell a full map from a hollow one. `scripts/eval_judge.py` checks pairwise ranking and Spearman vs gold excerpts. Gold cards stay holdout.
+
+**Judge v0.3 remaining plan:** `data/corpus/wads/public/` holds compact public PWADs (binaries only). `simple` and `proto_two_rooms` are listed in `data/train/eval/holdout.json` and never enter kNN fit. Qwen on william rewrites notes / extra feedback; it does not move the headline. Weak generated maps get a `repair` SFT record from `apply_feedback_repairs`. Stage 2 honors per-map `feedback[]` via `--previous-layout` or `--feedback`. Brine and proto stay below pass.
 
 Chat schema (one JSON object per line):
 

@@ -11,6 +11,8 @@ data/maps/*.txt
 !data/maps/brine_pump_station.txt
 !data/maps/nuclear_plant_v0.wad
 !data/maps/nuclear_plant_v0.txt
+!data/maps/proto_two_rooms.wad
+!data/maps/proto_two_rooms.txt
 data/screenshots/*
 !data/screenshots/.gitkeep
 data/scores/*

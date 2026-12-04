@@ -105,30 +105,22 @@ TASTE_TERMS: dict[str, tuple[str, ...]] = {
     ),
 }
 
-WAD_TASTE_SYSTEM = """You are a Doom map critic. Score a WAD on player experience.
-Axes (0-5):
-- fun: combat/gameplay pacing — is it enjoyable to play?
-- intrigue: secrets, keys, optional wings, puzzles — is it interesting to explore?
-- story: atmosphere, theme, sense of place
-- design: readable layout, landmarks, flow
-- art: textures, lighting, visual identity
+WAD_TASTE_SYSTEM = """You write NOTES and extra feedback for a Doom WAD. You do NOT own the headline.
+Axes: fun, intrigue, story, design, art.
+The calibrated score is computed elsewhere (comments + geometry + kNN). Ignore any urge to set overall.
 Output ONLY JSON:
 {
   "taste": {
-    "fun": {"score": 0-5, "notes": "..."},
-    "intrigue": {"score": 0-5, "notes": "..."},
-    "story": {"score": 0-5, "notes": "..."},
-    "design": {"score": 0-5, "notes": "..."},
-    "art": {"score": 0-5, "notes": "..."}
+    "fun": {"notes": "..."},
+    "intrigue": {"notes": "..."},
+    "story": {"notes": "..."},
+    "design": {"notes": "..."},
+    "art": {"notes": "..."}
   },
-  "overall": 0-5,
-  "verdict": "pass" | "weak" | "fail",
-  "feedback": [{"axis": "...", "severity": "major|moderate|polish", "evidence": "geometry fact", "fix": "layout rule"}],
-  "lessons": ["short actionable notes"]
+  "feedback": [{"axis": "...", "severity": "major|moderate|polish", "evidence": "geometry fact with a number", "fix": "layout rule"}]
 }
-5 = Cacoward-tier, 3 = competent idgames map, 1 = dull/ugly/confusing.
-Use player comments as taste context. Cite THIS map's sector/monster/texture/path counts in evidence.
-Do not copy another WAD's title or lessons. Geometry is the floor for full maps.
+Cite THIS map's sector/monster/texture/path counts in every note and evidence line.
+At most 3 extra feedback items. Do not copy another WAD's title (no Osterity).
 No markdown fences.
 """
 
@@ -540,24 +532,36 @@ def blend_taste(
     model_taste: dict[str, dict[str, Any]] | None = None,
     llm_taste: dict[str, dict[str, Any]] | None = None,
     completeness: float | None = None,
+    query_title: str | None = None,
 ) -> dict[str, dict[str, Any]]:
     out: dict[str, dict[str, Any]] = {}
     for dim in TASTE:
         h = heuristic[dim]["score"]
-        gold_vals = []
+        analog_vals: list[tuple[float, float]] = []
+        title_vals: list[tuple[float, float]] = []
         notes = heuristic[dim].get("notes") or ""
+        titled = False
         for sim, card in neighbors:
             cell = (card.get("taste") or {}).get(dim) or {}
-            if cell.get("score") is not None:
-                gold_vals.append((max(sim, 0.05), float(cell["score"])))
-                if cell.get("notes"):
-                    notes = str(cell["notes"])[:180]
-        if gold_vals:
-            wsum = sum(s * v for s, v in gold_vals)
-            w = sum(s for s, _ in gold_vals)
-            gscore = wsum / w if w else None
-        else:
-            gscore = None
+            if cell.get("score") is None:
+                continue
+            pair = (max(sim, 0.05), float(cell["score"]))
+            if query_title and _title_sim(query_title, card) >= 0.7:
+                title_vals.append(pair)
+                titled = True
+            else:
+                analog_vals.append(pair)
+            if cell.get("notes"):
+                notes = str(cell["notes"])[:180]
+        def _wavg(vals: list[tuple[float, float]]) -> float | None:
+            if not vals:
+                return None
+            wsum = sum(s * v for s, v in vals)
+            w = sum(s for s, _ in vals)
+            return wsum / w if w else None
+
+        tscore = _wavg(title_vals)
+        gscore = _wavg(analog_vals)
         mscore = _cell_score(model_taste, dim)
         lscore = _cell_score(llm_taste, dim)
         fullness = 0.55 if completeness is None else float(completeness)
@@ -567,8 +571,9 @@ def blend_taste(
             mscore = _scale_by_fullness(mscore, fullness)
         if lscore is not None:
             lscore = _scale_by_fullness(lscore, fullness)
-        # A full finished WAD's geometry is a floor: comments may lift, not drag.
-        if fullness >= 0.70:
+        # Analog comments cannot drag a finished map. Title-matched comments can:
+        # they are about THIS WAD (e.g. Trouble on Titan).
+        if fullness >= 0.70 and not titled:
             if gscore is not None:
                 gscore = max(gscore, h)
             if mscore is not None:
@@ -578,14 +583,21 @@ def blend_taste(
         if lscore is not None and (llm_taste or {}).get(dim, {}).get("notes"):
             notes = str(llm_taste[dim]["notes"])[:180]
         parts: list[tuple[float, float, str]] = []
-        if lscore is not None:
-            # Qwen on william is the reader; comments keep it honest.
-            parts.append((0.45, lscore, "qwen"))
+        if tscore is not None:
+            # Comments about this WAD outrank analog kNN, even on a full map.
+            parts = [(0.25, h, "heuristic"), (0.50, tscore, "title-comments")]
             if gscore is not None:
-                parts.append((0.30, gscore, "comments"))
+                parts.append((0.15, gscore, "comments"))
             if mscore is not None:
-                parts.append((0.15, mscore, "knn"))
-            parts.append((0.10, h, "heuristic"))
+                parts.append((0.10, mscore, "knn"))
+        elif lscore is not None:
+            # Qwen notes may exist; scores stay comments+geometry unless explicitly passed.
+            parts.append((0.20, lscore, "qwen"))
+            if gscore is not None:
+                parts.append((0.40, gscore, "comments"))
+            if mscore is not None:
+                parts.append((0.20, mscore, "knn"))
+            parts.append((0.20, h, "heuristic"))
         elif gscore is not None and mscore is not None:
             parts = [(0.30, h, "heuristic"), (0.45, gscore, "comments"), (0.25, mscore, "knn")]
         elif gscore is not None:

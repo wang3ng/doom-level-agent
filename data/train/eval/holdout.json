@@ -1,0 +1,4 @@
+{
+  "stems": ["simple", "proto_two_rooms"],
+  "note": "Never fit the kNN on these files. scripts/eval_judge.py scores them as unseen holdout. Gold critic cards remain a separate holdout."
+}

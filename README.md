@@ -96,8 +96,10 @@ doom-level-agent/
 │   ├── build_sft_pack.py     ← verified + community → data/train/sft.jsonl
 │   ├── harvest_reviews.py    ← gold critic index (Cacoward catalog + idgames)
 │   ├── train_wad_critic.py   ← comments + WAD geometry → taste kNN / SFT
+│   ├── fetch_public_wads.py  ← compact public PWADs (binaries, no TEXTFILEs)
 │   ├── eval_level.py         ← layered eval model for generated layouts
-│   └── eval_wad.py           ← fun / intrigue / story / design / art for any .wad
+│   ├── eval_wad.py           ← fun / intrigue / story / design / art for any .wad
+│   └── eval_judge.py         ← pairwise + holdout + gold Spearman gates
 ├── tests/
 │   ├── test_build.py
 │   ├── test_hull_gate.py
@@ -128,15 +130,16 @@ doom-level-agent/
 | Layered metrics report | **v0** | `scripts/eval_level.py` — playable / trajectory / design / community → headline |
 | Training pack | **v0** | Verified layout SFT + idgames comment critic; `data/train/` |
 | Eval critic (gold) | **v0** | Cacoward/Wadazine/idgames holdout cards; gold-kNN (+ optional Ollama) |
-| WAD taste critic | **v0.2** | General judge: grounded feedback, hollow-clone kNN, pairwise eval. Full WADs high 4s; our short maps stay weak. Qwen on william writes notes only |
+| WAD taste critic | **v0.3** | Public contrastive PWADs + unseen holdout; Qwen notes-only; repair SFT from `feedback[]`; Stage 2 consumes per-map critic reports |
 | Mid report + talk | **in progress** | Due Oct 19 (`mid-presentation.md`) |
 | Human eval protocol | **planned** | Final term; annotations already pluggable |
 | GitHub remote | **this repo** | |
 
 **Changelog (newest first)**
 
+- *Judge v0.3:* public idgames PWADs (`simple` holdout, `trouble`/`dickie02`/`hero` train); `proto_two_rooms` is an unseen stub; Qwen may only rewrite notes and extra `feedback[]` — headline stays comments+geometry; weak reports become repair SFT; Stage 2 `--previous-layout` injects that map's `feedback[]`. Do not raise brine/proto to pass.
 - *Judge v0.2:* geometry-grounded `feedback[]` (axis / evidence / fix) instead of analog lesson paste; empty-parse praise is no longer `fail`; Project1 vs William get distinct labels; four synthetic hollow clones expand the kNN; `scripts/eval_judge.py` gates pairwise ranking and gold Spearman. Gold stay eval holdout.
-- *Fullness:* complete WADs (size, combat, art, path) score high 4s — Project1/William **4.46 pass**. Short generated maps stay weak: brine **3.00 weak**, nuclear **3.17 weak**, proto **2.34 fail**. Community comments cannot inflate a stub, and cannot drag a finished map below its geometry floor.
+- *Fullness:* complete WADs (size, combat, art, path) score high 4s — Project1/William **4.48 pass**. Short generated maps stay weak: brine **3.00 weak**, nuclear **3.17 weak**, proto **2.34 fail**. Title-matched pans can still drag a full map (Trouble **3.09 weak**). Unseen holdout: `simple` **4.47 pass**, `proto_two_rooms` **2.40 weak**.
 - *Community harvest:* Cacoward / Wadazine / idgames / Doomworld comments in `data/train/community/reviews.json` train the WAD taste critic. Neighbors need tag overlap ≥ 0.12 so weak word-bag hits cannot steal another map's notes.
 - *WAD taste critic:* score any classic or UDMF `.wad` on **fun, intrigue, story, design, art**. On william, Qwen (Ollama) reads the WAD + nearest player comments; otherwise comments + geometry kNN. Gold stays layout-SFT holdout.
 - *Eval model:* harvest Cacoward catalogs + gold critic cards (holdout); layered scorer `playable / trajectory / design / community` via `scripts/eval_level.py`. Brine and nuclear **pass** (~3.8/5); proto maps stay weak. Optional `--ollama`. Gold stays out of SFT.
@@ -250,6 +253,9 @@ python scripts/eval_level.py --all
 python scripts/harvest_community.py
 python scripts/train_wad_critic.py --offline
 python scripts/eval_wad.py --offline --wad data/corpus/wads/Project1.wad
+python scripts/eval_judge.py
+python scripts/run_pipeline.py --layout data/layouts/proto_two_rooms.json \
+  --out data/maps/proto_two_rooms.wad
 # on william (Ollama + Qwen; auto-detected):
 python scripts/eval_wad.py --wad data/corpus/wads/William.wad
 python scripts/eval_wad.py --qwen qwen2.5:7b

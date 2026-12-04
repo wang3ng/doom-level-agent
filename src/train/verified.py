@@ -236,6 +236,39 @@ def card_brief_records(root: Path | None = None) -> list[ChatRecord]:
     return rows
 
 
+def wad_repair_records(root: Path | None = None) -> list[ChatRecord]:
+    """SFT: critic feedback on a generated WAD → repaired layout JSON."""
+    root = root or ROOT
+    from critic.wad_eval import evaluate_wad
+    from train.wad_repair import apply_feedback_repairs, repair_record
+
+    from train.holdout import load_holdout_stems
+
+    holdout = load_holdout_stems(root)
+    rows: list[ChatRecord] = []
+    for name, layout in load_passing_layouts(root):
+        if name.lower() in holdout:
+            continue
+        wad = None
+        for folder in (root / "data" / "maps", root / "data" / "corpus" / "wads"):
+            candidate = folder / f"{name}.wad"
+            if candidate.is_file():
+                wad = candidate
+                break
+        if wad is None:
+            continue
+        report = evaluate_wad(wad, use_ollama=False)
+        if not report.get("feedback"):
+            continue
+        if report.get("verdict") == "pass" and (report.get("completeness") or {}).get(
+            "label"
+        ) == "full":
+            continue
+        repaired = apply_feedback_repairs(layout, report["feedback"])
+        rows.append(repair_record(name, layout, report, repaired))
+    return rows
+
+
 def build_verified_records(root: Path | None = None) -> list[ChatRecord]:
     root = root or ROOT
     rows: list[ChatRecord] = []
@@ -243,4 +276,5 @@ def build_verified_records(root: Path | None = None) -> list[ChatRecord]:
         rows.extend(layout_records(name, layout))
     rows.extend(classic_part_records(root))
     rows.extend(card_brief_records(root))
+    rows.extend(wad_repair_records(root))
     return rows

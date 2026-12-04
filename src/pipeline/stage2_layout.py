@@ -91,6 +91,8 @@ def brief_to_layout(
     classic_k: int = 2,
     use_lessons: bool = True,
     lesson_k: int = 4,
+    critic_feedback: list | None = None,
+    previous_layout: str | None = None,
 ) -> dict[str, Any]:
     user = f"Design a small playable Doom layout for this brief:\n{brief}\n"
     if use_classic:
@@ -120,13 +122,27 @@ def brief_to_layout(
             pass
     if use_lessons:
         try:
-            from corpus.lessons import format_lessons_block
+            from corpus.lessons import (
+                format_feedback_block,
+                format_lessons_block,
+                load_layout_feedback,
+            )
 
             lessons = format_lessons_block(brief, k=lesson_k)
             if lessons:
                 user += (
-                    "\nHonor these player-comment lessons (do NOT copy those maps):\n"
+                    "\nHonor these layout lessons (do NOT copy other maps):\n"
                     + lessons
+                    + "\n"
+                )
+            feedback = list(critic_feedback or [])
+            if not feedback and previous_layout:
+                feedback = load_layout_feedback(previous_layout)
+            if feedback:
+                user += (
+                    "\nHonor this critic report on the previous draft "
+                    "(cite the evidence; apply each fix):\n"
+                    + format_feedback_block(feedback)
                     + "\n"
                 )
         except Exception:

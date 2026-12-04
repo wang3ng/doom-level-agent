@@ -1,9 +1,9 @@
 {
-  "n_records": 54,
-  "n_model_examples": 9,
+  "n_records": 57,
+  "n_model_examples": 12,
   "jsonl": "/workspace/data/train/wad_taste.jsonl",
   "model": "/workspace/data/train/eval/wad_taste_model.json",
   "by_task": {
-    "taste": 54
+    "taste": 57
   }
 }

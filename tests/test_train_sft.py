@@ -117,6 +117,7 @@ def test_pack_writes_jsonl(tmp_path: Path):
     tasks = {r.task for r in records}
     assert "verified" in sources and "community" in sources
     assert "layout" in tasks and "critic" in tasks
+    assert any(r.task == "repair" and "wad_critic" in r.id for r in records)
     layout_rec = next(r for r in records if r.task == "layout" and "brine" in r.id)
     body = json.loads(layout_rec.messages[-1]["content"])
     assert body["name"] == "brine_pump_station"

@@ -96,16 +96,31 @@ def taste_from_card(card: dict[str, Any]) -> dict[str, dict[str, Any]]:
     return taste
 
 
-def iter_wads(root: Path | None = None) -> list[Path]:
+def iter_wads(
+    root: Path | None = None,
+    *,
+    include_holdout: bool = True,
+) -> list[Path]:
     root = root or ROOT
+    from train.holdout import load_holdout_stems
+
     found: list[Path] = []
     skip = {"test_map01"}
-    for folder in (root / "data" / "maps", root / "data" / "corpus" / "wads"):
+    holdout = set() if include_holdout else load_holdout_stems(root)
+    folders = [
+        root / "data" / "maps",
+        root / "data" / "corpus" / "wads",
+        root / "data" / "corpus" / "wads" / "public",
+    ]
+    seen: set[str] = set()
+    for folder in folders:
         if not folder.is_dir():
             continue
         for wad in sorted(folder.glob("*.wad")):
-            if wad.stem.lower() in skip:
+            stem = wad.stem.lower()
+            if stem in skip or stem in holdout or stem in seen:
                 continue
+            seen.add(stem)
             found.append(wad)
     return found
 
@@ -152,15 +167,27 @@ def labeled_wad_example(
             heur,
             neighbors,
             model_taste=card_taste,
-            llm_taste=llm,
             completeness=fullness,
+            query_title=wad.stem,
         )
         source = "card+comments+qwen" if llm else "card+comments"
     else:
-        taste = blend_taste(heur, neighbors, llm_taste=llm, completeness=fullness)
+        taste = blend_taste(
+            heur, neighbors, completeness=fullness, query_title=wad.stem
+        )
         source = "comments+qwen" if llm else "comments+heuristic"
     taste = _apply_wad_profile(wad.stem, taste)
+    if llm:
+        for dim in TASTE:
+            note = (llm.get(dim) or {}).get("notes")
+            if note:
+                taste[dim]["notes"] = str(note)[:180]
     feedback = feedback_from_features(feats, wad_completeness(feats))
+    extra = llm.get("_feedback") if isinstance(llm, dict) else None
+    if extra:
+        from critic.wad_eval import _merge_qwen_feedback
+
+        feedback = _merge_qwen_feedback(feedback, extra, feats)
     return {
         "id": f"wad:{wad.stem}",
         "title": wad.stem,
@@ -429,7 +456,7 @@ def build_taste_pack(
         labeled_wad_example(
             w, root, use_ollama=bool(use_ollama), ollama_model=model_name
         )
-        for w in iter_wads(root)
+        for w in iter_wads(root, include_holdout=False)
     ]
     full = next((ex for ex in examples if (ex.get("features") or {}).get("n_sectors", 0) >= 40), None)
     if full is not None:

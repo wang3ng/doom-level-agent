@@ -24,7 +24,7 @@ def list_map_names(path: Path | str) -> list[str]:
                 names.append(lumps[i - 1].name)
             elif not names:
                 names.append("MAP01")
-        elif _is_map_marker(L.name) and L.data == b"":
+        elif _is_map_marker(L.name):
             names.append(L.name)
     # unique preserve order
     out: list[str] = []

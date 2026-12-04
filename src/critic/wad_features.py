@@ -27,6 +27,16 @@ MONSTER_TYPES = {
 UDMF_EXIT_SPECIALS = {11, 51, 52, 124, 197, 198, 243}
 SECRET_SPECIAL = 9
 
+# Filename stem → comment-bank title so title-match beats analog kNN.
+TITLE_HINTS = {
+    "trouble": "Trouble on Titan",
+    "simple": "simple",
+    "dickie02": "dickie02",
+    "hero": "hero",
+    "project1": "Project1",
+    "william": "William",
+}
+
 FEATURE_KEYS = [
     "n_sectors",
     "n_linedefs",
@@ -314,7 +324,7 @@ def extract_wad_features(
     feats["wad"] = str(path)
     feats["kind"] = kind
     feats["maps"] = names
-    feats["title"] = path.stem
+    feats["title"] = TITLE_HINTS.get(path.stem.lower(), path.stem)
     return feats
 
 
