@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from critic.layers import format_metrics, layered_metrics  # noqa: E402
 from critic.metrics import summarize  # noqa: E402
 from critic.scorer import format_score_report, score_layout  # noqa: E402
 from pipeline.stage1_image import generate_concept_image  # noqa: E402
@@ -50,11 +51,17 @@ def main() -> int:
     print("metrics:", json.dumps(summarize(layout), indent=2))
     if args.score:
         report = score_layout(layout)
+        layered = layered_metrics(layout, design_report=report)
         print(format_score_report(report))
+        print()
+        print(format_metrics(layered))
         score_path = ROOT / "data" / "scores" / f"{layout.get('name', 'layout')}.json"
         score_path.parent.mkdir(parents=True, exist_ok=True)
         score_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
+        metrics_path = score_path.with_name(f"{score_path.stem}.metrics.json")
+        metrics_path.write_text(json.dumps(layered, indent=2), encoding="utf-8")
         print(f"score report: {score_path}")
+        print(f"layered metrics: {metrics_path}")
     wad = build_map(layout, args.out)
     print(f"wrote {wad}")
     print(f"udmf text: {wad.with_suffix('.txt')}")

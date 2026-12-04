@@ -33,6 +33,8 @@ Next:
 
 ## 3. Layered metrics
 
+Implemented in `src/critic/layers.py`. `scripts/score_level.py` and `run_pipeline.py --score` write `data/scores/<name>.metrics.json`.
+
 Produce one report per map (`data/scores/<name>.metrics.json`):
 
 | Layer | How it is computed | Scale |
