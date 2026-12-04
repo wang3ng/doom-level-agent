@@ -54,20 +54,69 @@ Trajectory checks (from layout JSON, cheap):
 - `hub_return`: key detour returns through the hub before the gate
 - `landmark_clearance`: solid props ≥ 64u from every portal midline
 
-Vision criteria stay out of the headline until GZDoom screenshot capture exists.
+Vision criteria stay out of the headline until GZDoom screenshot capture exists. The headline's design term is replaced by the non-vision band mean in repair slice R5; until then design repair does not run.
 
 Supports **RQ3**: do playable + trajectory scores agree with human fair-play outcomes better than design heuristics alone? The metric suite is only a contribution if this agreement is shown.
 
 ## 4. Verifier-guided repair loop (Rocktäschel)
 
-Grounding: open-endedness as "novel but learnable" artifacts; self-improvement loops (Promptbreeder); cheap, harsh simulators (NetHack Learning Environment) that make iteration affordable.
+Status: **planned**. Trajectory checks already return `code`, `room`, and `fix`. Hull issues are still `code` plus `message`. Design repair waits on R5.
 
-- Turn each gate / trajectory failure into a structured, localized message (`code`, room id, coordinates, suggested fix class).
-- Feed messages back to Stage 2 for a bounded number of rounds; log repairs-to-pass.
-- Compare against free-form LLM/VLM critique of the same map.
-- Supports **RQ2**: does structured feedback fix more failures per round than free-form critique?
+Grounding: open-endedness as "novel but learnable" artifacts; self-improvement loops (Promptbreeder); cheap, harsh simulators (NetHack Learning Environment) that make iteration affordable. Supports **RQ2**: does structured feedback fix more failures per round than free-form critique?
+
+The generator proposes layout JSON. The compiler and `layered_metrics` accept or reject it. The model does not write a WAD. One fault is sent per round. A candidate is kept only when that fault clears and the hull gate still passes. Otherwise the previous layout is restored and the round counts as rejected.
+
+### Message contract
+
+Every fault the loop can send has the same fields:
+
+| Field | Meaning |
+| --- | --- |
+| `layer` | `playable`, `trajectory`, or `design` |
+| `code` | Hull code or trajectory code |
+| `room` | Room id when the check has one |
+| `fix` | Fix class |
+| `detail` | One sentence |
+
+`repair_faults` returns hull faults while playable is 0. Otherwise it returns the first failing trajectory check in `CHECKS` order. It does not parse prose.
+
+### Accept rule
+
+1. Playable 0: repair hull faults only.
+2. Playable 5 with any trajectory miss: repair that first miss. Cap at 4 rounds.
+3. Playable 5 and trajectory 5: stop. Design rounds exist only after R5, and then at most 2.
+
+Each round is appended to `data/scores/<name>.repair.json` with the fault, the fix, whether it was accepted, and the check results before and after.
+
+### Slices
+
+**R1. Fault list.** Add `layer` on trajectory results. Extend `HullIssue` with optional `room` and `fix`. `repair_faults(metrics)` implements the order above. Test it on the brine landmark miss and on a prop that fails the hull gate.
+
+**R2. Local fixes, no model.** `src/pipeline/repair.py` applies an edit in code when it is local:
+
+- `use_lift`: set that connection's `kind` to `lift` when the floor delta is over 24.
+- `shift_prop_off_portal`: move the named solid until landmark clearance passes, and keep it inside its room.
+
+`scripts/repair_layout.py --layout --rounds N` runs R1 and R2 and writes the trace. Tests: a tall-step fixture and an on-midline prop clear that check with the hull still clean. These fix classes return "needs model" and do not invent geometry: `move_key_before_lock`, `route_key_through_hub`, `place_weapon_before_peak`, `reduce_early_trash`, `bind_exit_to_objective`, `add_weapon`, `add_hub`.
+
+**R3. Model revise.** `revise_layout(layout, brief, fault)` in `stage2_layout.py`. Same system prompt as generation, plus: return a full layout, keep room ids, and change only what `fix` and `detail` require. Temperature 0.2. Schema-invalid JSON is a rejected round. CI uses a fake reviser with a canned edit. A live Ollama run is `repair_layout.py --ollama` on william, not a default test.
+
+**R4. Driver.** The R2 script calls the model only for fix classes R2 does not handle. It rejects a playable regression, restores the previous layout, and stops at a trajectory pass or the round cap. The trace's accepted-round count is repairs-to-pass.
+
+**R5. Design bands, then design repair.** The headline's design term becomes the mean of six non-vision criteria scored as bands: breadcrumbs, intensity curve, choke points and arenas, symmetry, introduction, escalation. The room-count multiplier stays off that mean. Vision proxies and annotations stay side fields. Design rounds may run only on a map that already passes trajectory.
+
+**R6. Archive and the comparison.** Tag each passing map with the patterns it contains (key loop, lift, closet) and keep one layout per pattern under `data/archive/`. The comparison uses one model and one round cap on a frozen brief list, three arms: no repair, one free-form critique paragraph, structured one-fault messages. Report verified-finishable rate, repairs-to-pass, and how many patterns the passing set covers. Start the briefs from `data/briefs/`. Run the comparison only after R4 accepts and rejects correctly on fixtures.
+
+### Done when
+
+- The tall step and the midline prop clear without a model, the trace is written, and the hull still passes.
+- Key-behind-lock clears under the fake reviser, and a fake edit that breaks the hull is rejected.
+- Design rounds cannot run before R5.
+- The three-arm comparison is a script over a frozen brief list.
 
 ## 5. Diversity (stretch, after 1–4 are reliable)
+
+R6 keeps one passing layout per pattern. This section is the fuller archive, after that loop accepts and rejects correctly.
 
 - Quality–diversity archive over level patterns (L-hub, lift return, key loop, nukage hero walk, closet ambush), keeping only maps that pass the gate.
 - Remix classic corpus parts (Guzdial & Riedl conceptual blending) as few-shot references.
@@ -89,8 +138,10 @@ Grounding: open-endedness as "novel but learnable" artifacts; self-improvement l
 | --- | --- |
 | Oct 19 (mid) | IR schema + validator; gate as hard build step with regression tests; layered metrics on 10+ maps; failure gallery labeled by check; brief → IR → verified WAD demo |
 | Nov | Critical-path block in schema; key-aware BFS; repair loop v1; brief set frozen |
-| Dec 9 (poster) | Baselines + ablations (RQ1, RQ2); human fair-play study (RQ3) |
-| Dec 15 (report) | NeurIPS-style report; release IR, compiler, gate, metrics, briefs |
+| Dec 9 (poster) | Show R1–R4 on fixtures, plus one live trace if william is up. RQ2 numbers wait on R6. |
+| Dec 15 (report) | R6 on the frozen brief list. Release compiler, gate, metrics, and the repair trace format. |
+
+Oct 19 and Nov are the original schedule. Remaining repair work is the R1–R6 sequence above.
 
 ## References
 
