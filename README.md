@@ -77,6 +77,7 @@ doom-level-agent/
 │   └── critic/
 │       ├── metrics.py
 │       ├── layers.py         ← playable / trajectory / design / headline
+│       ├── bands.py          ← six structural design bands
 │       ├── scorer.py         ← design rubric
 │       └── vlm_critic.py     ← stub
 ├── data/
@@ -118,7 +119,7 @@ doom-level-agent/
 | VLM critic / GZDoom capture | **stub** | |
 | Proposal PDF | **revised** | Verified-generation framing, RQ1–RQ3, Riedl / Rocktäschel grounding |
 | Plan directions | **done** | `docs/plan_directions.md` |
-| Layered metrics report | **v0** | `critic.layers`: playable 0/5, trajectory pass-rate, design rubric, headline 0.65/0.35 → `data/scores/<name>.metrics.json` |
+| Layered metrics report | **v0 + bands** | Headline design term is six structural bands (`critic.bands`). Rubric float kept as `design.rubric_score`. Key-aware walk refuses a locked door until the card's room is entered. Optional wings are left out of the early-combat cap. Lane clearance is 32u. |
 | Repair loop | **planned** | R1–R6 in `docs/plan_directions.md` §4. Trajectory faults already carry code, room, and fix. |
 | Mid report + talk | **in progress** | Due Oct 19 (`mid-presentation.md`) |
 | Human eval protocol | **planned** | Final term; annotations already pluggable |
@@ -126,6 +127,7 @@ doom-level-agent/
 
 **Changelog (newest first)**
 
+- *Designer-gap grader:* key-aware spawn→exit walk (`WALK_KEY_PATH`); early-combat ignores optional and secret wings; portal-axis clearance is 32u so peek cover passes; headline design score is the 0–2 band mean of the six non-vision criteria. Switches, secrets, rendered critique, and the repair driver remain planned.
 - *Repair loop plan:* `docs/plan_directions.md` §4 sequences R1 fault list, R2 local fixes (`use_lift`, `shift_prop_off_portal`), R3 `revise_layout`, R4 accept/reject driver, R5 design bands, R6 pattern archive and the three-arm comparison. One fault per round; a round is kept only when that fault clears and the hull still passes.
 - *Layered metrics:* `src/critic/layers.py` scores playable (hull gate), trajectory (7 JSON checks: exit, key before lock, weapon before peak, early-combat cap, lift-or-step, hub return, 64u landmark clearance), design (rubric, kept separate from the hull collapse), and headline `0.65·trajectory + 0.35·design` (0 if unplayable). `scripts/score_level.py` and `run_pipeline.py --score` write `data/scores/<name>.metrics.json`. Failures carry a code, room, and fix class.
 - *Proposal + plan:* reframed proposal around a critical-path IR, verified compiler, layered metrics, and verifier-guided repair (RQ1–RQ3), grounded in Riedl (plot graphs, islands and bridges) and Rocktäschel (novel-but-learnable, self-improvement loops). Added `docs/plan_directions.md` and mid-presentation requirements.

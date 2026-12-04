@@ -52,9 +52,10 @@ Trajectory checks (from layout JSON, cheap):
 - `early_combat_cap`: at most 1 weak enemy before the first weapon
 - `lift_or_step_ok`: floor delta > 24 uses `kind: lift`
 - `hub_return`: key detour returns through the hub before the gate
-- `landmark_clearance`: solid props ≥ 64u from every portal midline
+- `landmark_clearance`: solid props stay a player width (32u) off the portal walk axis. Peek cover beside the lane passes. A solid on the axis fails.
+- `early_combat_cap`: weak enemies in `optional` or `secret` rooms, and in the corridor that only reaches them, do not count.
 
-Vision criteria stay out of the headline until GZDoom screenshot capture exists. The headline's design term is replaced by the non-vision band mean in repair slice R5; until then design repair does not run.
+Vision criteria stay out of the headline. The headline's design term is the six-band structural score (`critic.bands`). Design repair still waits until that score is the one the loop edits.
 
 Supports **RQ3**: do playable + trajectory scores agree with human fair-play outcomes better than design heuristics alone? The metric suite is only a contribution if this agreement is shown.
 
@@ -103,7 +104,7 @@ Each round is appended to `data/scores/<name>.repair.json` with the fault, the f
 
 **R4. Driver.** The R2 script calls the model only for fix classes R2 does not handle. It rejects a playable regression, restores the previous layout, and stops at a trajectory pass or the round cap. The trace's accepted-round count is repairs-to-pass.
 
-**R5. Design bands, then design repair.** The headline's design term becomes the mean of six non-vision criteria scored as bands: breadcrumbs, intensity curve, choke points and arenas, symmetry, introduction, escalation. The room-count multiplier stays off that mean. Vision proxies and annotations stay side fields. Design rounds may run only on a map that already passes trajectory.
+**R5. Design bands, then design repair.** The band score is in `critic.bands` and is already the headline's design term: breadcrumbs, intensity curve, choke points and arenas, symmetry, introduction, escalation, each 0–2, with the room-count multiplier left out. Vision proxies and annotations stay in `design.rubric_score`. Design rounds may run only on a map that already passes trajectory.
 
 **R6. Archive and the comparison.** Tag each passing map with the patterns it contains (key loop, lift, closet) and keep one layout per pattern under `data/archive/`. The comparison uses one model and one round cap on a frozen brief list, three arms: no repair, one free-form critique paragraph, structured one-fault messages. Report verified-finishable rate, repairs-to-pass, and how many patterns the passing set covers. Start the briefs from `data/briefs/`. Run the comparison only after R4 accepts and rejects correctly on fixtures.
 
@@ -114,7 +115,18 @@ Each round is appended to `data/scores/<name>.repair.json` with the fault, the f
 - Design rounds cannot run before R5.
 - The three-arm comparison is a script over a frozen brief list.
 
-## 5. Diversity (stretch, after 1–4 are reliable)
+## 5. Designer gap (after the grader agrees with a walk)
+
+Built in the grader: key-aware grid walk (`WALK_KEY_PATH` when the card is behind its door), optional wings left out of the early-combat cap, lane clearance at 32u so peek cover passes, and the headline design term as fixed bands.
+
+Still missing before the project can do what a mapper does on foot:
+
+- **Repair R1–R4.** The fault list and the accept/reject driver. The grader can name a bad map and cannot yet revise it.
+- **One switch and one secret.** A linedef that opens a bar, and a use-wall that is off the only route to the exit. `part_designs` already names both. The writer does not build them.
+- **A rendered read.** GZDoom shots plus the VLM stub, so light, texture families, and whether the hub reads are judged from the walk rather than from integers in the JSON.
+- **Human fair play.** A short sheet on a frozen brief list: finishable without cheats, the key reads, the closet is fair, the exit is obvious. That is the check on the bands.
+
+## 6. Diversity (stretch, after 1–4 are reliable)
 
 R6 keeps one passing layout per pattern. This section is the fuller archive, after that loop accepts and rejects correctly.
 

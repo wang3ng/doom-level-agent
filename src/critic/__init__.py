@@ -1,3 +1,4 @@
+from .bands import design_bands
 from .layers import format_metrics, layered_metrics, trajectory_report
 from .metrics import summarize
 from .scorer import format_score_report, score_layout
@@ -10,5 +11,6 @@ __all__ = [
     "format_metrics",
     "layered_metrics",
     "trajectory_report",
+    "design_bands",
     "critique_screenshots",
 ]

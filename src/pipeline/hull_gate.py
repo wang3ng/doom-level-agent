@@ -307,13 +307,38 @@ def check_corridor_clearance(expanded: dict[str, Any]) -> list[HullIssue]:
     return issues
 
 
+_KEY_COLORS = {"BlueCard": "blue", "YellowCard": "yellow", "RedCard": "red"}
+
+
+def _key_colors_by_room(
+    layout: dict[str, Any], expanded: dict[str, Any]
+) -> dict[str, set[str]]:
+    """Colors picked up by entering the room that holds the card."""
+    found: dict[str, set[str]] = {}
+    rooms = [r for r in expanded["rooms"] if not r.get("_synthetic") and not r.get("_closet")]
+    for thing in layout.get("things", []):
+        color = _KEY_COLORS.get(thing.get("type"))
+        if not color:
+            continue
+        x, y = int(thing["x"]), int(thing["y"])
+        for room in rooms:
+            if _point_in_room(x, y, room):
+                found.setdefault(room["id"], set()).add(color)
+                break
+    return found
+
+
 def walkability_bfs(
     layout: dict[str, Any],
     expanded: dict[str, Any],
     *,
     segs: list[tuple[int, int, int, int]] | None = None,
 ) -> list[HullIssue]:
-    """Grid BFS from Player1Start to ExitSwitch with player radius clearance."""
+    """Grid BFS from Player1Start to ExitSwitch with player radius clearance.
+
+    A locked door stays closed until the walk has entered the room that holds
+    the matching key. Unlocked doors stay openable.
+    """
     issues: list[HullIssue] = []
     start = next((t for t in layout.get("things", []) if t["type"] == "Player1Start"), None)
     exit_th = next((t for t in layout.get("things", []) if t["type"] == "ExitSwitch"), None)
@@ -347,8 +372,6 @@ def walkability_bfs(
     def snap(v: int) -> int:
         return (v // WALK_STEP) * WALK_STEP + WALK_STEP // 2
 
-    start_c = (snap(sx), snap(sy))
-    goal_c = (snap(ex), snap(ey))
     # If snapped cell blocked, try original then neighbors
     def seed(x: int, y: int) -> tuple[int, int] | None:
         for cx, cy in (
@@ -372,8 +395,28 @@ def walkability_bfs(
         issues.append(HullIssue("WALK_EXIT_BLOCKED", f"exit ({ex},{ey}) not clear r={PLAYER_R}"))
         return issues
 
-    q = deque([s0])
-    seen = {s0}
+    key_rooms = _key_colors_by_room(layout, expanded)
+    locked = [r for r in expanded["rooms"] if r.get("_lock")]
+
+    def held_at(px: int, py: int, held: frozenset[str]) -> frozenset[str]:
+        got = set(held)
+        for room in walk_rooms:
+            if room.get("_synthetic"):
+                continue
+            colors = key_rooms.get(room["id"])
+            if colors and _point_in_room(px, py, room):
+                got.update(colors)
+        return frozenset(got)
+
+    def lock_at(px: int, py: int) -> str | None:
+        for room in locked:
+            if _point_in_room(px, py, room):
+                return str(room["_lock"])
+        return None
+
+    start_held = held_at(s0[0], s0[1], frozenset())
+    q: deque[tuple[int, int, frozenset[str]]] = deque([(s0[0], s0[1], start_held)])
+    seen = {(s0[0], s0[1], start_held)}
     found = False
     # Bound search
     min_x = min(_room_bounds(r)[0] for r in walk_rooms) - WALK_STEP
@@ -381,7 +424,7 @@ def walkability_bfs(
     min_y = min(_room_bounds(r)[1] for r in walk_rooms) - WALK_STEP
     max_y = max(_room_bounds(r)[3] for r in walk_rooms) + WALK_STEP
     while q:
-        x, y = q.popleft()
+        x, y, held = q.popleft()
         if abs(x - g0[0]) <= WALK_STEP and abs(y - g0[1]) <= WALK_STEP:
             found = True
             break
@@ -389,19 +432,25 @@ def walkability_bfs(
             nx, ny = x + dx, y + dy
             if not (min_x <= nx <= max_x and min_y <= ny <= max_y):
                 continue
-            if (nx, ny) in seen:
-                continue
             if not cell_ok(nx, ny):
                 continue
-            seen.add((nx, ny))
-            q.append((nx, ny))
+            need = lock_at(nx, ny)
+            if need and need not in held:
+                continue
+            nxt = held_at(nx, ny, held)
+            state = (nx, ny, nxt)
+            if state in seen:
+                continue
+            seen.add(state)
+            q.append(state)
 
     if not found:
+        code = "WALK_KEY_PATH" if locked else "WALKABILITY_BFS_FAIL"
         issues.append(
             HullIssue(
-                "WALKABILITY_BFS_FAIL",
-                f"no r={PLAYER_R} path spawn→exit "
-                f"(visited {len(seen)} cells; start={s0} goal={g0})",
+                code,
+                f"no r={PLAYER_R} key-aware path spawn→exit "
+                f"(visited {len(seen)} states; start={s0} goal={g0})",
             )
         )
     return issues

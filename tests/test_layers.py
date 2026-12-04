@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from critic.bands import BAND_CRITERIA, design_bands  # noqa: E402
 from critic.layers import layered_metrics, trajectory_report  # noqa: E402
 from critic.scorer import score_layout  # noqa: E402
 
@@ -170,10 +171,10 @@ def test_hub_skip_fails_and_brine_returns():
     assert brine["checks"]["weapon_before_peak"]["pass"] is True
     assert brine["checks"]["lift_or_step_ok"]["pass"] is True
     assert brine["checks"]["early_combat_cap"]["pass"] is True
-    # Hall cover sits 48u off the locker→choke midline; the check is 64u.
-    assert brine["checks"]["landmark_clearance"]["pass"] is False
-    assert brine["n_pass"] == 6
-    assert brine["score"] == 4.286
+    # Peek cover 48u off the lane clears the 32u axis check.
+    assert brine["checks"]["landmark_clearance"]["pass"] is True
+    assert brine["n_pass"] == 7
+    assert brine["score"] == 5.0
 
 
 def test_shipped_maps_trajectory_snapshot():
@@ -183,15 +184,37 @@ def test_shipped_maps_trajectory_snapshot():
     assert nuclear["checks"]["hub_return"]["pass"] is True
     assert nuclear["checks"]["lift_or_step_ok"]["pass"] is True
     assert nuclear["checks"]["landmark_clearance"]["pass"] is True
-    assert nuclear["checks"]["early_combat_cap"]["pass"] is False
-    assert nuclear["checks"]["early_combat_cap"]["code"] == "EARLY_COMBAT"
+    # Maze zombies are optional, so they do not count as early combat.
+    assert nuclear["checks"]["early_combat_cap"]["pass"] is True
+    assert nuclear["n_pass"] == 7
 
     two = trajectory_report(_load("proto_two_rooms.json"))
     assert two["checks"]["path_reaches_exit"]["pass"] is False
     assert two["n_pass"] == 6
 
 
-def test_headline_uses_rubric_and_collapses_when_unplayable():
+def test_design_bands_ignore_room_count_and_vision():
+    layout = _load("brine_pump_station.json")
+    report = design_bands(layout)
+    assert list(report["bands"]) == list(BAND_CRITERIA)
+    assert all(value in (0, 1, 2) for value in report["bands"].values())
+    assert report["score"] == round(5.0 * sum(report["bands"].values()) / 12, 3)
+    # A copy with one extra empty room must not rescale the bands via the rubric's step.
+    grown = copy.deepcopy(layout)
+    grown["rooms"].append(
+        {
+            "id": "unused_nook",
+            "x": 1600,
+            "y": 1600,
+            "w": 128,
+            "h": 128,
+            "role": "optional",
+        }
+    )
+    assert design_bands(grown)["bands"]["introduction"] == report["bands"]["introduction"]
+
+
+def test_headline_uses_bands_and_collapses_when_unplayable():
     layout = _load("proto_two_rooms.json")
     report = score_layout(layout)
     metrics = layered_metrics(layout, design_report=report)
@@ -199,7 +222,9 @@ def test_headline_uses_rubric_and_collapses_when_unplayable():
     assert metrics["playable"]["ok"] is True
     design = metrics["design"]["score"]
     traj = metrics["trajectory"]["score"]
-    assert design == report["summary"]["rubric_overall"]
+    assert design == design_bands(layout)["score"]
+    assert metrics["design"]["rubric_score"] == report["summary"]["rubric_overall"]
+    assert metrics["design"]["calibration"] == "bands-v1"
     assert metrics["headline"] == round(0.65 * traj + 0.35 * design, 3)
 
     blocked = copy.deepcopy(layout)
@@ -221,7 +246,8 @@ def test_headline_uses_rubric_and_collapses_when_unplayable():
     assert blocked_report["summary"]["rubric_overall"] is not None
     assert blocked_metrics["playable"]["score"] == 0
     assert blocked_metrics["headline"] == 0.0
-    assert blocked_metrics["design"]["score"] == blocked_report["summary"]["rubric_overall"]
+    assert blocked_metrics["design"]["score"] == design_bands(blocked)["score"]
+    assert blocked_metrics["design"]["rubric_score"] == blocked_report["summary"]["rubric_overall"]
 
 
 if __name__ == "__main__":
@@ -231,5 +257,6 @@ if __name__ == "__main__":
     test_early_combat_cap_and_weapon_before_peak()
     test_hub_skip_fails_and_brine_returns()
     test_shipped_maps_trajectory_snapshot()
-    test_headline_uses_rubric_and_collapses_when_unplayable()
+    test_design_bands_ignore_room_count_and_vision()
+    test_headline_uses_bands_and_collapses_when_unplayable()
     print("ok")

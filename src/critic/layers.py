@@ -11,6 +11,7 @@ One report per map (``data/scores/<name>.metrics.json``).
 
 Trajectory checks read layout JSON only. Each failure carries a code, a room
 id when one applies, and a fix class so a later repair loop can consume it.
+The headline's design term is the six-band structural score from `critic.bands`.
 """
 
 from __future__ import annotations
@@ -28,7 +29,9 @@ from udmf.writer import (
 
 TRAJECTORY_WEIGHT = 0.65
 DESIGN_WEIGHT = 0.35
-LANDMARK_CLEARANCE = 64
+# A player width off the walk axis. Peek cover beside the lane passes;
+# a solid on the axis fails. The hull gate still rejects props that block the portal.
+LANDMARK_CLEARANCE = 32
 PORTAL_ALONG_PAD = 96
 STEP_MAX = 24
 
@@ -367,7 +370,8 @@ def check_early_combat_cap(layout: dict[str, Any]) -> dict[str, Any]:
             "no weapon to cap early combat against",
             fix="add_weapon",
         )
-    pre = set(_bfs(layout, avoid=weapons))
+    optional = {rid for rid, role in _roles(layout).items() if role in {"optional", "secret"}}
+    pre = set(_bfs(layout, avoid=weapons | optional))
     ends = _corridor_ends(layout)
     weak = 0
     where: list[str] = []
@@ -375,12 +379,16 @@ def check_early_combat_cap(layout: dict[str, Any]) -> dict[str, Any]:
         if thing.get("type") not in WEAK_ENEMIES:
             continue
         rid = sites.get(i)
-        if rid in weapons or rid is None:
+        if rid in weapons or rid is None or rid in optional:
             continue
         early = rid in pre
         if not early and rid in ends:
             a, b = ends[rid]
-            early = a in pre or b in pre
+            # A corridor into an optional wing is skippable, same as the wing.
+            if a in optional or b in optional:
+                early = False
+            else:
+                early = a in pre or b in pre
         if early:
             weak += 1
             where.append(rid or "?")
@@ -631,10 +639,13 @@ def layered_metrics(
     hull = design_report.get("hull_audit") or {}
     playable_ok = bool(hull.get("ok"))
     summary = design_report.get("summary") or {}
-    design = summary.get("rubric_overall")
-    if design is None and playable_ok:
-        design = summary.get("overall")
-    design_score = round(float(design), 3) if design is not None else None
+    from critic.bands import design_bands
+
+    bands = design_bands(layout)
+    design_score = bands["score"]
+    rubric = summary.get("rubric_overall")
+    if rubric is None and playable_ok:
+        rubric = summary.get("overall")
     traj = trajectory_report(layout)
     if playable_ok and design_score is not None:
         headline = round(TRAJECTORY_WEIGHT * traj["score"] + DESIGN_WEIGHT * design_score, 3)
@@ -651,7 +662,9 @@ def layered_metrics(
         "trajectory": traj,
         "design": {
             "score": design_score,
-            "calibration": summary.get("calibration"),
+            "bands": bands["bands"],
+            "rubric_score": None if rubric is None else round(float(rubric), 3),
+            "calibration": "bands-v1",
         },
         "headline": headline,
         "weights": {"trajectory": TRAJECTORY_WEIGHT, "design": DESIGN_WEIGHT},
@@ -671,9 +684,15 @@ def format_metrics(report: dict[str, Any]) -> str:
             f"Trajectory: {traj.get('score')}/5 "
             f"({traj.get('n_pass')}/{traj.get('n_checks')})"
         ),
-        f"Design: {design_txt}",
+        f"Design: {design_txt} ({design.get('calibration', '')})",
         "",
     ]
+    band_map = design.get("bands") or {}
+    if band_map:
+        lines.append(
+            "Design bands: " + ", ".join(f"{name} {value}" for name, value in band_map.items())
+        )
+        lines.append("")
     for name, check in (traj.get("checks") or {}).items():
         flag = "PASS" if check.get("pass") else "FAIL"
         extra = ""
