@@ -1,0 +1,169 @@
+{
+  "wad": "/workspace/data/corpus/wads/public/trouble.wad",
+  "map": "MAP01",
+  "kind": "classic",
+  "verdict": "weak",
+  "headline": 3.092,
+  "completeness": {
+    "score": 1.0,
+    "label": "full",
+    "checks": {
+      "size": 1.0,
+      "population": 1.0,
+      "combat": 1.0,
+      "art": 1.0,
+      "path": 1.0,
+      "shape": 1.0,
+      "finishable": 1.0,
+      "progression": 1.0
+    },
+    "finishable": true,
+    "progression": 1.0
+  },
+  "feedback": [
+    {
+      "axis": "intrigue",
+      "severity": "moderate",
+      "evidence": "837 sectors, 0 secrets, 3 keys",
+      "fix": "Hint one optional wing that is not required to finish."
+    },
+    {
+      "axis": "design",
+      "severity": "polish",
+      "evidence": "completeness 1.0 (full): 837 sectors, 301 monsters",
+      "fix": "This already reads as a full level; only polish pacing and landmarks."
+    }
+  ],
+  "taste": {
+    "fun": {
+      "score": 2.55,
+      "notes": "It's not fun.",
+      "method": "heuristic+title-comments+knn"
+    },
+    "intrigue": {
+      "score": 3.405,
+      "notes": "Starts annoying then opens into several paths. Visually ugly and abstract but the sense of adventure is worth it. Hub layout gradually modifies.",
+      "method": "heuristic+title-comments+knn"
+    },
+    "story": {
+      "score": 3.494,
+      "notes": "Titan brief is fine; spaces do not sell it.",
+      "method": "heuristic+title-comments+knn"
+    },
+    "design": {
+      "score": 3.108,
+      "notes": "Starts annoying then opens into several paths. Visually ugly and abstract but the sense of adventure is worth it. Hub layout gradually modifies.",
+      "method": "heuristic+title-comments+knn"
+    },
+    "art": {
+      "score": 3.141,
+      "notes": "Starts annoying then opens into several paths. Visually ugly and abstract but the sense of adventure is worth it. Hub layout gradually modifies.",
+      "method": "heuristic+title-comments+knn"
+    }
+  },
+  "weights": {
+    "fun": 0.25,
+    "intrigue": 0.2,
+    "story": 0.15,
+    "design": 0.2,
+    "art": 0.2
+  },
+  "backend": "comments+wad",
+  "ollama_model": null,
+  "features": {
+    "title": "Trouble on Titan",
+    "n_sectors": 837,
+    "n_linedefs": 3804,
+    "n_things": 570,
+    "n_monsters": 301,
+    "n_weapons": 9,
+    "n_keys": 3,
+    "n_secrets": 0,
+    "n_unique_walls": 90,
+    "n_unique_flats": 38,
+    "light_span": 255.0,
+    "height_span": 1544.0,
+    "player_starts": 1,
+    "reached_exit": 0.0,
+    "path_length": 101,
+    "tags": [
+      "key",
+      "lock",
+      "exit",
+      "complex",
+      "theming",
+      "light-hierarchy",
+      "combat",
+      "slaughter",
+      "weapon",
+      "height",
+      "hub",
+      "full",
+      "complete"
+    ]
+  },
+  "nearest_comments": [
+    {
+      "id": "idgames_trouble_ugly_complex",
+      "title": "Trouble on Titan",
+      "source": "idgames",
+      "similarity": 0.7714,
+      "excerpt": "Opening is a mentally fatiguing slog. Ugly but very complex, lots of height variation and switch puzzles. The antithesis of sanity. Not enough weapons."
+    },
+    {
+      "id": "idgames_trouble_on_titan",
+      "title": "Trouble on Titan",
+      "source": "idgames",
+      "similarity": 0.7711,
+      "excerpt": "Complex height variation and switch puzzles. Several players called the opening a fatiguing slog with not enough weapons. Complexity without a readable landmark reads as lost, not "
+    },
+    {
+      "id": "idgames_trouble_not_fun",
+      "title": "Trouble on Titan",
+      "source": "idgames",
+      "similarity": 0.7629,
+      "excerpt": "It's not fun."
+    },
+    {
+      "id": "idgames_trouble_argenteo",
+      "title": "Trouble on Titan",
+      "source": "idgames",
+      "similarity": 0.7612,
+      "excerpt": "Starts annoying then opens into several paths. Visually ugly and abstract but the sense of adventure is worth it. Hub layout gradually modifies."
+    }
+  ],
+  "lessons": [
+    "Hint one optional wing that is not required to finish.",
+    "This already reads as a full level; only polish pacing and landmarks."
+  ],
+  "wad_knn": {
+    "fun": {
+      "score": 2.452,
+      "notes": "near trouble",
+      "method": "wad-knn"
+    },
+    "intrigue": {
+      "score": 3.21,
+      "notes": "near trouble",
+      "method": "wad-knn"
+    },
+    "story": {
+      "score": 4.2,
+      "notes": "near trouble",
+      "method": "wad-knn"
+    },
+    "design": {
+      "score": 3.11,
+      "notes": "near trouble",
+      "method": "wad-knn"
+    },
+    "art": {
+      "score": 3.144,
+      "notes": "near trouble",
+      "method": "wad-knn"
+    }
+  },
+  "qwen": null,
+  "ollama_error": null,
+  "text": "WAD taste MAP01: headline 3.092/5  verdict=weak  (comments+wad)\n  fun=2.55  intrigue=3.405  story=3.494  design=3.108  art=3.141\n\n  geometry: 837 sectors, 301 monsters, 3 keys, 90 wall textures, kind=classic\n  completeness: 1.0 (full)  full maps score high; straightforward stubs stay low\n\nFeedback (this map's geometry, not analog paste):\n  - [intrigue/moderate] 837 sectors, 0 secrets, 3 keys\n      fix: Hint one optional wing that is not required to finish.\n  - [design/polish] completeness 1.0 (full): 837 sectors, 301 monsters\n      fix: This already reads as a full level; only polish pacing and landmarks.\n\nRelated community takes (style only):\n  - Trouble on Titan (idgames) sim=0.7714\n    Opening is a mentally fatiguing slog. Ugly but very complex, lots of height variation and switch puzzles. The antithesis of sanity. Not enough weapons.\n  - Trouble on Titan (idgames) sim=0.7711\n    Complex height variation and switch puzzles. Several players called the opening a fatiguing slog with not enough weapons. Complexity without a readable landmark reads as lost, not \n  - Trouble on Titan (idgames) sim=0.7629\n    It's not fun.\n  - Trouble on Titan (idgames) sim=0.7612\n    Starts annoying then opens into several paths. Visually ugly and abstract but the sense of adventure is worth it. Hub layout gradually modifies.\n\nLessons:\n  - Hint one optional wing that is not required to finish.\n  - This already reads as a full level; only polish pacing and landmarks.\n"
+}

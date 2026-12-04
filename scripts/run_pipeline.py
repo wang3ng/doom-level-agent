@@ -26,6 +26,16 @@ def main() -> int:
     p.add_argument("--ollama", action="store_true", help="Call Ollama for stage 2")
     p.add_argument("--concept", action="store_true", help="Write stage-1 concept stub")
     p.add_argument("--score", action="store_true", help="Run design rubric scorer")
+    p.add_argument(
+        "--previous-layout",
+        dest="previous_layout",
+        help="Stem of a prior map; Stage 2 honors its critic feedback[]",
+    )
+    p.add_argument(
+        "--feedback",
+        type=Path,
+        help="JSON list of critic feedback items for Stage 2",
+    )
     args = p.parse_args()
 
     if args.layout:
@@ -35,7 +45,14 @@ def main() -> int:
         if args.concept:
             img = generate_concept_image(brief, ROOT / "data" / "screenshots" / "concept.svg")
             print(f"concept stub: {img}")
-        layout = brief_to_layout(brief)
+        critic_feedback = None
+        if args.feedback and args.feedback.is_file():
+            critic_feedback = json.loads(args.feedback.read_text(encoding="utf-8"))
+        layout = brief_to_layout(
+            brief,
+            critic_feedback=critic_feedback,
+            previous_layout=args.previous_layout,
+        )
         layout_path = ROOT / "data" / "layouts" / f"{layout.get('name', 'generated')}.json"
         layout_path.write_text(json.dumps(layout, indent=2), encoding="utf-8")
         print(f"layout json: {layout_path}")

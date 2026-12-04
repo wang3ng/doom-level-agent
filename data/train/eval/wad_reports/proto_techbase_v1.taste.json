@@ -1,0 +1,166 @@
+{
+  "wad": "/workspace/data/maps/proto_techbase_v1.wad",
+  "map": "MAP01",
+  "kind": "udmf",
+  "verdict": "fail",
+  "headline": 2.336,
+  "completeness": {
+    "score": 0.187,
+    "label": "stub",
+    "checks": {
+      "size": 0.1,
+      "population": 0.1,
+      "combat": 0.225,
+      "art": 0.336,
+      "path": 0.08,
+      "shape": 0.522,
+      "finishable": 0.0,
+      "progression": 0.0
+    },
+    "finishable": false,
+    "progression": 0.0
+  },
+  "feedback": [
+    {
+      "axis": "fun",
+      "severity": "major",
+      "evidence": "3 monsters in 5 sectors",
+      "fix": "Place a combat peak of 8\u201312 after the first weapon, then a rest."
+    },
+    {
+      "axis": "design",
+      "severity": "major",
+      "evidence": "5 sectors (stub)",
+      "fix": "A key plus an exit is not a level \u2014 add a second wing off the hub."
+    },
+    {
+      "axis": "art",
+      "severity": "major",
+      "evidence": "1 wall textures / 5 flats",
+      "fix": "Give each zone a wall family and one landmark texture."
+    }
+  ],
+  "taste": {
+    "fun": {
+      "score": 2.455,
+      "notes": "3 monsters, 1 weapons, path 0 (stub)",
+      "method": "heuristic+knn"
+    },
+    "intrigue": {
+      "score": 2.27,
+      "notes": "0 keys, 0 secrets, 0 locks",
+      "method": "heuristic+knn"
+    },
+    "story": {
+      "score": 2.559,
+      "notes": "1 wall textures, height span 40",
+      "method": "heuristic+knn"
+    },
+    "design": {
+      "score": 2.049,
+      "notes": "5 sectors, two-sided 0.17, exit=False",
+      "method": "heuristic+knn"
+    },
+    "art": {
+      "score": 2.372,
+      "notes": "1 walls / 5 flats, light span 50",
+      "method": "heuristic+knn"
+    }
+  },
+  "weights": {
+    "fun": 0.25,
+    "intrigue": 0.2,
+    "story": 0.15,
+    "design": 0.2,
+    "art": 0.2
+  },
+  "backend": "comments+wad",
+  "ollama_model": null,
+  "features": {
+    "title": "proto_techbase_v1",
+    "n_sectors": 5,
+    "n_linedefs": 24,
+    "n_things": 9,
+    "n_monsters": 3,
+    "n_weapons": 1,
+    "n_keys": 0,
+    "n_secrets": 0,
+    "n_unique_walls": 1,
+    "n_unique_flats": 5,
+    "light_span": 50.0,
+    "height_span": 40.0,
+    "player_starts": 1,
+    "reached_exit": 0.0,
+    "path_length": 0,
+    "tags": [
+      "weapon",
+      "compact",
+      "straightforward"
+    ]
+  },
+  "nearest_comments": [
+    {
+      "id": "forum_sleepwalking_steph",
+      "title": "Sleepwalking",
+      "source": "doomworld",
+      "similarity": 0.0959,
+      "excerpt": "Incredible atmosphere and architecture, excellent non-linear design that's a blast to romp through. Weapons feel great. A+."
+    },
+    {
+      "id": "caco24_pirate_doom2",
+      "title": "Pirate Doom II",
+      "source": "cacowards",
+      "similarity": 0.0926,
+      "excerpt": "Bite-sized maps full of character, not long hauls. Varied and a quick gallivant; bigger is not the point. Substantial and well-rounded."
+    },
+    {
+      "id": "forum_claustrophobia_maze",
+      "title": "Claustrophobia 1024",
+      "source": "doomworld",
+      "similarity": 0.0926,
+      "excerpt": "The boring maze, and then archviles resurrect everything they can. Cramped 1024 layouts can feel like a chore when the idea is only tightness."
+    },
+    {
+      "id": "forum_valiant_whwilou",
+      "title": "Valiant",
+      "source": "doomworld",
+      "similarity": 0.0922,
+      "excerpt": "Excellent. Gameplay changes give identity. Visuals polished. Super chaingun is a joy. Suicide bombers teleporting on top of you are a grievance."
+    }
+  ],
+  "lessons": [
+    "Place a combat peak of 8\u201312 after the first weapon, then a rest.",
+    "A key plus an exit is not a level \u2014 add a second wing off the hub.",
+    "Give each zone a wall family and one landmark texture."
+  ],
+  "wad_knn": {
+    "fun": {
+      "score": 2.318,
+      "notes": "near proto_techbase_v1",
+      "method": "wad-knn"
+    },
+    "intrigue": {
+      "score": 2.03,
+      "notes": "near proto_techbase_v1",
+      "method": "wad-knn"
+    },
+    "story": {
+      "score": 2.481,
+      "notes": "near proto_techbase_v1",
+      "method": "wad-knn"
+    },
+    "design": {
+      "score": 1.687,
+      "notes": "near proto_techbase_v1",
+      "method": "wad-knn"
+    },
+    "art": {
+      "score": 2.19,
+      "notes": "near proto_techbase_v1",
+      "method": "wad-knn"
+    }
+  },
+  "qwen": null,
+  "ollama_error": null,
+  "text": "WAD taste MAP01: headline 2.336/5  verdict=fail  (comments+wad)\n  fun=2.455  intrigue=2.27  story=2.559  design=2.049  art=2.372\n\n  geometry: 5 sectors, 3 monsters, 0 keys, 1 wall textures, kind=udmf\n  completeness: 0.187 (stub)  full maps score high; straightforward stubs stay low\n\nFeedback (this map's geometry, not analog paste):\n  - [fun/major] 3 monsters in 5 sectors\n      fix: Place a combat peak of 8\u201312 after the first weapon, then a rest.\n  - [design/major] 5 sectors (stub)\n      fix: A key plus an exit is not a level \u2014 add a second wing off the hub.\n  - [art/major] 1 wall textures / 5 flats\n      fix: Give each zone a wall family and one landmark texture.\n\nRelated community takes (style only):\n  - Sleepwalking (doomworld) sim=0.0959\n    Incredible atmosphere and architecture, excellent non-linear design that's a blast to romp through. Weapons feel great. A+.\n  - Pirate Doom II (cacowards) sim=0.0926\n    Bite-sized maps full of character, not long hauls. Varied and a quick gallivant; bigger is not the point. Substantial and well-rounded.\n  - Claustrophobia 1024 (doomworld) sim=0.0926\n    The boring maze, and then archviles resurrect everything they can. Cramped 1024 layouts can feel like a chore when the idea is only tightness.\n  - Valiant (doomworld) sim=0.0922\n    Excellent. Gameplay changes give identity. Visuals polished. Super chaingun is a joy. Suicide bombers teleporting on top of you are a grievance.\n\nLessons:\n  - Place a combat peak of 8\u201312 after the first weapon, then a rest.\n  - A key plus an exit is not a level \u2014 add a second wing off the hub.\n  - Give each zone a wall family and one landmark texture.\n"
+}

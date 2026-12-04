@@ -1,0 +1,49 @@
+{
+  "n": 4,
+  "maps": [
+    {
+      "layout": "brine_pump_station",
+      "headline": 3.796,
+      "verdict": "pass",
+      "layers": {
+        "playable": 5.0,
+        "trajectory": 5.0,
+        "design": 2.303,
+        "community": 3.024
+      }
+    },
+    {
+      "layout": "nuclear_plant_v0",
+      "headline": 3.792,
+      "verdict": "pass",
+      "layers": {
+        "playable": 5.0,
+        "trajectory": 5.0,
+        "design": 2.22,
+        "community": 3.128
+      }
+    },
+    {
+      "layout": "proto_techbase_v1",
+      "headline": 3.248,
+      "verdict": "weak",
+      "layers": {
+        "playable": 5.0,
+        "trajectory": 4.286,
+        "design": 1.722,
+        "community": 2.941
+      }
+    },
+    {
+      "layout": "proto_two_rooms",
+      "headline": 2.916,
+      "verdict": "weak",
+      "layers": {
+        "playable": 5.0,
+        "trajectory": 4.286,
+        "design": 1.174,
+        "community": 2.105
+      }
+    }
+  ]
+}

@@ -79,6 +79,16 @@ def main() -> int:
     p.add_argument("--no-build", action="store_true")
     p.add_argument("--no-few-shot", action="store_true")
     p.add_argument("--score", action="store_true")
+    p.add_argument(
+        "--previous-layout",
+        dest="previous_layout",
+        help="Stem of a prior map; Stage 2 honors its critic feedback[]",
+    )
+    p.add_argument(
+        "--feedback",
+        type=Path,
+        help="JSON list of critic feedback items for Stage 2",
+    )
     args = p.parse_args()
 
     if args.card:
@@ -98,7 +108,15 @@ def main() -> int:
     print(brief[:1200] + ("..." if len(brief) > 1200 else ""))
     print("=== calling Ollama for layout JSON ===")
 
-    layout = brief_to_layout(brief, use_few_shot=not args.no_few_shot)
+    critic_feedback = None
+    if args.feedback and args.feedback.is_file():
+        critic_feedback = json.loads(args.feedback.read_text(encoding="utf-8"))
+    layout = brief_to_layout(
+        brief,
+        use_few_shot=not args.no_few_shot,
+        critic_feedback=critic_feedback,
+        previous_layout=args.previous_layout,
+    )
     layout["name"] = _safe_stem(str(layout.get("name") or stem))[:64]
     layout["brief"] = layout.get("brief") or brief.split("BRIEF:")[-1].strip()[:500]
     if args.card:
