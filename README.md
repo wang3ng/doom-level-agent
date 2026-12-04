@@ -76,6 +76,8 @@ doom-level-agent/
 │   │   └── writer.py         ← TEXTMAP + minimal PWAD
 │   └── critic/
 │       ├── metrics.py
+│       ├── layers.py         ← playable / trajectory / design / headline
+│       ├── bands.py          ← six structural design bands
 │       ├── scorer.py         ← design rubric
 │       └── vlm_critic.py     ← stub
 ├── data/
@@ -94,6 +96,7 @@ doom-level-agent/
 ├── tests/
 │   ├── test_build.py
 │   ├── test_hull_gate.py
+│   ├── test_layers.py
 │   └── test_scorer.py
 └── docs/
     └── plan_directions.md    ← plan: IR, gate, metrics, repair loop, diversity
@@ -116,13 +119,17 @@ doom-level-agent/
 | VLM critic / GZDoom capture | **stub** | |
 | Proposal PDF | **revised** | Verified-generation framing, RQ1–RQ3, Riedl / Rocktäschel grounding |
 | Plan directions | **done** | `docs/plan_directions.md` |
-| Layered metrics report | **planned** | playable / trajectory / design → headline (see plan) |
+| Layered metrics report | **v0 + bands** | Headline design term is six structural bands (`critic.bands`). Rubric float kept as `design.rubric_score`. Key-aware walk refuses a locked door until the card's room is entered. Optional wings are left out of the early-combat cap. Lane clearance is 32u. |
+| Repair loop | **planned** | R1–R6 in `docs/plan_directions.md` §4. Trajectory faults already carry code, room, and fix. |
 | Mid report + talk | **in progress** | Due Oct 19 (`mid-presentation.md`) |
 | Human eval protocol | **planned** | Final term; annotations already pluggable |
 | GitHub remote | **this repo** | |
 
 **Changelog (newest first)**
 
+- *Designer-gap grader:* key-aware spawn→exit walk (`WALK_KEY_PATH`); early-combat ignores optional and secret wings; portal-axis clearance is 32u so peek cover passes; headline design score is the 0–2 band mean of the six non-vision criteria. Switches, secrets, rendered critique, and the repair driver remain planned.
+- *Repair loop plan:* `docs/plan_directions.md` §4 sequences R1 fault list, R2 local fixes (`use_lift`, `shift_prop_off_portal`), R3 `revise_layout`, R4 accept/reject driver, R5 design bands, R6 pattern archive and the three-arm comparison. One fault per round; a round is kept only when that fault clears and the hull still passes.
+- *Layered metrics:* `src/critic/layers.py` scores playable (hull gate), trajectory (7 JSON checks: exit, key before lock, weapon before peak, early-combat cap, lift-or-step, hub return, 64u landmark clearance), design (rubric, kept separate from the hull collapse), and headline `0.65·trajectory + 0.35·design` (0 if unplayable). `scripts/score_level.py` and `run_pipeline.py --score` write `data/scores/<name>.metrics.json`. Failures carry a code, room, and fix class.
 - *Proposal + plan:* reframed proposal around a critical-path IR, verified compiler, layered metrics, and verifier-guided repair (RQ1–RQ3), grounded in Riedl (plot graphs, islands and bridges) and Rocktäschel (novel-but-learnable, self-improvement loops). Added `docs/plan_directions.md` and mid-presentation requirements.
 - *Hull gate (required):* `pipeline.hull_gate` + `scripts/hull_audit.py` — overlaps, PROP_ON_PORTAL_MIDLINE, portal punch/lifts, PROP_VOID, r=16 walkability BFS spawn→exit. `stage3_build` **refuses to emit a WAD** on failure; scorer overall collapses to 0. Validator flags closet/room overlaps early. Stage 2 prompts bias landmark≥64–96u off portal mids and soft early combat.
 - *Hub pillars off corridor axis:* brine `pump_hub` (608,192)→(720,300); nuclear `plant_hub` (528,176)→(660,280). Rebuilt both WADs; `scripts/hull_audit.py` PASS. Notes in `patches/hub_pillar_off_axis.md`.
@@ -207,6 +214,7 @@ python scripts/analyze_path.py --wad data/corpus/wads/Project1.wad --ollama --ca
 python tests/test_scorer.py
 python scripts/score_level.py --layout data/layouts/proto_two_rooms.json
 python scripts/run_pipeline.py --layout data/layouts/proto_two_rooms.json --score
+# rubric JSON + data/scores/<name>.metrics.json (playable / trajectory / design / headline)
 ```
 
 Optional human/VLM overrides:
