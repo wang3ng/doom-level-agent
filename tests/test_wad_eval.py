@@ -240,6 +240,27 @@ def test_auto_ollama_falls_back_offline():
     ].startswith("qwen")
 
 
+def test_failed_full_map_cites_title_comment():
+    trouble = evaluate_wad(
+        ROOT / "data" / "corpus" / "wads" / "public" / "trouble.wad",
+        use_ollama=False,
+    )
+    project = evaluate_wad(
+        ROOT / "data" / "corpus" / "wads" / "Project1.wad", use_ollama=False
+    )
+    first = trouble["feedback"][0]
+    blob = json.dumps(trouble["feedback"]).lower()
+    assert trouble["headline"] < 3.5
+    assert trouble["completeness"]["label"] == "full"
+    assert first["axis"] == "fun"
+    assert first["severity"] == "major"
+    assert "trouble on titan" in first["evidence"].lower()
+    assert "not fun" in first["evidence"].lower() or "fun 2." in first["evidence"].lower()
+    assert "only polish" not in blob
+    assert "already reads as a full level" not in blob
+    assert "only polish" in json.dumps(project["feedback"]).lower() or project["headline"] >= 3.5
+
+
 def test_title_matched_pans_drag_trouble():
     trouble = evaluate_wad(
         ROOT / "data" / "corpus" / "wads" / "public" / "trouble.wad",
@@ -302,6 +323,18 @@ def test_holdout_stems_not_in_knn():
         assert f"wad:{stem}" not in blob
         assert f"wad:{stem}" not in ids
         assert f" {stem} " not in f" {blob} "
+
+
+def test_repaired_maps_stay_under_pass():
+    from train.verified import ROOT as src_root
+    from train.wad_repair import rescore_repairs
+
+    rows = rescore_repairs(src_root)
+    assert {row["name"] for row in rows} >= {"proto_techbase_v1", "brine_pump_station"}
+    for row in rows:
+        assert row["under_pass"]
+        assert row["after"] < 3.5
+        assert row["before"] < 3.5
 
 
 def test_repair_adds_monsters_and_textures():
@@ -394,9 +427,11 @@ if __name__ == "__main__":
     test_project1_william_training_labels_differ()
     test_hollow_clones_expand_knn()
     test_auto_ollama_falls_back_offline()
+    test_failed_full_map_cites_title_comment()
     test_title_matched_pans_drag_trouble()
     test_qwen_notes_do_not_own_headline()
     test_holdout_stems_not_in_knn()
+    test_repaired_maps_stay_under_pass()
     test_repair_adds_monsters_and_textures()
     test_stage2_prompt_includes_feedback()
     print("ok")

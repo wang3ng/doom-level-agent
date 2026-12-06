@@ -1,5 +1,5 @@
 {
-  "wad": "/workspace/data/corpus/wads/public/trouble.wad",
+  "wad": "data/corpus/wads/public/trouble.wad",
   "map": "MAP01",
   "kind": "classic",
   "verdict": "weak",
@@ -22,16 +22,16 @@
   },
   "feedback": [
     {
+      "axis": "fun",
+      "severity": "major",
+      "evidence": "Trouble on Titan: fun 2.55. Opening is a mentally fatiguing slog. Ugly but very complex, lots of height variation and switch puzzles. The antithesis of sanity. Not enough weapons.",
+      "fix": "Players rejected this finished map. Fix the opening fight and the pacing the comment names before any polish."
+    },
+    {
       "axis": "intrigue",
       "severity": "moderate",
       "evidence": "837 sectors, 0 secrets, 3 keys",
       "fix": "Hint one optional wing that is not required to finish."
-    },
-    {
-      "axis": "design",
-      "severity": "polish",
-      "evidence": "completeness 1.0 (full): 837 sectors, 301 monsters",
-      "fix": "This already reads as a full level; only polish pacing and landmarks."
     }
   ],
   "taste": {
@@ -133,8 +133,8 @@
     }
   ],
   "lessons": [
-    "Hint one optional wing that is not required to finish.",
-    "This already reads as a full level; only polish pacing and landmarks."
+    "Players rejected this finished map. Fix the opening fight and the pacing the comment names before any polish.",
+    "Hint one optional wing that is not required to finish."
   ],
   "wad_knn": {
     "fun": {
@@ -165,5 +165,5 @@
   },
   "qwen": null,
   "ollama_error": null,
-  "text": "WAD taste MAP01: headline 3.092/5  verdict=weak  (comments+wad)\n  fun=2.55  intrigue=3.405  story=3.494  design=3.108  art=3.141\n\n  geometry: 837 sectors, 301 monsters, 3 keys, 90 wall textures, kind=classic\n  completeness: 1.0 (full)  full maps score high; straightforward stubs stay low\n\nFeedback (this map's geometry, not analog paste):\n  - [intrigue/moderate] 837 sectors, 0 secrets, 3 keys\n      fix: Hint one optional wing that is not required to finish.\n  - [design/polish] completeness 1.0 (full): 837 sectors, 301 monsters\n      fix: This already reads as a full level; only polish pacing and landmarks.\n\nRelated community takes (style only):\n  - Trouble on Titan (idgames) sim=0.7714\n    Opening is a mentally fatiguing slog. Ugly but very complex, lots of height variation and switch puzzles. The antithesis of sanity. Not enough weapons.\n  - Trouble on Titan (idgames) sim=0.7711\n    Complex height variation and switch puzzles. Several players called the opening a fatiguing slog with not enough weapons. Complexity without a readable landmark reads as lost, not \n  - Trouble on Titan (idgames) sim=0.7629\n    It's not fun.\n  - Trouble on Titan (idgames) sim=0.7612\n    Starts annoying then opens into several paths. Visually ugly and abstract but the sense of adventure is worth it. Hub layout gradually modifies.\n\nLessons:\n  - Hint one optional wing that is not required to finish.\n  - This already reads as a full level; only polish pacing and landmarks.\n"
+  "text": "WAD taste MAP01: headline 3.092/5  verdict=weak  (comments+wad)\n  fun=2.55  intrigue=3.405  story=3.494  design=3.108  art=3.141\n\n  geometry: 837 sectors, 301 monsters, 3 keys, 90 wall textures, kind=classic\n  completeness: 1.0 (full)  full maps score high; straightforward stubs stay low\n\nFeedback (this map's geometry, not analog paste):\n  - [fun/major] Trouble on Titan: fun 2.55. Opening is a mentally fatiguing slog. Ugly but very complex, lots of height variation and switch puzzles. The antithesis of sanity. Not enough weapons.\n      fix: Players rejected this finished map. Fix the opening fight and the pacing the comment names before any polish.\n  - [intrigue/moderate] 837 sectors, 0 secrets, 3 keys\n      fix: Hint one optional wing that is not required to finish.\n\nRelated community takes (style only):\n  - Trouble on Titan (idgames) sim=0.7714\n    Opening is a mentally fatiguing slog. Ugly but very complex, lots of height variation and switch puzzles. The antithesis of sanity. Not enough weapons.\n  - Trouble on Titan (idgames) sim=0.7711\n    Complex height variation and switch puzzles. Several players called the opening a fatiguing slog with not enough weapons. Complexity without a readable landmark reads as lost, not \n  - Trouble on Titan (idgames) sim=0.7629\n    It's not fun.\n  - Trouble on Titan (idgames) sim=0.7612\n    Starts annoying then opens into several paths. Visually ugly and abstract but the sense of adventure is worth it. Hub layout gradually modifies.\n\nLessons:\n  - Players rejected this finished map. Fix the opening fight and the pacing the comment names before any polish.\n  - Hint one optional wing that is not required to finish.\n"
 }

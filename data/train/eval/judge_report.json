@@ -61,23 +61,9 @@
     "pairs": [
       {
         "left": "Project1",
-        "right": "simple",
-        "left_headline": 4.476,
-        "right_headline": 4.465,
-        "ok": true
-      },
-      {
-        "left": "Project1",
         "right": "proto_two_rooms",
         "left_headline": 4.476,
         "right_headline": 2.402,
-        "ok": true
-      },
-      {
-        "left": "William",
-        "right": "simple",
-        "left_headline": 4.481,
-        "right_headline": 4.465,
         "ok": true
       },
       {
@@ -89,13 +75,19 @@
       }
     ],
     "accuracy": 1.0,
-    "n": 4,
-    "wins": 4,
+    "n": 2,
+    "wins": 2,
     "stub_ok": true,
     "stub_n": 2,
-    "simple_ok": true,
-    "simple_n": 0,
-    "simple_label": "full"
+    "full_stable": true,
+    "full": [
+      {
+        "stem": "simple",
+        "headline": 4.465,
+        "label": "full",
+        "ok": true
+      }
+    ]
   },
   "holdout_leak": {
     "stems": [
@@ -161,7 +153,8 @@
     "brine_feedback_grounded": true,
     "proto_not_osterity": true,
     "holdout_unseen": true,
-    "holdout_stub_below_full": true
+    "holdout_stub_below_full": true,
+    "holdout_full_stable": true
   },
   "pass": true
 }

@@ -137,6 +137,7 @@ doom-level-agent/
 
 **Changelog (newest first)**
 
+- *Judge v0.3.1:* a full map that misses pass (Trouble) cites the title-matched comment instead of “only polish.” `simple` is an unseen full-map stability check, not a ranking win. Repaired proto and brine rebuild and stay under 3.5.
 - *Judge v0.3:* public idgames PWADs (`simple` holdout, `trouble`/`dickie02`/`hero` train); `proto_two_rooms` is an unseen stub; Qwen may only rewrite notes and extra `feedback[]` — headline stays comments+geometry; weak reports become repair SFT; Stage 2 `--previous-layout` injects that map's `feedback[]`. Do not raise brine/proto to pass.
 - *Judge v0.2:* geometry-grounded `feedback[]` (axis / evidence / fix) instead of analog lesson paste; empty-parse praise is no longer `fail`; Project1 vs William get distinct labels; four synthetic hollow clones expand the kNN; `scripts/eval_judge.py` gates pairwise ranking and gold Spearman. Gold stay eval holdout.
 - *Fullness:* complete WADs (size, combat, art, path) score high 4s — Project1/William **4.48 pass**. Short generated maps stay weak: brine **3.00 weak**, nuclear **3.17 weak**, proto **2.34 fail**. Title-matched pans can still drag a full map (Trouble **3.09 weak**). Unseen holdout: `simple` **4.47 pass**, `proto_two_rooms` **2.40 weak**.

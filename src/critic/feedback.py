@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from critic.taste import TASTE, wad_completeness
+from critic.taste import TASTE, _title_sim, overall_taste, wad_completeness
 
 # Stage 2 / repair prompts: layout rules, not pasted analog critic lines.
 LAYOUT_LESSONS = [
@@ -156,6 +156,50 @@ def feedback_from_features(
 
     items.sort(key=lambda r: (_SEV_RANK.get(r["severity"], 9), TASTE.index(r["axis"]) if r["axis"] in TASTE else 9))
     return items[:8]
+
+
+def cite_failed_full_map(
+    feedback: list[dict[str, Any]],
+    *,
+    taste: dict[str, Any] | None,
+    neighbors: list[tuple[float, dict[str, Any]]] | None,
+    completeness: dict[str, Any] | None,
+    query_title: str | None,
+) -> list[dict[str, Any]]:
+    """A finished map that misses pass cites the title-matched comment, not polish."""
+    label = str((completeness or {}).get("label") or "")
+    overall = overall_taste(taste) if taste else None
+    if label not in {"full", "complete"} or overall is None or overall >= 3.5:
+        return feedback
+    matched = None
+    for _sim, card in neighbors or []:
+        if query_title and _title_sim(query_title, card) >= 0.7:
+            matched = card
+            break
+    if matched is None:
+        return feedback
+    fun = (taste.get("fun") or {}).get("score") if taste else None
+    title = str(matched.get("title") or query_title)
+    excerpt = " ".join(str(matched.get("excerpt") or "").split())
+    evidence = f"{title}: fun {fun}"
+    if excerpt:
+        evidence = f"{evidence}. {excerpt}"
+    row = {
+        "axis": "fun",
+        "severity": "major",
+        "evidence": evidence[:180],
+        "fix": (
+            "Players rejected this finished map. Fix the opening fight and "
+            "the pacing the comment names before any polish."
+        ),
+    }
+    kept = []
+    for item in feedback:
+        fix = str(item.get("fix") or "").lower()
+        if "only polish" in fix or "already reads as a full level" in fix:
+            continue
+        kept.append(item)
+    return [row, *kept][:8]
 
 
 def lessons_from_feedback(feedback: list[dict[str, Any]], *, k: int = 8) -> list[str]:

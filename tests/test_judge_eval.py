@@ -29,7 +29,11 @@ def test_evaluate_judge_gates():
     assert report["gates"]["gold_spearman_ge_0_6"]
     assert report["gates"]["holdout_unseen"]
     assert report["gates"]["holdout_stub_below_full"]
+    assert report["gates"]["holdout_full_stable"]
     assert report["holdout"]["stub_n"] >= 2
+    rights = {row["right"] for row in report["holdout"]["pairs"]}
+    assert "simple" not in rights
+    assert "proto_two_rooms" in rights
     assert report["pass"]
 
 

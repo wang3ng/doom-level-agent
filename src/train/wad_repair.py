@@ -194,3 +194,42 @@ def repair_record(
             "headline_before": report.get("headline"),
         },
     )
+
+
+def rescore_repairs(
+    root,
+    names: tuple[str, ...] = ("proto_techbase_v1", "brine_pump_station"),
+) -> list[dict[str, Any]]:
+    """Rebuild repaired layouts and re-score them. Pass line stays 3.5."""
+    import json
+    import tempfile
+    from pathlib import Path
+
+    from critic.wad_eval import evaluate_wad
+    from pipeline.stage3_build import build_map
+
+    root = Path(root)
+    rows: list[dict[str, Any]] = []
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_path = Path(tmp)
+        for name in names:
+            layout_path = root / "data" / "layouts" / f"{name}.json"
+            wad = root / "data" / "maps" / f"{name}.wad"
+            layout = json.loads(layout_path.read_text(encoding="utf-8"))
+            before = evaluate_wad(wad, use_ollama=False)
+            repaired = apply_feedback_repairs(layout, before.get("feedback"))
+            out = tmp_path / f"{name}_repaired.wad"
+            build_map(repaired, out)
+            after = evaluate_wad(out, use_ollama=False)
+            rows.append(
+                {
+                    "name": name,
+                    "before": before.get("headline"),
+                    "after": after.get("headline"),
+                    "before_verdict": before.get("verdict"),
+                    "after_verdict": after.get("verdict"),
+                    "under_pass": (after.get("headline") or 9) < 3.5,
+                    "rose": (after.get("headline") or 0) >= (before.get("headline") or 0),
+                }
+            )
+    return rows

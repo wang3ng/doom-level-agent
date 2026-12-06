@@ -29,13 +29,14 @@ WAD_PAIRS = [
     ("Project1", "nuclear_plant_v0"),
 ]
 
-# Unseen files (not in kNN fit).
+# Unseen stub. Ranking is only against this file.
 HOLDOUT_PAIRS = [
-    ("Project1", "simple"),
     ("Project1", "proto_two_rooms"),
-    ("William", "simple"),
     ("William", "proto_two_rooms"),
 ]
+
+# Unseen finished map. Stability check: stays high, and is not a ranking target.
+UNSEEN_FULL = ("simple",)
 
 
 def _pearson(xs: list[float], ys: list[float]) -> float:
@@ -170,25 +171,23 @@ def holdout_pairwise_report(
             continue
         stub_n += 1
         stub_ok = stub_ok and headlines[left] > headlines[right]
-    simple_ok = True
-    simple_n = 0
-    simple = reports.get("simple") or {}
-    simple_label = (simple.get("completeness") or {}).get("label")
-    if simple_label in {"stub", "straightforward"}:
-        for left, right in HOLDOUT_PAIRS:
-            if right != "simple":
-                continue
-            if left not in headlines or right not in headlines:
-                continue
-            simple_n += 1
-            simple_ok = simple_ok and headlines[left] > headlines[right]
+    full_rows = []
+    full_ok = True
+    for stem in UNSEEN_FULL:
+        report = reports.get(stem) or {}
+        label = (report.get("completeness") or {}).get("label")
+        headline = headlines.get(stem)
+        ok = headline is not None and headline >= 4.3 and label == "full"
+        full_ok = full_ok and ok
+        full_rows.append(
+            {"stem": stem, "headline": headline, "label": label, "ok": ok}
+        )
     return {
         **scored,
         "stub_ok": stub_ok if stub_n else False,
         "stub_n": stub_n,
-        "simple_ok": simple_ok if simple_n else True,
-        "simple_n": simple_n,
-        "simple_label": simple_label,
+        "full_stable": full_ok if full_rows else False,
+        "full": full_rows,
     }
 
 
@@ -254,6 +253,7 @@ def evaluate_judge(root: Path | None = None) -> dict[str, Any]:
     names = sorted(
         {a for a, _ in WAD_PAIRS + HOLDOUT_PAIRS}
         | {b for _, b in WAD_PAIRS + HOLDOUT_PAIRS}
+        | set(UNSEEN_FULL)
     )
     headlines, reports = score_named_wads(names, root)
     pair = {"headlines": headlines, **_pair_rows(WAD_PAIRS, headlines)}
@@ -286,6 +286,7 @@ def evaluate_judge(root: Path | None = None) -> dict[str, Any]:
         else False,
         "holdout_unseen": leak["ok"],
         "holdout_stub_below_full": holdout["stub_ok"],
+        "holdout_full_stable": holdout["full_stable"],
     }
     return {
         "pairwise": pair,

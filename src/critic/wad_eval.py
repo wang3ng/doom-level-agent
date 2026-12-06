@@ -14,7 +14,11 @@ from critic.ollama_client import (
     parse_ollama_json,
     pick_critic_model,
 )
-from critic.feedback import feedback_from_features, lessons_from_feedback
+from critic.feedback import (
+    cite_failed_full_map,
+    feedback_from_features,
+    lessons_from_feedback,
+)
 from critic.taste import (
     HEADLINE_W,
     TASTE,
@@ -92,7 +96,13 @@ def evaluate_wad(
         }
         for sim, c in ranked[:4]
     ]
-    feedback = feedback_from_features(feats, completeness)
+    feedback = cite_failed_full_map(
+        feedback_from_features(feats, completeness),
+        taste=taste,
+        neighbors=neighbors,
+        completeness=completeness,
+        query_title=str(feats.get("title") or path.stem),
+    )
     extra = (llm or {}).get("_feedback") if isinstance(llm, dict) else None
     if extra:
         feedback = _merge_qwen_feedback(feedback, extra, feats)

@@ -8,6 +8,7 @@ from typing import Any
 
 from critic.ollama_client import ollama_reachable, pick_critic_model
 from critic.feedback import (
+    cite_failed_full_map,
     feedback_from_features,
     grounded_layout_lessons,
     lessons_from_feedback,
@@ -182,7 +183,14 @@ def labeled_wad_example(
             note = (llm.get(dim) or {}).get("notes")
             if note:
                 taste[dim]["notes"] = str(note)[:180]
-    feedback = feedback_from_features(feats, wad_completeness(feats))
+    full = wad_completeness(feats)
+    feedback = cite_failed_full_map(
+        feedback_from_features(feats, full),
+        taste=taste,
+        neighbors=neighbors,
+        completeness=full,
+        query_title=str(feats.get("title") or wad.stem),
+    )
     extra = llm.get("_feedback") if isinstance(llm, dict) else None
     if extra:
         from critic.wad_eval import _merge_qwen_feedback
