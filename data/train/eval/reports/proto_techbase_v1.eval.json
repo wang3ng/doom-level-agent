@@ -1,0 +1,220 @@
+{
+  "layout_name": "proto_techbase_v1",
+  "verdict": "weak",
+  "headline": 3.248,
+  "layers": {
+    "playable": 5.0,
+    "trajectory": 4.286,
+    "design": 1.722,
+    "community": 2.941
+  },
+  "weights": {
+    "trajectory": 0.5,
+    "design": 0.3,
+    "community": 0.2
+  },
+  "hull": {
+    "ok": true,
+    "n_issues": 0,
+    "player_radius": 16,
+    "issues": []
+  },
+  "trajectory": {
+    "score": 4.286,
+    "n_ok": 6,
+    "n_checks": 7,
+    "checks": [
+      {
+        "code": "path_reaches_exit",
+        "ok": false,
+        "detail": "start=start goal=None reached=False"
+      },
+      {
+        "code": "key_before_lock",
+        "ok": true,
+        "detail": "each lock color has a key off the locked door"
+      },
+      {
+        "code": "weapon_before_peak",
+        "ok": true,
+        "detail": "weapon_rooms=['hub'] peak=arena"
+      },
+      {
+        "code": "early_combat_cap",
+        "ok": true,
+        "detail": "weak enemies in start room: 0"
+      },
+      {
+        "code": "lift_or_step_ok",
+        "ok": true,
+        "detail": "floor delta >24 uses kind=lift"
+      },
+      {
+        "code": "hub_return",
+        "ok": true,
+        "detail": "locked maps keep a degree\u22653 hub and an off-path key"
+      },
+      {
+        "code": "landmark_clearance",
+        "ok": true,
+        "detail": "solid props off portal midlines"
+      }
+    ],
+    "start": "start",
+    "goal": null,
+    "n_reached": 3
+  },
+  "design": {
+    "summary": {
+      "overall": 1.722,
+      "overall_with_gaps": 1.63,
+      "gap_fill_score": 1.0,
+      "heuristic_max": 3.5,
+      "heuristic_max_vision": 2.5,
+      "calibration": "v0.2-strict",
+      "scale": {
+        "min": 0,
+        "max": 5
+      },
+      "categories": {
+        "navigation_and_orientation": {
+          "title": "Navigation and Orientation",
+          "score": 1.982,
+          "n_scored": 3,
+          "n_total": 3,
+          "weight": 1.0
+        },
+        "pacing_and_flow": {
+          "title": "Pacing and Flow",
+          "score": 1.79,
+          "n_scored": 3,
+          "n_total": 3,
+          "weight": 1.0
+        },
+        "mechanic_utilization": {
+          "title": "Mechanic Utilization (Teach, Test, Twist)",
+          "score": 1.599,
+          "n_scored": 2,
+          "n_total": 3,
+          "weight": 1.0
+        },
+        "affordance_and_signifiers": {
+          "title": "Affordance and Signifiers",
+          "score": 1.435,
+          "n_scored": 2,
+          "n_total": 2,
+          "weight": 1.0
+        },
+        "narrative_integration": {
+          "title": "Narrative Integration (Environmental Storytelling)",
+          "score": 1.804,
+          "n_scored": 1,
+          "n_total": 2,
+          "weight": 1.0
+        }
+      },
+      "missing_criteria": [
+        "subversion",
+        "showing_vs_telling"
+      ],
+      "n_scored": 11,
+      "n_criteria": 13
+    },
+    "critical_path_score": {
+      "score": 1.55,
+      "method": "critical_path",
+      "notes": "no exit reached (exploration path only); short path length 3; line-like branching 1.33; very high coverage 1.00",
+      "evidence": {
+        "path_length": 3,
+        "coverage": 1.0,
+        "reached_exit": false,
+        "keys": []
+      }
+    }
+  },
+  "community": {
+    "status": "ok",
+    "backend": "gold-knn",
+    "overall": 2.941,
+    "pillars": {
+      "navigation": {
+        "score": 3.154,
+        "method": "blend",
+        "notes": "Each map is a floor; each floor has a lift; each lift needs a key. Small, hard, high body-count. The loop is taught once and then repeated with escalating chaos."
+      },
+      "pacing": {
+        "score": 2.958,
+        "method": "blend",
+        "notes": "Each map is a floor; each floor has a lift; each lift needs a key. Small, hard, high body-count. The loop is taught once and then repeated with escalating chaos."
+      },
+      "mechanics": {
+        "score": 3.045,
+        "method": "blend",
+        "notes": "Each map is a floor; each floor has a lift; each lift needs a key. Small, hard, high body-count. The loop is taught once and then repeated with escalating chaos."
+      },
+      "affordances": {
+        "score": 2.673,
+        "method": "blend",
+        "notes": "Each map is a floor; each floor has a lift; each lift needs a key. Small, hard, high body-count. The loop is taught once and then repeated with escalating chaos."
+      },
+      "narrative": {
+        "score": 2.876,
+        "method": "blend",
+        "notes": "Each map is a floor; each floor has a lift; each lift needs a key. Small, hard, high body-count. The loop is taught once and then repeated with escalating chaos."
+      }
+    },
+    "nearest": [
+      {
+        "id": "idgames_going_down",
+        "title": "Going Down",
+        "source": "idgames",
+        "similarity": 0.122
+      },
+      {
+        "id": "classic_nuclear_plant",
+        "title": "Nuclear Plant (E1M2 homage notes)",
+        "source": "classic",
+        "similarity": 0.1064
+      },
+      {
+        "id": "cacoward_2015_valiant",
+        "title": "Valiant",
+        "source": "cacowards",
+        "similarity": 0.0566
+      }
+    ],
+    "lessons": [
+      "A repeating mechanical loop (lift + key) is a landmark.",
+      "Keep maps small if combat density is high.",
+      "Key detour must return through the hub before the lock.",
+      "Optional wings cannot sit on the only path to the exit.",
+      "Give the shotgun before the first real fight.",
+      "Keep one visual family per episode or hub wing."
+    ],
+    "layout_summary": {
+      "name": "proto_techbase_v1",
+      "theme": "techbase",
+      "brief": "Start room, dim choke corridor into a hub with shotgun, then a brighter arena with imps.",
+      "n_rooms": 3,
+      "n_connections": 2,
+      "locks": [],
+      "has_hub": true,
+      "has_lift": false,
+      "has_closet": false,
+      "has_l_room": false,
+      "n_monsters": 3,
+      "n_weapons": 1,
+      "n_unique_walls": 0,
+      "light_min": 140,
+      "light_max": 190,
+      "n_pillars": 0,
+      "part_designs": 0
+    },
+    "feature_tags": [
+      "affordances",
+      "mechanics",
+      "navigation"
+    ]
+  },
+  "text": "Eval proto_techbase_v1: headline 3.248/5  verdict=weak\n  playable=5.0/5  trajectory=4.286/5  design=1.722  community=2.941 (gold-knn)\n\nTrajectory misses:\n  - path_reaches_exit: start=start goal=None reached=False\n\nNearest gold critics:\n  - Going Down (idgames) sim=0.122\n  - Nuclear Plant (E1M2 homage notes) (classic) sim=0.1064\n  - Valiant (cacowards) sim=0.0566\n\nLessons:\n  - A repeating mechanical loop (lift + key) is a landmark.\n  - Keep maps small if combat density is high.\n  - Key detour must return through the hub before the lock.\n  - Optional wings cannot sit on the only path to the exit.\n  - Give the shotgun before the first real fight.\n  - Keep one visual family per episode or hub wing.\n\nLevel score: 1.722/5 scored-only  |  1.63/5 with gaps (11/13 criteria; calibration=v0.2-strict)\nHeuristic caps: 3.5 general / 2.5 vision-proxy (4-5 needs annotation/VLM)\n\nHull/walkability gate: PASS (r=16)\n\nCritical path clarity: 1.55/5 - no exit reached (exploration path only); short path length 3; line-like branching 1.33; very high coverage 1.00\n\n## Navigation and Orientation: 1.982/5 (3/3)\n## Pacing and Flow: 1.79/5 (3/3)\n## Mechanic Utilization (Teach, Test, Twist): 1.599/5 (2/3)\n## Affordance and Signifiers: 1.435/5 (2/2)\n## Narrative Integration (Environmental Storytelling): 1.804/5 (1/2)\n\nUnscored (count as 1.0 in with-gaps): subversion, showing_vs_telling\n\nPer-criterion:\n- [heuristic] Visual Hierarchy: 1.64 - light span 50; area ratio 2.00; no explicit objective landmark in JSON. Needs screenshots for landmarks/color. [calibrated: raw 2.00 -> 1.64; cap 2.5; complexity x0.82]\n- [heuristic] Signposting: 1.44 - connected path exists; 2 corridor/door links; only 3 rooms; route cues are thin; no texture/light signifiers in JSON [calibrated: raw 1.75 -> 1.43; cap 2.5; complexity x0.82]\n- [heuristic] Breadcrumbs: 2.87 - pickups in 2 rooms; mid-path hits=1 [calibrated: raw 3.50 -> 2.87; cap 3.5; complexity x0.82]\n- [heuristic] Intensity Curve: 1.89 - safe start; later threat peak; 2 quiet room(s); curve is too short to read as a designed arc [calibrated: raw 2.30 -> 1.89; cap 3.5; complexity x0.82]\n- [heuristic] Choke Points and Arenas: 1.68 - 2 choke link(s); 1 combat arena(s); no flanking routes detected; elevation contrast; no cover/closet micro-geometry [calibrated: raw 2.05 -> 1.68; cap 3.5; complexity x0.82]\n- [heuristic] Symmetry vs. Asymmetry: 1.80 - SP footprint variety 3/3 (weak proxy; not MP balance) [calibrated: raw 2.20 -> 1.80; cap 3.5; complexity x0.82]\n- [heuristic] Introduction: 1.64 - weapon present; no door/hazard teach beat beyond combat; safe start [calibrated: raw 2.00 -> 1.64; cap 3.5; complexity x0.82]\n- [heuristic] Escalation: 1.56 - uneven monster load; 2 monster types; short map; limited escalation ladder [calibrated: raw 1.90 -> 1.56; cap 3.5; complexity x0.82]\n- [unavailable] Subversion: n/a - Twist beats need designer annotation or VLM playtrace; not inferred from v0 JSON.\n- [heuristic] Readability: 1.23 - stock Doom things only (baseline readability); hazard/affordance readability needs vision [calibrated: raw 1.50 -> 1.23; cap 2.5; complexity x0.82]\n- [heuristic] Consistency: 1.64 - no JSON role contradictions (weak positive only); invisible walls / climbables need playtest [calibrated: raw 2.00 -> 1.64; cap 2.5; complexity x0.82]\n- [heuristic] Sense of Place: 1.80 - theme=techbase; lighting mood variation; flat variation; lived-in detail not present in v0 geometry [calibrated: raw 2.20 -> 1.80; cap 2.5; complexity x0.82]\n- [unavailable] Showing vs. Telling: n/a - Environmental storytelling needs screenshots/VLM or prop annotations."
+}

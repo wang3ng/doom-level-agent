@@ -1,0 +1,41 @@
+{
+  "note": "Winner lists from Doomwiki Cacowards pages (titles/authors/year only). Harvested 2026-12-02 via Exa; live HTTP is often Cloudflare-gated.",
+  "sources": [
+    "https://doomwiki.org/wiki/Cacowards_2024",
+    "https://doomwiki.org/wiki/Cacowards_2025"
+  ],
+  "years": {
+    "2024": {
+      "winners": [
+        {"title": "Osterity", "author": "Big Ol' Billy"},
+        {"title": "Sleepwalking", "author": "Ravendesk"},
+        {"title": "Pirate Doom II", "author": "Darch"},
+        {"title": "Simulacrum", "author": "Muumi and Alex Decker (myolden)"},
+        {"title": "Squenched Avacausage", "author": "nova++"},
+        {"title": "House of Dead Skin", "author": "ivymagnapinna"},
+        {"title": "Nostalgic Entropy: Neo Retro", "author": "AshtralFiend"},
+        {"title": "Necromantic Thirst", "author": "French Doom Community"},
+        {"title": "Umbra", "author": "rd"},
+        {"title": "Eviternity II", "author": "Joshua O'Sullivan (Dragonfly) et al."},
+        {"title": "Liminal Doom 2: Crossing the Threshold", "author": "dashlet"},
+        {"title": "Doom 2 In City Only", "author": "Various"}
+      ]
+    },
+    "2025": {
+      "winners": [
+        {"title": "In the Doghouse", "author": "Donovan Myers (Arbys550)"},
+        {"title": "Below the Gaudy Goblin", "author": "Doomax"},
+        {"title": "Neon Overdrive", "author": "AshtralFiend et al."},
+        {"title": "Blues Brothers 2025", "author": "General Roasterock and Ravendesk"},
+        {"title": "Ledge Maze", "author": "Jon Landis"},
+        {"title": "Dead Sea Scrolls", "author": "BEG"},
+        {"title": "Gossip", "author": "Bartek Karoliński (Touchdown)"},
+        {"title": "Lonesome Road", "author": "Thomas Seifert (tourniquet)"},
+        {"title": "Drake O'Brien Ovational Megawad", "author": "Various"},
+        {"title": "Doom 2 In Rural Only", "author": "Various"},
+        {"title": "Axolotl: Regenerated", "author": "Devon Barnett (Xyzzy)"},
+        {"title": "Crimson Horror", "author": "Sebastian Ratcliffe (EduardoAndFriends)"}
+      ]
+    }
+  }
+}

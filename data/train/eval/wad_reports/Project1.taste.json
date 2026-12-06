@@ -1,0 +1,170 @@
+{
+  "wad": "/workspace/data/corpus/wads/Project1.wad",
+  "map": "MAP01",
+  "kind": "classic",
+  "verdict": "pass",
+  "headline": 4.476,
+  "completeness": {
+    "score": 1.0,
+    "label": "full",
+    "checks": {
+      "size": 1.0,
+      "population": 1.0,
+      "combat": 1.0,
+      "art": 1.0,
+      "path": 1.0,
+      "shape": 1.0,
+      "finishable": 1.0,
+      "progression": 1.0
+    },
+    "finishable": true,
+    "progression": 1.0
+  },
+  "feedback": [
+    {
+      "axis": "intrigue",
+      "severity": "moderate",
+      "evidence": "72 sectors, 0 secrets, 2 keys",
+      "fix": "Hint one optional wing that is not required to finish."
+    },
+    {
+      "axis": "design",
+      "severity": "polish",
+      "evidence": "completeness 1.0 (full): 72 sectors, 56 monsters",
+      "fix": "This already reads as a full level; only polish pacing and landmarks."
+    }
+  ],
+  "taste": {
+    "fun": {
+      "score": 4.538,
+      "notes": "Teach then peak; pistol-start forces a fair curve.",
+      "method": "heuristic+comments+knn"
+    },
+    "intrigue": {
+      "score": 4.585,
+      "notes": "Weapon/encounter teaching is explicit.",
+      "method": "heuristic+comments+knn"
+    },
+    "story": {
+      "score": 4.2,
+      "notes": "Five themed episodes, not a texture grab-bag.",
+      "method": "heuristic+comments+knn"
+    },
+    "design": {
+      "score": 4.67,
+      "notes": "Episode landmarks; maps stay compact and readable.",
+      "method": "heuristic+comments+knn"
+    },
+    "art": {
+      "score": 4.3,
+      "notes": "Episode texture families stay consistent.",
+      "method": "heuristic+comments+knn"
+    }
+  },
+  "weights": {
+    "fun": 0.25,
+    "intrigue": 0.2,
+    "story": 0.15,
+    "design": 0.2,
+    "art": 0.2
+  },
+  "backend": "comments+wad",
+  "ollama_model": null,
+  "features": {
+    "title": "Project1",
+    "n_sectors": 72,
+    "n_linedefs": 443,
+    "n_things": 131,
+    "n_monsters": 56,
+    "n_weapons": 2,
+    "n_keys": 2,
+    "n_secrets": 0,
+    "n_unique_walls": 21,
+    "n_unique_flats": 15,
+    "light_span": 131.0,
+    "height_span": 160.0,
+    "player_starts": 1,
+    "reached_exit": 1.0,
+    "path_length": 10,
+    "tags": [
+      "key",
+      "lock",
+      "exit",
+      "finishable",
+      "complex",
+      "theming",
+      "light-hierarchy",
+      "combat",
+      "slaughter",
+      "weapon",
+      "height",
+      "hub",
+      "full",
+      "complete"
+    ]
+  },
+  "nearest_comments": [
+    {
+      "id": "caco25_doghouse",
+      "title": "In the Doghouse",
+      "source": "cacowards",
+      "similarity": 0.1307,
+      "excerpt": "Starts accessible then escalates to slaughter. Organic combat, ammo abundance, linear and non-linear layouts, big hubs. Humor plus a sense of author evolution. Fun if you like acti"
+    },
+    {
+      "id": "cacoward_2015_valiant",
+      "title": "Valiant",
+      "source": "cacowards",
+      "similarity": 0.1216,
+      "excerpt": "Pistol-start maps in themed episodes. Combat is the star: each map teaches a weapon or encounter pattern, then tests it. Visual identity stays consistent inside an episode so the p"
+    },
+    {
+      "id": "caco24_squenched",
+      "title": "Squenched Avacausage",
+      "source": "cacowards",
+      "similarity": 0.0947,
+      "excerpt": "Environmental storytelling on top of running and gunning. Hub-like factory with keys, then claw back down as everything resurrects. Surreal comedy between combat maps."
+    },
+    {
+      "id": "forum_ancient_aliens",
+      "title": "Ancient Aliens",
+      "source": "doomworld",
+      "similarity": 0.0878,
+      "excerpt": "Just as visually striking as Valiant, gameplay amazing. Neon aesthetics, punchy running-and-gunning, weird settings. Music has wonderful texture."
+    }
+  ],
+  "lessons": [
+    "Hint one optional wing that is not required to finish.",
+    "This already reads as a full level; only polish pacing and landmarks."
+  ],
+  "wad_knn": {
+    "fun": {
+      "score": 4.492,
+      "notes": "near Project1",
+      "method": "wad-knn"
+    },
+    "intrigue": {
+      "score": 4.38,
+      "notes": "near Project1",
+      "method": "wad-knn"
+    },
+    "story": {
+      "score": 4.2,
+      "notes": "near Project1",
+      "method": "wad-knn"
+    },
+    "design": {
+      "score": 4.73,
+      "notes": "near Project1",
+      "method": "wad-knn"
+    },
+    "art": {
+      "score": 4.3,
+      "notes": "near Project1",
+      "method": "wad-knn"
+    }
+  },
+  "qwen": null,
+  "ollama_error": null,
+  "text": "WAD taste MAP01: headline 4.476/5  verdict=pass  (comments+wad)\n  fun=4.538  intrigue=4.585  story=4.2  design=4.67  art=4.3\n\n  geometry: 72 sectors, 56 monsters, 2 keys, 21 wall textures, kind=classic\n  completeness: 1.0 (full)  full maps score high; straightforward stubs stay low\n\nFeedback (this map's geometry, not analog paste):\n  - [intrigue/moderate] 72 sectors, 0 secrets, 2 keys\n      fix: Hint one optional wing that is not required to finish.\n  - [design/polish] completeness 1.0 (full): 72 sectors, 56 monsters\n      fix: This already reads as a full level; only polish pacing and landmarks.\n\nRelated community takes (style only):\n  - In the Doghouse (cacowards) sim=0.1307\n    Starts accessible then escalates to slaughter. Organic combat, ammo abundance, linear and non-linear layouts, big hubs. Humor plus a sense of author evolution. Fun if you like acti\n  - Valiant (cacowards) sim=0.1216\n    Pistol-start maps in themed episodes. Combat is the star: each map teaches a weapon or encounter pattern, then tests it. Visual identity stays consistent inside an episode so the p\n  - Squenched Avacausage (cacowards) sim=0.0947\n    Environmental storytelling on top of running and gunning. Hub-like factory with keys, then claw back down as everything resurrects. Surreal comedy between combat maps.\n  - Ancient Aliens (doomworld) sim=0.0878\n    Just as visually striking as Valiant, gameplay amazing. Neon aesthetics, punchy running-and-gunning, weird settings. Music has wonderful texture.\n\nLessons:\n  - Hint one optional wing that is not required to finish.\n  - This already reads as a full level; only polish pacing and landmarks.\n"
+}
