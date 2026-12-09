@@ -121,12 +121,14 @@ doom-level-agent/
 | Plan directions | **done** | `docs/plan_directions.md` |
 | Layered metrics report | **v0 + bands** | Headline design term is six structural bands (`critic.bands`). Rubric float kept as `design.rubric_score`. Key-aware walk refuses a locked door until the card's room is entered. Optional wings are left out of the early-combat cap. Lane clearance is 32u. |
 | Repair loop | **planned** | R1–R6 in `docs/plan_directions.md` §4. Trajectory faults already carry code, room, and fix. |
+| Overnight Qwen train | **running on this PC** | `scripts/overnight_train.py` labels brine/nuclear edits with the grader, then LoRA-fits Qwen3-0.6B as a critic (all labels) and a generator (playable, full trajectory). william did not resolve here. Checkpoints stay out of git. |
 | Mid report + talk | **in progress** | Due Oct 19 (`mid-presentation.md`) |
 | Human eval protocol | **planned** | Final term; annotations already pluggable |
 | GitHub remote | **this repo** | |
 
 **Changelog (newest first)**
 
+- *Overnight trainer:* `src/train` mutates the two playtested layouts into passing and one-fault maps, scores them with the layered grader, and fits two LoRA adapters on Qwen3-0.6B. Holdout briefs `h01`–`h08` are scored and never trained on. The 30B teacher is not part of this run.
 - *Designer-gap grader:* key-aware spawn→exit walk (`WALK_KEY_PATH`); early-combat ignores optional and secret wings; portal-axis clearance is 32u so peek cover passes; headline design score is the 0–2 band mean of the six non-vision criteria. Switches, secrets, rendered critique, and the repair driver remain planned.
 - *Repair loop plan:* `docs/plan_directions.md` §4 sequences R1 fault list, R2 local fixes (`use_lift`, `shift_prop_off_portal`), R3 `revise_layout`, R4 accept/reject driver, R5 design bands, R6 pattern archive and the three-arm comparison. One fault per round; a round is kept only when that fault clears and the hull still passes.
 - *Layered metrics:* `src/critic/layers.py` scores playable (hull gate), trajectory (7 JSON checks: exit, key before lock, weapon before peak, early-combat cap, lift-or-step, hub return, 64u landmark clearance), design (rubric, kept separate from the hull collapse), and headline `0.65·trajectory + 0.35·design` (0 if unplayable). `scripts/score_level.py` and `run_pipeline.py --score` write `data/scores/<name>.metrics.json`. Failures carry a code, room, and fix class.
