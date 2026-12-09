@@ -15,6 +15,9 @@ data/screenshots/*
 !data/screenshots/.gitkeep
 data/scores/*
 !data/scores/.gitkeep
+data/train/labeled.jsonl
+data/train/checkpoints/
+data/train/overnight.log
 .DS_Store
 *.pk3
 .netlify/

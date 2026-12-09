@@ -1,0 +1,7 @@
+# CPU overnight trainer. Install torch from the CPU index first:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+transformers>=4.51
+peft
+accelerate
+sentencepiece
+protobuf
