@@ -34,8 +34,8 @@ def main() -> int:
     elif args.brief and args.ollama:
         brief = args.brief.read_text(encoding="utf-8").strip()
         if args.concept:
-            img = generate_concept_image(brief, ROOT / "data" / "screenshots" / "concept.svg")
-            print(f"concept stub: {img}")
+            img = generate_concept_image(brief, ROOT / "data" / "screenshots" / "concept.png")
+            print(f"concept: {img}")
         layout = brief_to_layout(brief)
         layout_path = ROOT / "data" / "layouts" / f"{layout.get('name', 'generated')}.json"
         layout_path.write_text(json.dumps(layout, indent=2), encoding="utf-8")
