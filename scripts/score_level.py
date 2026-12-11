@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from critic.layers import format_metrics, layered_metrics  # noqa: E402
 from critic.scorer import format_score_report, score_layout  # noqa: E402
 
 
@@ -40,18 +41,24 @@ def main() -> int:
         annotations = json.loads(args.annotations.read_text(encoding="utf-8"))
 
     report = score_layout(layout, annotations=annotations)
+    metrics = layered_metrics(layout, design_report=report)
     out = args.out
     if out is None:
         name = layout.get("name") or args.layout.stem
         out = ROOT / "data" / "scores" / f"{name}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    metrics_path = out.with_name(f"{out.stem}.metrics.json")
+    metrics_path.write_text(json.dumps(metrics, indent=2), encoding="utf-8")
 
     if args.quiet:
         print(json.dumps(report, indent=2))
     else:
         print(format_score_report(report))
+        print()
+        print(format_metrics(metrics))
         print(f"\nWrote {out}")
+        print(f"Wrote {metrics_path}")
     return 0
 
 

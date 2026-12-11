@@ -883,8 +883,11 @@ def score_layout(
             "n_issues": 1,
             "issues": [{"code": "HULL_AUDIT_ERROR", "message": str(exc)}],
         }
+    # Rubric score stays available after a hull failure so the design layer
+    # is not collapsed into the playable bit. `overall` still drops to 0.
+    summary = dict(summary)
+    summary["rubric_overall"] = summary.get("overall")
     if not hull_report.get("ok"):
-        summary = dict(summary)
         summary["overall"] = 0.0
         summary["overall_with_gaps"] = 0.0
         summary["hull_failed"] = True

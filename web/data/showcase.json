@@ -1,0 +1,1501 @@
+{
+  "project": {
+    "name": "Doom Level Agent",
+    "course": "EN.601.762 \u00b7 Johns Hopkins",
+    "tagline": "Brief to verified PWAD: graph student, packer, Python grader, UZDoom.",
+    "pipeline": [
+      {
+        "id": "brief",
+        "title": "Brief",
+        "body": "Natural-language design brief. No coordinates from the author."
+      },
+      {
+        "id": "graph",
+        "title": "Graph",
+        "body": "Qwen3-0.6B emits rooms, links, and things. The packer places them on a grid."
+      },
+      {
+        "id": "pack",
+        "title": "Pack",
+        "body": "Locks route through the hub. Tall floors become lifts. Start, shotgun, and exit are filled if missing."
+      },
+      {
+        "id": "grade",
+        "title": "Grade",
+        "body": "Hull gate plus seven trajectory checks. Design uses six structural bands. Headline mixes trajectory and design."
+      },
+      {
+        "id": "build",
+        "title": "Build",
+        "body": "Stage 3 writes UDMF TEXTMAP into a PWAD. The hull gate can refuse the WAD."
+      },
+      {
+        "id": "play",
+        "title": "Play",
+        "body": "UZDoom loads Doom2.wad plus the PWAD. The demo card shows grader numbers before the engine starts."
+      }
+    ]
+  },
+  "stats": {
+    "layouts": 4,
+    "train_briefs": 20,
+    "holdout_briefs": 8,
+    "holdout": {
+      "n": 8,
+      "parsed": 8,
+      "playable": 7,
+      "verified_finishable": 5,
+      "playable_rate": 0.875,
+      "verified_finishable_rate": 0.625,
+      "rows": [
+        {
+          "brief_id": "hold_quay",
+          "parsed": true,
+          "playable_ok": true,
+          "generator_ok": true,
+          "headline": 3.979
+        },
+        {
+          "brief_id": "hold_core",
+          "parsed": true,
+          "playable_ok": false,
+          "generator_ok": false,
+          "headline": 0.0
+        },
+        {
+          "brief_id": "hold_silo",
+          "parsed": true,
+          "playable_ok": true,
+          "generator_ok": false,
+          "headline": 3.05
+        },
+        {
+          "brief_id": "hold_pier",
+          "parsed": true,
+          "playable_ok": true,
+          "generator_ok": true,
+          "headline": 3.979
+        },
+        {
+          "brief_id": "hold_vault",
+          "parsed": true,
+          "playable_ok": true,
+          "generator_ok": true,
+          "headline": 3.979
+        },
+        {
+          "brief_id": "hold_kiln",
+          "parsed": true,
+          "playable_ok": true,
+          "generator_ok": false,
+          "headline": 3.05
+        },
+        {
+          "brief_id": "hold_drain",
+          "parsed": true,
+          "playable_ok": true,
+          "generator_ok": true,
+          "headline": 4.562
+        },
+        {
+          "brief_id": "hold_annex",
+          "parsed": true,
+          "playable_ok": true,
+          "generator_ok": true,
+          "headline": 3.979
+        }
+      ]
+    }
+  },
+  "briefs": {
+    "train": [
+      {
+        "id": "pump_night",
+        "text": "Night coastal pump station: bright locker start with a shotgun, narrow choke, hub with a pillar, yellow key in a side alcove, yellow-locked arena, quiet raised exit bay."
+      },
+      {
+        "id": "reactor_service",
+        "text": "Reactor service route: safe start, shotgun before any fight, hub, red key in a side room, red-locked core, lift up into a calm exit."
+      },
+      {
+        "id": "brine_annex",
+        "text": "Brine annex: start room, door to a hub, blue key wing, blue-locked arena with one imp, exit switch in the last room."
+      },
+      {
+        "id": "cargo_dock",
+        "text": "Cargo dock: crate-room start, shotgun on the floor, hub, yellow card alcove, locked fight room, exit switch on the far wall."
+      },
+      {
+        "id": "coolant_loop",
+        "text": "Coolant loop: start, choke, hub, key detour, locked room, then a lift (not a tall step) into the exit."
+      },
+      {
+        "id": "slag_foundry",
+        "text": "Slag foundry: open start with a shotgun, hub pillar off the corridor axis, red key alcove, red-locked arena, exit."
+      },
+      {
+        "id": "cistern",
+        "text": "Underground cistern: bright start, dark choke, hub, yellow key pocket, locked arena, exit bay."
+      },
+      {
+        "id": "vent_stack",
+        "text": "Vent stack: start on the low floor, lift to the hub, key still on the low floor, locked door on the hub floor, exit."
+      },
+      {
+        "id": "acid_pit",
+        "text": "Acid processing: safe start with the shotgun, at most one zombie after that room, hub, blue key, exit switch."
+      },
+      {
+        "id": "turbine_hall",
+        "text": "Turbine hall: start, hub, side key room, locked gallery, quiet exit with the switch."
+      },
+      {
+        "id": "filter_beds",
+        "text": "Filter beds: a line of rooms with a key wing that returns through the middle hub before a locked exit approach."
+      },
+      {
+        "id": "pump_west",
+        "text": "West pump wing: locker start, service door, hub, key room, arena behind a lock, exit."
+      },
+      {
+        "id": "night_shift",
+        "text": "Night shift: few monsters, shotgun in the start room, yellow lock after the key is collected, exit switch."
+      },
+      {
+        "id": "overflow",
+        "text": "Overflow channel: start, choke, hub, key, locked room, lift to the exit."
+      },
+      {
+        "id": "manifold",
+        "text": "Pipe manifold: a hub with a key wing, an empty side room, and a locked arena, then the exit."
+      },
+      {
+        "id": "sump",
+        "text": "Sump: start in the pit, lift up to the hub, red key, locked approach, exit switch."
+      },
+      {
+        "id": "boiler",
+        "text": "Boiler house: tool-room start, shotgun, door, hub, key alcove, imp arena behind the lock, exit switch."
+      },
+      {
+        "id": "brine_east",
+        "text": "East brine gallery: start, hub, key, locked arena, exit. No monsters before the shotgun."
+      },
+      {
+        "id": "service_pit",
+        "text": "Service pit: start below, lift to the hub, yellow key, locked arena on the hub floor, exit."
+      },
+      {
+        "id": "final_bay",
+        "text": "Short station: start with a shotgun, hub, key alcove, locked room that holds the exit switch."
+      }
+    ],
+    "holdout": [
+      {
+        "id": "hold_quay",
+        "text": "Quay pumphouse: locker start, shotgun, hub, yellow key side room, locked cargo arena, exit switch."
+      },
+      {
+        "id": "hold_core",
+        "text": "Core tour: start, shotgun, hub, red key before the locked core, lift to a quiet exit."
+      },
+      {
+        "id": "hold_silo",
+        "text": "Converted silo: ground start, lift to a hub, blue key, locked upper room, exit."
+      },
+      {
+        "id": "hold_pier",
+        "text": "Pier house: bright start, choke, hub pillar, key alcove, locked fight, exit bay."
+      },
+      {
+        "id": "hold_vault",
+        "text": "Vault antechamber: start with a shotgun, hub, yellow key, yellow door, exit switch beyond it."
+      },
+      {
+        "id": "hold_kiln",
+        "text": "Kiln: low start, lift to the hub, red key on the low floor, locked kiln, exit."
+      },
+      {
+        "id": "hold_drain",
+        "text": "Drain gallery: start, one door, hub, key wing, locked arena, exit. At most one zombie before the gun."
+      },
+      {
+        "id": "hold_annex",
+        "text": "North annex: start, hub, key, locked room, step-free exit switch room."
+      }
+    ]
+  },
+  "maps": [
+    {
+      "id": "brine_pump_station",
+      "file": "brine_pump_station.json",
+      "wad": "maps/brine_pump_station.wad",
+      "layout": {
+        "name": "brine_pump_station",
+        "brief": "Hub-return brine station with micro-design: hallway peek cover, raised hub pillar, yellow key alcove, walk-triggered arena closet, elevated exit bay.",
+        "theme": "Coastal Brine Pump Station",
+        "rooms": [
+          {
+            "id": "locker_start",
+            "role": "start",
+            "x": 0,
+            "y": 128,
+            "w": 192,
+            "h": 192,
+            "floor_height": 0,
+            "light": 200
+          },
+          {
+            "id": "service_choke",
+            "role": "choke",
+            "x": 256,
+            "y": 128,
+            "w": 128,
+            "h": 192,
+            "floor_height": 0,
+            "light": 120
+          },
+          {
+            "id": "pump_hub",
+            "role": "hub",
+            "x": 448,
+            "y": 64,
+            "w": 384,
+            "h": 320,
+            "floor_height": 0,
+            "light": 150
+          },
+          {
+            "id": "slime_wing",
+            "role": "optional",
+            "x": 896,
+            "y": 96,
+            "w": 192,
+            "h": 192,
+            "floor_height": 0,
+            "light": 100
+          },
+          {
+            "id": "yellow_alcove",
+            "role": "key",
+            "x": 560,
+            "y": 448,
+            "w": 128,
+            "h": 128,
+            "floor_height": 0,
+            "light": 190
+          },
+          {
+            "id": "combat_arena",
+            "role": "arena",
+            "x": 448,
+            "y": -320,
+            "w": 384,
+            "h": 256,
+            "floor_height": 16,
+            "light": 140
+          },
+          {
+            "id": "exit_bay",
+            "role": "exit",
+            "x": 512,
+            "y": -576,
+            "w": 192,
+            "h": 192,
+            "floor_height": 24,
+            "light": 180
+          }
+        ],
+        "connections": [
+          {
+            "a": "locker_start",
+            "b": "service_choke",
+            "kind": "corridor",
+            "lock": null,
+            "width": 64
+          },
+          {
+            "a": "service_choke",
+            "b": "pump_hub",
+            "kind": "corridor",
+            "lock": null,
+            "width": 64
+          },
+          {
+            "a": "pump_hub",
+            "b": "slime_wing",
+            "kind": "door",
+            "lock": null,
+            "width": 64
+          },
+          {
+            "a": "pump_hub",
+            "b": "yellow_alcove",
+            "kind": "corridor",
+            "lock": null,
+            "width": 64
+          },
+          {
+            "a": "pump_hub",
+            "b": "combat_arena",
+            "kind": "door",
+            "lock": "yellow",
+            "width": 96
+          },
+          {
+            "a": "combat_arena",
+            "b": "exit_bay",
+            "kind": "corridor",
+            "lock": null,
+            "width": 64
+          }
+        ],
+        "things": [
+          {
+            "type": "Player1Start",
+            "x": 64,
+            "y": 224
+          },
+          {
+            "type": "Shotgun",
+            "x": 128,
+            "y": 200
+          },
+          {
+            "type": "HealthBonus",
+            "x": 300,
+            "y": 160
+          },
+          {
+            "type": "Clip",
+            "x": 320,
+            "y": 240
+          },
+          {
+            "type": "HealthBonus",
+            "x": 520,
+            "y": 200
+          },
+          {
+            "type": "Zombieman",
+            "x": 960,
+            "y": 180
+          },
+          {
+            "type": "HealthBonus",
+            "x": 1000,
+            "y": 160
+          },
+          {
+            "type": "YellowCard",
+            "x": 616,
+            "y": 504
+          },
+          {
+            "type": "ArmorBonus",
+            "x": 580,
+            "y": 470
+          },
+          {
+            "type": "HealthBonus",
+            "x": 520,
+            "y": -180
+          },
+          {
+            "type": "Imp",
+            "x": 600,
+            "y": -160
+          },
+          {
+            "type": "Imp",
+            "x": 700,
+            "y": -120
+          },
+          {
+            "type": "ShotgunGuy",
+            "x": 640,
+            "y": -80
+          },
+          {
+            "type": "ArmorBonus",
+            "x": 760,
+            "y": -220
+          },
+          {
+            "type": "HealthBonus",
+            "x": 580,
+            "y": -480
+          },
+          {
+            "type": "ExitSwitch",
+            "x": 608,
+            "y": -544
+          }
+        ]
+      },
+      "graph": {
+        "rooms": [
+          {
+            "id": "locker_start",
+            "role": "start",
+            "w": 192,
+            "h": 192,
+            "floor": 0
+          },
+          {
+            "id": "service_choke",
+            "role": "choke",
+            "w": 128,
+            "h": 192,
+            "floor": 0
+          },
+          {
+            "id": "pump_hub",
+            "role": "hub",
+            "w": 384,
+            "h": 320,
+            "floor": 0
+          },
+          {
+            "id": "slime_wing",
+            "role": "optional",
+            "w": 192,
+            "h": 192,
+            "floor": 0
+          },
+          {
+            "id": "yellow_alcove",
+            "role": "key",
+            "w": 128,
+            "h": 128,
+            "floor": 0
+          },
+          {
+            "id": "combat_arena",
+            "role": "arena",
+            "w": 384,
+            "h": 256,
+            "floor": 16
+          },
+          {
+            "id": "exit_bay",
+            "role": "exit",
+            "w": 192,
+            "h": 192,
+            "floor": 24
+          }
+        ],
+        "links": [
+          {
+            "a": "locker_start",
+            "b": "service_choke",
+            "kind": "corridor"
+          },
+          {
+            "a": "service_choke",
+            "b": "pump_hub",
+            "kind": "corridor"
+          },
+          {
+            "a": "pump_hub",
+            "b": "slime_wing",
+            "kind": "door"
+          },
+          {
+            "a": "pump_hub",
+            "b": "yellow_alcove",
+            "kind": "corridor"
+          },
+          {
+            "a": "pump_hub",
+            "b": "combat_arena",
+            "kind": "door",
+            "lock": "yellow"
+          },
+          {
+            "a": "combat_arena",
+            "b": "exit_bay",
+            "kind": "corridor"
+          }
+        ],
+        "things": [
+          {
+            "type": "Player1Start",
+            "room": "locker_start"
+          },
+          {
+            "type": "Shotgun",
+            "room": "locker_start"
+          },
+          {
+            "type": "HealthBonus",
+            "room": "service_choke"
+          },
+          {
+            "type": "Clip",
+            "room": "service_choke"
+          },
+          {
+            "type": "HealthBonus",
+            "room": "pump_hub"
+          },
+          {
+            "type": "Zombieman",
+            "room": "slime_wing"
+          },
+          {
+            "type": "HealthBonus",
+            "room": "slime_wing"
+          },
+          {
+            "type": "YellowCard",
+            "room": "yellow_alcove"
+          },
+          {
+            "type": "ArmorBonus",
+            "room": "yellow_alcove"
+          },
+          {
+            "type": "HealthBonus",
+            "room": "combat_arena"
+          },
+          {
+            "type": "Imp",
+            "room": "combat_arena"
+          },
+          {
+            "type": "Imp",
+            "room": "combat_arena"
+          },
+          {
+            "type": "ShotgunGuy",
+            "room": "combat_arena"
+          },
+          {
+            "type": "ArmorBonus",
+            "room": "combat_arena"
+          },
+          {
+            "type": "HealthBonus",
+            "room": "exit_bay"
+          },
+          {
+            "type": "ExitSwitch",
+            "room": "exit_bay"
+          }
+        ],
+        "name": "brine_pump_station"
+      },
+      "grader": {
+        "playable": true,
+        "trajectory": 5.0,
+        "design": 5.0,
+        "headline": 5.0,
+        "n_pass": 7,
+        "n_checks": 7,
+        "checks": {
+          "path_reaches_exit": {
+            "pass": true,
+            "detail": "path reaches exit_bay",
+            "blurb": "A key-aware walk from the player start reaches the exit switch."
+          },
+          "key_before_lock": {
+            "pass": true,
+            "detail": "each key is reachable with its lock closed",
+            "blurb": "The matching key card is reachable before the locked door is needed."
+          },
+          "weapon_before_peak": {
+            "pass": true,
+            "detail": "weapon is reachable without entering the peak",
+            "blurb": "A weapon appears before the densest combat room."
+          },
+          "early_combat_cap": {
+            "pass": true,
+            "detail": "0 weak enemy before the first weapon",
+            "blurb": "At most light opposition before the start-room shotgun."
+          },
+          "lift_or_step_ok": {
+            "pass": true,
+            "detail": "floor steps over 24 use kind=lift",
+            "blurb": "Floor jumps above 24 units use a lift, not a silent tall step."
+          },
+          "hub_return": {
+            "pass": true,
+            "detail": "key detour returns through the hub before the gate",
+            "blurb": "After the key, the player returns through a hub before the lock."
+          },
+          "landmark_clearance": {
+            "pass": true,
+            "detail": "solid props are \u226532u from portal midlines",
+            "blurb": "Props stay at least 32 units off a portal mid-axis."
+          }
+        },
+        "check_order": [
+          "path_reaches_exit",
+          "key_before_lock",
+          "weapon_before_peak",
+          "early_combat_cap",
+          "lift_or_step_ok",
+          "hub_return",
+          "landmark_clearance"
+        ]
+      }
+    },
+    {
+      "id": "nuclear_plant_v0",
+      "file": "nuclear_plant_v0.json",
+      "wad": "maps/nuclear_plant_v0.wad",
+      "layout": {
+        "name": "nuclear_plant_v0",
+        "brief": "E1M2 homage with measurable micro-specs: STARTAN3 bright start (light 255), L-shaped BROWN96 hub (160) with METAL pillar, SUPPORT3 lift down to shotgun nook (-24, light 110), SLADWALL flicker maze (light 64 special 17), STARBR2 key alcove (224), NUKAGE1 walk (96), L-shaped arena (140), COMPSPAN exit (200).",
+        "theme": "phobos_tech_plant",
+        "rooms": [
+          {
+            "id": "start_hall",
+            "role": "start",
+            "x": 0,
+            "y": 160,
+            "w": 320,
+            "h": 160,
+            "floor_height": 0,
+            "light": 255
+          },
+          {
+            "id": "plant_hub",
+            "role": "hub",
+            "x": 384,
+            "y": 64,
+            "w": 384,
+            "h": 288,
+            "floor_height": 0,
+            "light": 160
+          },
+          {
+            "id": "shotgun_nook",
+            "role": "teach",
+            "x": 448,
+            "y": -128,
+            "w": 96,
+            "h": 128,
+            "floor_height": -24,
+            "light": 110
+          },
+          {
+            "id": "dark_maze",
+            "role": "optional",
+            "x": 1024,
+            "y": 64,
+            "w": 96,
+            "h": 256,
+            "floor_height": 0,
+            "light": 64
+          },
+          {
+            "id": "red_key_alcove",
+            "role": "key",
+            "x": 512,
+            "y": 416,
+            "w": 128,
+            "h": 96,
+            "floor_height": 0,
+            "light": 224
+          },
+          {
+            "id": "nukage_walk",
+            "role": "hazard",
+            "x": 448,
+            "y": -384,
+            "w": 288,
+            "h": 128,
+            "floor_height": 0,
+            "light": 96
+          },
+          {
+            "id": "drop_arena",
+            "role": "arena",
+            "x": 800,
+            "y": -448,
+            "w": 320,
+            "h": 224,
+            "floor_height": 16,
+            "light": 140
+          },
+          {
+            "id": "exit_bay",
+            "role": "exit",
+            "x": 1280,
+            "y": -400,
+            "w": 128,
+            "h": 160,
+            "floor_height": 32,
+            "light": 200
+          }
+        ],
+        "connections": [
+          {
+            "a": "start_hall",
+            "b": "plant_hub",
+            "kind": "corridor",
+            "lock": null,
+            "width": 80
+          },
+          {
+            "a": "plant_hub",
+            "b": "shotgun_nook",
+            "kind": "lift",
+            "lock": null,
+            "width": 64
+          },
+          {
+            "a": "plant_hub",
+            "b": "dark_maze",
+            "kind": "door",
+            "lock": null,
+            "width": 64
+          },
+          {
+            "a": "plant_hub",
+            "b": "red_key_alcove",
+            "kind": "corridor",
+            "lock": null,
+            "width": 64
+          },
+          {
+            "a": "plant_hub",
+            "b": "nukage_walk",
+            "kind": "door",
+            "lock": "red",
+            "width": 96
+          },
+          {
+            "a": "nukage_walk",
+            "b": "drop_arena",
+            "kind": "corridor",
+            "lock": null,
+            "width": 64
+          },
+          {
+            "a": "drop_arena",
+            "b": "exit_bay",
+            "kind": "corridor",
+            "lock": null,
+            "width": 64
+          }
+        ],
+        "things": [
+          {
+            "type": "Player1Start",
+            "x": 64,
+            "y": 240
+          },
+          {
+            "type": "Zombieman",
+            "x": 200,
+            "y": 240
+          },
+          {
+            "type": "Clip",
+            "x": 240,
+            "y": 180
+          },
+          {
+            "type": "HealthBonus",
+            "x": 420,
+            "y": 200
+          },
+          {
+            "type": "Shotgun",
+            "x": 480,
+            "y": -64
+          },
+          {
+            "type": "Imp",
+            "x": 500,
+            "y": -40
+          },
+          {
+            "type": "Zombieman",
+            "x": 990,
+            "y": 120
+          },
+          {
+            "type": "Zombieman",
+            "x": 1000,
+            "y": 220
+          },
+          {
+            "type": "HealthBonus",
+            "x": 980,
+            "y": 180
+          },
+          {
+            "type": "RedCard",
+            "x": 568,
+            "y": 456
+          },
+          {
+            "type": "ArmorBonus",
+            "x": 530,
+            "y": 430
+          },
+          {
+            "type": "Imp",
+            "x": 580,
+            "y": -320
+          },
+          {
+            "type": "HealthBonus",
+            "x": 520,
+            "y": -300
+          },
+          {
+            "type": "Imp",
+            "x": 920,
+            "y": -320
+          },
+          {
+            "type": "Imp",
+            "x": 1000,
+            "y": -280
+          },
+          {
+            "type": "ShotgunGuy",
+            "x": 960,
+            "y": -240
+          },
+          {
+            "type": "ArmorBonus",
+            "x": 880,
+            "y": -400
+          },
+          {
+            "type": "HealthBonus",
+            "x": 1316,
+            "y": -340
+          },
+          {
+            "type": "ExitSwitch",
+            "x": 1344,
+            "y": -280
+          }
+        ]
+      },
+      "graph": {
+        "rooms": [
+          {
+            "id": "start_hall",
+            "role": "start",
+            "w": 320,
+            "h": 192,
+            "floor": 0
+          },
+          {
+            "id": "plant_hub",
+            "role": "hub",
+            "w": 384,
+            "h": 320,
+            "floor": 0
+          },
+          {
+            "id": "shotgun_nook",
+            "role": "room",
+            "w": 128,
+            "h": 128,
+            "floor": -24
+          },
+          {
+            "id": "dark_maze",
+            "role": "optional",
+            "w": 128,
+            "h": 256,
+            "floor": 0
+          },
+          {
+            "id": "red_key_alcove",
+            "role": "key",
+            "w": 128,
+            "h": 128,
+            "floor": 0
+          },
+          {
+            "id": "nukage_walk",
+            "role": "room",
+            "w": 320,
+            "h": 128,
+            "floor": 0
+          },
+          {
+            "id": "drop_arena",
+            "role": "arena",
+            "w": 320,
+            "h": 256,
+            "floor": 16
+          },
+          {
+            "id": "exit_bay",
+            "role": "exit",
+            "w": 128,
+            "h": 192,
+            "floor": 32
+          }
+        ],
+        "links": [
+          {
+            "a": "start_hall",
+            "b": "plant_hub",
+            "kind": "corridor"
+          },
+          {
+            "a": "plant_hub",
+            "b": "shotgun_nook",
+            "kind": "lift"
+          },
+          {
+            "a": "plant_hub",
+            "b": "dark_maze",
+            "kind": "door"
+          },
+          {
+            "a": "plant_hub",
+            "b": "red_key_alcove",
+            "kind": "corridor"
+          },
+          {
+            "a": "plant_hub",
+            "b": "nukage_walk",
+            "kind": "door",
+            "lock": "red"
+          },
+          {
+            "a": "nukage_walk",
+            "b": "drop_arena",
+            "kind": "corridor"
+          },
+          {
+            "a": "drop_arena",
+            "b": "exit_bay",
+            "kind": "corridor"
+          }
+        ],
+        "things": [
+          {
+            "type": "Player1Start",
+            "room": "start_hall"
+          },
+          {
+            "type": "Zombieman",
+            "room": "start_hall"
+          },
+          {
+            "type": "Clip",
+            "room": "start_hall"
+          },
+          {
+            "type": "HealthBonus",
+            "room": "plant_hub"
+          },
+          {
+            "type": "Shotgun",
+            "room": "shotgun_nook"
+          },
+          {
+            "type": "Imp",
+            "room": "shotgun_nook"
+          },
+          {
+            "type": "RedCard",
+            "room": "red_key_alcove"
+          },
+          {
+            "type": "ArmorBonus",
+            "room": "red_key_alcove"
+          },
+          {
+            "type": "Imp",
+            "room": "nukage_walk"
+          },
+          {
+            "type": "HealthBonus",
+            "room": "nukage_walk"
+          },
+          {
+            "type": "Imp",
+            "room": "drop_arena"
+          },
+          {
+            "type": "Imp",
+            "room": "drop_arena"
+          },
+          {
+            "type": "ShotgunGuy",
+            "room": "drop_arena"
+          },
+          {
+            "type": "ArmorBonus",
+            "room": "drop_arena"
+          },
+          {
+            "type": "HealthBonus",
+            "room": "exit_bay"
+          },
+          {
+            "type": "ExitSwitch",
+            "room": "exit_bay"
+          }
+        ],
+        "name": "nuclear_plant_v0"
+      },
+      "grader": {
+        "playable": true,
+        "trajectory": 5.0,
+        "design": 4.583,
+        "headline": 4.854,
+        "n_pass": 7,
+        "n_checks": 7,
+        "checks": {
+          "path_reaches_exit": {
+            "pass": true,
+            "detail": "path reaches exit_bay",
+            "blurb": "A key-aware walk from the player start reaches the exit switch."
+          },
+          "key_before_lock": {
+            "pass": true,
+            "detail": "each key is reachable with its lock closed",
+            "blurb": "The matching key card is reachable before the locked door is needed."
+          },
+          "weapon_before_peak": {
+            "pass": true,
+            "detail": "weapon is reachable without entering the peak",
+            "blurb": "A weapon appears before the densest combat room."
+          },
+          "early_combat_cap": {
+            "pass": true,
+            "detail": "1 weak enemy before the first weapon",
+            "blurb": "At most light opposition before the start-room shotgun."
+          },
+          "lift_or_step_ok": {
+            "pass": true,
+            "detail": "floor steps over 24 use kind=lift",
+            "blurb": "Floor jumps above 24 units use a lift, not a silent tall step."
+          },
+          "hub_return": {
+            "pass": true,
+            "detail": "key detour returns through the hub before the gate",
+            "blurb": "After the key, the player returns through a hub before the lock."
+          },
+          "landmark_clearance": {
+            "pass": true,
+            "detail": "solid props are \u226532u from portal midlines",
+            "blurb": "Props stay at least 32 units off a portal mid-axis."
+          }
+        },
+        "check_order": [
+          "path_reaches_exit",
+          "key_before_lock",
+          "weapon_before_peak",
+          "early_combat_cap",
+          "lift_or_step_ok",
+          "hub_return",
+          "landmark_clearance"
+        ]
+      }
+    },
+    {
+      "id": "proto_techbase_v1",
+      "file": "proto_techbase_v1.json",
+      "wad": "maps/proto_techbase_v1.wad",
+      "layout": {
+        "name": "proto_techbase_v1",
+        "brief": "Start room, dim choke corridor into a hub with shotgun, then a brighter arena with imps.",
+        "theme": "techbase",
+        "rooms": [
+          {
+            "id": "start",
+            "role": null,
+            "x": 0,
+            "y": 0,
+            "w": 256,
+            "h": 256,
+            "floor_height": 0,
+            "light": 190
+          },
+          {
+            "id": "hub",
+            "role": null,
+            "x": 384,
+            "y": 32,
+            "w": 256,
+            "h": 192,
+            "floor_height": 0,
+            "light": 140
+          },
+          {
+            "id": "arena",
+            "role": null,
+            "x": 768,
+            "y": 0,
+            "w": 384,
+            "h": 256,
+            "floor_height": 0,
+            "light": 170
+          }
+        ],
+        "connections": [
+          {
+            "a": "start",
+            "b": "hub",
+            "kind": "corridor",
+            "lock": null,
+            "width": 64
+          },
+          {
+            "a": "hub",
+            "b": "arena",
+            "kind": "corridor",
+            "lock": null,
+            "width": 96
+          }
+        ],
+        "things": [
+          {
+            "type": "Player1Start",
+            "x": 96,
+            "y": 128
+          },
+          {
+            "type": "HealthBonus",
+            "x": 160,
+            "y": 96
+          },
+          {
+            "type": "Clip",
+            "x": 300,
+            "y": 128
+          },
+          {
+            "type": "Shotgun",
+            "x": 480,
+            "y": 128
+          },
+          {
+            "type": "ArmorBonus",
+            "x": 520,
+            "y": 160
+          },
+          {
+            "type": "Imp",
+            "x": 900,
+            "y": 100
+          },
+          {
+            "type": "Imp",
+            "x": 980,
+            "y": 160
+          },
+          {
+            "type": "Zombieman",
+            "x": 860,
+            "y": 180
+          },
+          {
+            "type": "HealthBonus",
+            "x": 700,
+            "y": 128
+          }
+        ]
+      },
+      "graph": {
+        "rooms": [
+          {
+            "id": "start",
+            "role": "room",
+            "w": 256,
+            "h": 256,
+            "floor": 0
+          },
+          {
+            "id": "hub",
+            "role": "room",
+            "w": 256,
+            "h": 192,
+            "floor": 0
+          },
+          {
+            "id": "arena",
+            "role": "room",
+            "w": 384,
+            "h": 256,
+            "floor": 0
+          }
+        ],
+        "links": [
+          {
+            "a": "start",
+            "b": "hub",
+            "kind": "corridor"
+          },
+          {
+            "a": "hub",
+            "b": "arena",
+            "kind": "corridor"
+          }
+        ],
+        "things": [
+          {
+            "type": "Player1Start",
+            "room": "start"
+          },
+          {
+            "type": "HealthBonus",
+            "room": "start"
+          },
+          {
+            "type": "Shotgun",
+            "room": "hub"
+          },
+          {
+            "type": "ArmorBonus",
+            "room": "hub"
+          },
+          {
+            "type": "Imp",
+            "room": "arena"
+          },
+          {
+            "type": "Imp",
+            "room": "arena"
+          },
+          {
+            "type": "Zombieman",
+            "room": "arena"
+          }
+        ],
+        "name": "proto_techbase_v1"
+      },
+      "grader": {
+        "playable": true,
+        "trajectory": 4.286,
+        "design": 4.167,
+        "headline": 4.244,
+        "n_pass": 6,
+        "n_checks": 7,
+        "checks": {
+          "path_reaches_exit": {
+            "pass": false,
+            "detail": "no objective room on the critical path and no ExitSwitch at the goal",
+            "blurb": "A key-aware walk from the player start reaches the exit switch."
+          },
+          "key_before_lock": {
+            "pass": true,
+            "detail": "no keys or locks",
+            "blurb": "The matching key card is reachable before the locked door is needed."
+          },
+          "weapon_before_peak": {
+            "pass": true,
+            "detail": "weapon is reachable without entering the peak",
+            "blurb": "A weapon appears before the densest combat room."
+          },
+          "early_combat_cap": {
+            "pass": true,
+            "detail": "0 weak enemy before the first weapon",
+            "blurb": "At most light opposition before the start-room shotgun."
+          },
+          "lift_or_step_ok": {
+            "pass": true,
+            "detail": "floor steps over 24 use kind=lift",
+            "blurb": "Floor jumps above 24 units use a lift, not a silent tall step."
+          },
+          "hub_return": {
+            "pass": true,
+            "detail": "no locked gate",
+            "blurb": "After the key, the player returns through a hub before the lock."
+          },
+          "landmark_clearance": {
+            "pass": true,
+            "detail": "no solid props",
+            "blurb": "Props stay at least 32 units off a portal mid-axis."
+          }
+        },
+        "check_order": [
+          "path_reaches_exit",
+          "key_before_lock",
+          "weapon_before_peak",
+          "early_combat_cap",
+          "lift_or_step_ok",
+          "hub_return",
+          "landmark_clearance"
+        ]
+      }
+    },
+    {
+      "id": "proto_two_rooms",
+      "file": "proto_two_rooms.json",
+      "wad": "maps/proto_two_rooms.wad",
+      "layout": {
+        "name": "proto_two_rooms",
+        "brief": "Two connected rooms, light opposition, shotgun pickup.",
+        "theme": "techbase",
+        "rooms": [
+          {
+            "id": "start",
+            "role": null,
+            "x": 0,
+            "y": 0,
+            "w": 256,
+            "h": 256,
+            "floor_height": 0,
+            "light": 180
+          },
+          {
+            "id": "arena",
+            "role": null,
+            "x": 320,
+            "y": 0,
+            "w": 320,
+            "h": 256,
+            "floor_height": 0,
+            "light": 150
+          }
+        ],
+        "connections": [
+          {
+            "a": "start",
+            "b": "arena",
+            "kind": "corridor",
+            "lock": null,
+            "width": 64
+          }
+        ],
+        "things": [
+          {
+            "type": "Player1Start",
+            "x": 128,
+            "y": 128
+          },
+          {
+            "type": "Shotgun",
+            "x": 200,
+            "y": 128
+          },
+          {
+            "type": "Imp",
+            "x": 420,
+            "y": 128
+          },
+          {
+            "type": "Zombieman",
+            "x": 480,
+            "y": 160
+          },
+          {
+            "type": "HealthBonus",
+            "x": 160,
+            "y": 200
+          }
+        ]
+      },
+      "graph": {
+        "rooms": [
+          {
+            "id": "start",
+            "role": "room",
+            "w": 256,
+            "h": 256,
+            "floor": 0
+          },
+          {
+            "id": "arena",
+            "role": "room",
+            "w": 320,
+            "h": 256,
+            "floor": 0
+          }
+        ],
+        "links": [
+          {
+            "a": "start",
+            "b": "arena",
+            "kind": "corridor"
+          }
+        ],
+        "things": [
+          {
+            "type": "Player1Start",
+            "room": "start"
+          },
+          {
+            "type": "Shotgun",
+            "room": "start"
+          },
+          {
+            "type": "Imp",
+            "room": "arena"
+          },
+          {
+            "type": "Zombieman",
+            "room": "arena"
+          },
+          {
+            "type": "HealthBonus",
+            "room": "start"
+          }
+        ],
+        "name": "proto_two_rooms"
+      },
+      "grader": {
+        "playable": true,
+        "trajectory": 4.286,
+        "design": 3.333,
+        "headline": 3.952,
+        "n_pass": 6,
+        "n_checks": 7,
+        "checks": {
+          "path_reaches_exit": {
+            "pass": false,
+            "detail": "no objective room on the critical path and no ExitSwitch at the goal",
+            "blurb": "A key-aware walk from the player start reaches the exit switch."
+          },
+          "key_before_lock": {
+            "pass": true,
+            "detail": "no keys or locks",
+            "blurb": "The matching key card is reachable before the locked door is needed."
+          },
+          "weapon_before_peak": {
+            "pass": true,
+            "detail": "weapon is reachable without entering the peak",
+            "blurb": "A weapon appears before the densest combat room."
+          },
+          "early_combat_cap": {
+            "pass": true,
+            "detail": "0 weak enemy before the first weapon",
+            "blurb": "At most light opposition before the start-room shotgun."
+          },
+          "lift_or_step_ok": {
+            "pass": true,
+            "detail": "floor steps over 24 use kind=lift",
+            "blurb": "Floor jumps above 24 units use a lift, not a silent tall step."
+          },
+          "hub_return": {
+            "pass": true,
+            "detail": "no locked gate",
+            "blurb": "After the key, the player returns through a hub before the lock."
+          },
+          "landmark_clearance": {
+            "pass": true,
+            "detail": "no solid props",
+            "blurb": "Props stay at least 32 units off a portal mid-axis."
+          }
+        },
+        "check_order": [
+          "path_reaches_exit",
+          "key_before_lock",
+          "weapon_before_peak",
+          "early_combat_cap",
+          "lift_or_step_ok",
+          "hub_return",
+          "landmark_clearance"
+        ]
+      }
+    }
+  ]
+}
