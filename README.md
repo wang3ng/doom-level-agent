@@ -155,7 +155,7 @@ doom-level-agent/
 
 **Changelog (newest first)**
 
-- *Stage 1 WebUI:* william runs A1111 (SD 1.5, API `:7860`, medvram). `stage1_image` / `scripts/concept_image.py` call it over SSH; SVG stub if down. `scripts/remote/` installs conda py3.10, WebUI, SD1.5 fork URL (`w-e-w/stablediffusion`), CLIP fix, kohya LoRA scaffold (`dla_techbase`).
+- *Stage 1 WebUI:* william runs A1111 (SD 1.5, API `:7860`, medvram + SDP). `stage1_image` / `scripts/concept_image.py` call it over SSH; SVG stub if down. `scripts/remote/` installs conda py3.10, WebUI, `w-e-w/stablediffusion` fork, CLIP + xformers fixes, kohya LoRA scaffold (`dla_techbase`).
 - *Graded generate loop:* `demo_level.build_playable` samples up to 8 graphs, runs the Python grader, applies local repairs, and resamples until hull-playable (preferring verified-finishable). Only then is a WAD written. Showcase `POST /api/generate` uses the same loop.
 - *Typed prompts:* the showcase has a free-text brief box (presets only fill it). `scripts/serve_showcase.py` serves `web/` and `POST /api/generate`, then launches the playable PWAD in GZDoom WASM.
 - *In-browser play:* Play launches GZDoom WASM ([ZDoomWeb](https://github.com/nbarkhina/ZDoomWeb)) with Freedoom Phase 2 and a UDMF PWAD. `fetch_web_player.py` downloads the engine; `build_showcase.py` writes saved `web/maps/*.wad`.
@@ -229,7 +229,7 @@ ssh william 'chmod +x ~/sd/*.sh && bash ~/sd/william_setup_webui.sh'
 ssh william 'bash ~/sd/william_setup_kohya.sh'   # LoRA dataset folder + kohya clone
 ```
 
-Start / stop the API (port **7860**, `--medvram`, SD 1.5):
+Start / stop the API (port **7860**, `--medvram --opt-sdp-attention`, SD 1.5; no `--xformers` — the pip wheel often lacks CUDA):
 
 ```bash
 ssh william 'bash ~/sd/start_webui.sh'
@@ -254,6 +254,7 @@ If WebUI is down, Stage 1 writes an SVG stub instead of failing. Set `--no-stub`
 **Troubleshoot first boot:**
 - CLIP / `pkg_resources`: `bash ~/sd/fix_clip.sh`, then restart.
 - `Couldn't clone Stable Diffusion` (Stability-AI repo gone): `webui-user.sh` / `start_webui.sh` set `STABLE_DIFFUSION_REPO=https://github.com/w-e-w/stablediffusion.git`. Re-run `bash ~/sd/patch_webui_user.sh` if needed.
+- `memory_efficient_attention` / xFormers CUDA: `pip uninstall xformers` in the WebUI venv (or `bash ~/sd/fix_attention.sh`); scripts use `--opt-sdp-attention`.
 - Do not run WebUI and a large Ollama model together on the 3060.
 
 **Style LoRA (optional, 6 GB):** put 30–80 captioned techbase stills in `william:~/sd/lora_data/20_dla_techbase/` (captions must include `dla_techbase`). Train with kohya_ss on SD 1.5 (dim 32, batch 1, 512, fp16, grad checkpoint). Copy the `.safetensors` into `~/sd/stable-diffusion-webui/models/Lora/` and add `<lora:name:0.8> dla_techbase` to prompts.

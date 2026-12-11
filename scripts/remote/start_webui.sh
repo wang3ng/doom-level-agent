@@ -23,7 +23,8 @@ fi
 cd "${WEBUI}"
 # Stability-AI/stablediffusion is private/removed; use the A1111-endorsed fork.
 export STABLE_DIFFUSION_REPO="${STABLE_DIFFUSION_REPO:-https://github.com/w-e-w/stablediffusion.git}"
-export COMMANDLINE_ARGS="--api --listen --port 7860 --medvram --xformers --skip-torch-cuda-test"
+# Avoid --xformers: pip xformers wheels often lack CUDA and crash txt2img.
+export COMMANDLINE_ARGS="--api --listen --port 7860 --medvram --opt-sdp-attention --skip-torch-cuda-test"
 nohup bash webui.sh >"${LOG}" 2>&1 &
 echo $! >"${PIDFILE}"
 echo "started webui pid $(cat "${PIDFILE}") log ${LOG}"

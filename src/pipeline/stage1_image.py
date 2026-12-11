@@ -156,7 +156,8 @@ def generate_concept_image(
             result = _txt2img_http(_webui_url(), body, timeout=timeout)
         images = result.get("images") or []
         if not images:
-            raise RuntimeError("webui returned no images")
+            err = result.get("error") or result.get("detail") or result.get("errors")
+            raise RuntimeError(f"webui returned no images: {err}")
         return _decode_image(images[0], Path(out_path))
     except Exception as exc:
         if not allow_stub:

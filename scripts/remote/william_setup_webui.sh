@@ -44,7 +44,7 @@ cat > webui-user.sh <<'USER'
 #!/usr/bin/env bash
 # Stability-AI/stablediffusion is gone; fork used by A1111 #17207 / #17213.
 export STABLE_DIFFUSION_REPO="https://github.com/w-e-w/stablediffusion.git"
-export COMMANDLINE_ARGS="--api --listen --port 7860 --medvram --xformers --skip-torch-cuda-test"
+export COMMANDLINE_ARGS="--api --listen --port 7860 --medvram --opt-sdp-attention --skip-torch-cuda-test"
 export TORCH_COMMAND="pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121"
 USER
 chmod +x webui-user.sh
@@ -72,6 +72,8 @@ if [ -x "${WEBUI}/venv/bin/pip" ]; then
   "${WEBUI}/venv/bin/pip" install -U 'setuptools<81' packaging wheel
   "${WEBUI}/venv/bin/pip" install --no-build-isolation \
     https://github.com/openai/CLIP/archive/d50d76daa670286dd6cacf3bcd80b5e4823fc8e1.zip
+  # CPU-only xformers wheels break txt2img; prefer --opt-sdp-attention.
+  "${WEBUI}/venv/bin/pip" uninstall -y xformers || true
 fi
 
 echo "setup done: ${WEBUI}"
