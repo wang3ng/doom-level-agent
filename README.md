@@ -119,7 +119,7 @@ doom-level-agent/
 │   ├── capture_level.py      ← GZDoom/UZDoom screenshots
 │   ├── ingest_fair_play.py   ← fair-play CSV ↔ metrics
 │   └── remote/               ← william WebUI / kohya / train_lora
-├── web/                      ← interactive showcase (Netlify publish)
+├── web/                      ← interactive showcase (Netlify publish); see web/README.md
 │   ├── index.html
 │   ├── styles.css
 │   ├── app.js
@@ -167,6 +167,7 @@ doom-level-agent/
 
 **Changelog (newest first)**
 
+- *Demo launch:* `web/README.md` is how to serve the `web/` subdirectory, launch a saved PWAD, or generate from a prompt.
 - *Showcase WADs:* `web/maps/*.wad` and `data/maps/demo.wad` are tracked so the in-browser demo and the local playable demo are in the repo. Freedoom stays out; `Doom2.wad` stays ignored.
 - *Close remaining gaps:* `critical_path` IR + validator; switch/secret writer; R5 design-band repair; pattern archive; ≥30 frozen briefs; `compare_repair_arms.py`; fair-play protocol/CSV/ingest; `capture_level` + Ollama VLM; william `train_lora.sh` + `WEBUI_LORA` Stage 1 injection.
 - *Verifier repair R1–R4:* `repair_faults` packs one structured fault; local `use_lift` / `shift_prop_off_portal` in `pipeline.repair`; thick-context `revise_layout` (grader card + field guide + classic + fix patterns); `run_repair` accept/reject with traces. CLI `scripts/repair_layout.py`; `demo_level` uses the driver.
@@ -275,6 +276,8 @@ If WebUI is down, Stage 1 writes an SVG stub instead of failing. Set `--no-stub`
 **Style LoRA (optional, 6 GB):** put 30–80 captioned techbase stills in `william:~/sd/lora_data/20_dla_techbase/` (captions must include `dla_techbase`). Train with kohya_ss on SD 1.5 (dim 32, batch 1, 512, fp16, grad checkpoint). Copy the `.safetensors` into `~/sd/stable-diffusion-webui/models/Lora/` and add `<lora:name:0.8> dla_techbase` to prompts.
 
 ### 3) Interactive showcase (browser)
+
+Launch steps for the `web/` subdirectory are in [`web/README.md`](web/README.md). Short form:
 
 ```bash
 python scripts/build_showcase.py      # layouts → web/data/showcase.json + web/maps/*.wad
