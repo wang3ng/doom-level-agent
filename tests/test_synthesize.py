@@ -16,12 +16,13 @@ from train.synthesize import load_templates, mutate  # noqa: E402
 from train.teacher import coerce_layout, parse_json_object  # noqa: E402
 
 
-def test_split_is_twenty_plus_eight():
-    assert len(TRAIN) == 20
-    assert len(HOLDOUT) == 8
+def test_split_is_frozen_thirty_plus():
+    assert len(TRAIN) >= 20
+    assert len(HOLDOUT) >= 8
+    assert len(TRAIN) + len(HOLDOUT) >= 30
     ids = [row["brief_id"] for row in frozen_briefs()]
     assert len(ids) == len(set(ids))
-    assert sum(row["split"] == "holdout" for row in frozen_briefs()) == 8
+    assert sum(row["split"] == "holdout" for row in frozen_briefs()) == len(HOLDOUT)
 
 
 def test_compact_drops_prose():

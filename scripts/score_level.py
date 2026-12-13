@@ -33,6 +33,12 @@ def main() -> int:
         help="Write full JSON report here (default: data/scores/<name>.json)",
     )
     p.add_argument("--quiet", action="store_true", help="JSON only on stdout")
+    p.add_argument(
+        "--vlm",
+        action="store_true",
+        help="Attach VLM notes from data/screenshots/<name>/ (does not change headline)",
+    )
+    p.add_argument("--brief", type=str, default="", help="Brief text for VLM critique")
     args = p.parse_args()
 
     layout = json.loads(args.layout.read_text(encoding="utf-8"))
@@ -42,6 +48,18 @@ def main() -> int:
 
     report = score_layout(layout, annotations=annotations)
     metrics = layered_metrics(layout, design_report=report)
+    if args.vlm:
+        from critic.vlm_critic import critique_screenshots
+
+        name = layout.get("name") or args.layout.stem
+        shot_dir = ROOT / "data" / "screenshots" / str(name)
+        shots = sorted(shot_dir.glob("*.png")) + sorted(shot_dir.glob("*.jpg"))
+        vlm = critique_screenshots(
+            shots,
+            args.brief or str(layout.get("brief") or name),
+        )
+        metrics.setdefault("design", {})["vlm"] = vlm
+        report["vlm"] = vlm
     out = args.out
     if out is None:
         name = layout.get("name") or args.layout.stem
@@ -57,6 +75,8 @@ def main() -> int:
         print(format_score_report(report))
         print()
         print(format_metrics(metrics))
+        if args.vlm:
+            print(f"\nVLM: {json.dumps(metrics.get('design', {}).get('vlm'), indent=2)}")
         print(f"\nWrote {out}")
         print(f"Wrote {metrics_path}")
     return 0

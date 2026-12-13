@@ -1,7 +1,7 @@
 namespace = "zdoom";
 // map: proto_techbase_v1
 // theme: techbase
-// rooms=3 corridors=2 exits=0 doors=0 props=0 tripwires=0 lifts=0
+// rooms=3 corridors=2 exits=0 doors=0 props=0 tripwires=0 lifts=0 switches=0 secrets=0
 // linedefs clockwise so front midtex faces into sector
 vertex // 0
 {

@@ -33,8 +33,18 @@ def _ssh_host() -> str:
     return os.environ.get("WEBUI_SSH_HOST", "william")
 
 
+def _lora_prefix() -> str:
+    """When WEBUI_LORA=1, ask A1111 for the dla_techbase style LoRA."""
+    raw = os.environ.get("WEBUI_LORA", "").strip().lower()
+    if raw not in {"1", "true", "yes", "on"}:
+        return ""
+    name = os.environ.get("WEBUI_LORA_NAME", "dla_techbase").strip() or "dla_techbase"
+    weight = os.environ.get("WEBUI_LORA_WEIGHT", "0.8").strip() or "0.8"
+    return f"<lora:{name}:{weight}> dla_techbase "
+
+
 def _payload(brief: str, *, steps: int, width: int, height: int, cfg: float) -> dict:
-    prompt = f"{DEFAULT_PROMPT_PREFIX}{brief.strip()}"
+    prompt = f"{_lora_prefix()}{DEFAULT_PROMPT_PREFIX}{brief.strip()}"
     return {
         "prompt": prompt,
         "negative_prompt": DEFAULT_NEGATIVE,

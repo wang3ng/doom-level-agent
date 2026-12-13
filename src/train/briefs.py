@@ -23,6 +23,8 @@ TRAIN: list[tuple[str, str]] = [
     ("brine_east", "East brine gallery: start, hub, key, locked arena, exit. No monsters before the shotgun."),
     ("service_pit", "Service pit: start below, lift to the hub, yellow key, locked arena on the hub floor, exit."),
     ("final_bay", "Short station: start with a shotgun, hub, key alcove, locked room that holds the exit switch."),
+    ("gantry_walk", "Gantry walk: start on a catwalk with a shotgun, hub, yellow key nook, locked machine hall, quiet exit."),
+    ("intake_tower", "Intake tower: bright start, dark shaft choke, hub, blue key, locked fan room, lift to exit."),
 ]
 
 HOLDOUT: list[tuple[str, str]] = [
@@ -34,6 +36,8 @@ HOLDOUT: list[tuple[str, str]] = [
     ("hold_kiln", "Kiln: low start, lift to the hub, red key on the low floor, locked kiln, exit."),
     ("hold_drain", "Drain gallery: start, one door, hub, key wing, locked arena, exit. At most one zombie before the gun."),
     ("hold_annex", "North annex: start, hub, key, locked room, step-free exit switch room."),
+    ("hold_gantry", "Gantry holdout: start with shotgun, hub pillar, yellow key, locked hall, exit bay."),
+    ("hold_intake", "Intake holdout: start, choke, hub, blue key before locked fan room, lift exit."),
 ]
 
 

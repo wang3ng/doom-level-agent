@@ -64,6 +64,7 @@ def _result(
         "pass": passed,
         "code": code if passed else code,
         "detail": detail,
+        "layer": "trajectory",
     }
     if room:
         out["room"] = room
@@ -72,6 +73,90 @@ def _result(
     if passed:
         out["code"] = "OK"
     return out
+
+
+def normalize_hull_fault(issue: dict[str, Any]) -> dict[str, Any]:
+    """Turn a hull audit issue dict into the repair-loop fault packet."""
+    from pipeline.hull_gate import HULL_FIX_BY_CODE
+
+    code = str(issue.get("code") or "HULL")
+    fault: dict[str, Any] = {
+        "layer": "playable",
+        "code": code,
+        "detail": str(issue.get("message") or issue.get("detail") or code),
+        "fix": issue.get("fix") or HULL_FIX_BY_CODE.get(code),
+    }
+    room = issue.get("room")
+    if room:
+        fault["room"] = room
+    name = issue.get("name")
+    if name:
+        fault["name"] = name
+    return fault
+
+
+_BAND_FIX = {
+    "breadcrumbs": "improve_breadcrumbs",
+    "intensity_curve": "fix_intensity_curve",
+    "choke_points_and_arenas": "clarify_choke_arena",
+    "symmetry_vs_asymmetry": "vary_symmetry",
+    "introduction": "strengthen_introduction",
+    "escalation": "improve_escalation",
+}
+
+
+def repair_faults(metrics: dict[str, Any]) -> list[dict[str, Any]]:
+    """Ordered faults for one repair round.
+
+    Playable 0 → all normalized hull issues.
+    Else first failing trajectory check in CHECKS order.
+    Else (R5) lowest design band scoring below 2.
+    """
+    playable = metrics.get("playable") or {}
+    if not playable.get("ok"):
+        return [normalize_hull_fault(issue) for issue in (playable.get("issues") or [])]
+
+    traj = metrics.get("trajectory") or {}
+    checks = traj.get("checks") or {}
+    for name in CHECKS:
+        check = checks.get(name) or {}
+        if check.get("pass"):
+            continue
+        fault: dict[str, Any] = {
+            "layer": "trajectory",
+            "name": name,
+            "code": check.get("code") or name,
+            "detail": check.get("detail") or name,
+        }
+        if check.get("room"):
+            fault["room"] = check["room"]
+        if check.get("fix"):
+            fault["fix"] = check["fix"]
+        return [fault]
+
+    # Trajectory clear → design bands (R5)
+    bands = ((metrics.get("design") or {}).get("bands") or {})
+    weak: list[tuple[str, int]] = []
+    for name, value in bands.items():
+        try:
+            score = int(value)
+        except (TypeError, ValueError):
+            continue
+        if score < 2:
+            weak.append((name, score))
+    if not weak:
+        return []
+    weak.sort(key=lambda item: (item[1], item[0]))
+    band_name, score = weak[0]
+    return [
+        {
+            "layer": "design",
+            "name": band_name,
+            "code": f"BAND_{band_name.upper()}",
+            "detail": f"design band {band_name}={score} (want 2)",
+            "fix": _BAND_FIX.get(band_name, f"improve_{band_name}"),
+        }
+    ]
 
 
 def _rooms(layout: dict[str, Any]) -> dict[str, dict[str, Any]]:

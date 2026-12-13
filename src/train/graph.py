@@ -400,11 +400,70 @@ def expand_graph(graph: dict[str, Any], *, name: str = "graph_level") -> dict[st
         color = item.get("lock")
         if color and _KEY_FOR[color] not in keyed:
             item.pop("lock", None)
+    critical_path = _critical_path_from_graph(graph, exit_room=exit_room, start_room=start_room)
     return {
         "name": str(graph.get("name") or name)[:64],
         "brief": name,
         "objective_room": exit_room,
+        "critical_path": critical_path,
         "rooms": rooms_out,
         "connections": connections,
         "things": things,
     }
+
+
+_PLOT_ORDER = ("start", "teach", "choke", "hub", "key", "lock", "peak", "arena", "exit")
+
+
+def _critical_path_from_graph(
+    graph: dict[str, Any], *, exit_room: str, start_room: str
+) -> dict[str, Any]:
+    """Fill schema critical_path from graph roles."""
+    by_role: dict[str, list[str]] = defaultdict(list)
+    for room in graph["rooms"]:
+        by_role[str(room.get("role") or "room")].append(room["id"])
+    nodes: list[dict[str, str]] = []
+    seen: set[str] = set()
+    role_map = {
+        "start": "start",
+        "teach": "teach",
+        "choke": "choke",
+        "hub": "hub",
+        "key": "key",
+        "arena": "peak",
+        "peak": "peak",
+        "exit": "exit",
+    }
+    for role in _PLOT_ORDER:
+        for rid in by_role.get(role, []):
+            if rid in seen:
+                continue
+            nodes.append({"id": rid, "role": role_map.get(role, role)})
+            seen.add(rid)
+    if start_room not in seen:
+        nodes.insert(0, {"id": start_room, "role": "start"})
+        seen.add(start_room)
+    if exit_room not in seen:
+        nodes.append({"id": exit_room, "role": "exit"})
+        seen.add(exit_room)
+    # Locked connection endpoint that is not the key room → lock node
+    for link in graph.get("links") or []:
+        if not link.get("lock"):
+            continue
+        for end in (link.get("a"), link.get("b")):
+            if end and end not in seen and end not in by_role.get("key", []):
+                nodes.insert(-1 if nodes else 0, {"id": end, "role": "lock"})
+                seen.add(end)
+                break
+    optional = []
+    for room in graph["rooms"]:
+        role = room.get("role")
+        if role in {"optional", "secret"} and room["id"] not in seen:
+            attach = start_room
+            for link in graph.get("links") or []:
+                if link.get("a") == room["id"]:
+                    attach = link.get("b") or attach
+                elif link.get("b") == room["id"]:
+                    attach = link.get("a") or attach
+            optional.append({"attach_after": attach, "room": room["id"]})
+    return {"nodes": nodes, "optional": optional}

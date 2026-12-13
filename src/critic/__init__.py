@@ -1,5 +1,5 @@
 from .bands import design_bands
-from .layers import format_metrics, layered_metrics, trajectory_report
+from .layers import format_metrics, layered_metrics, repair_faults, trajectory_report
 from .metrics import summarize
 from .scorer import format_score_report, score_layout
 from .vlm_critic import critique_screenshots
@@ -11,6 +11,7 @@ __all__ = [
     "format_metrics",
     "layered_metrics",
     "trajectory_report",
+    "repair_faults",
     "design_bands",
     "critique_screenshots",
 ]

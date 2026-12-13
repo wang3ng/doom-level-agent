@@ -22,11 +22,12 @@ from generate_level import realize  # noqa: E402
 from pipeline.hull_gate import assert_hull_ok  # noqa: E402
 from pipeline.stage3_build import build_map  # noqa: E402
 from pipeline.validate import connectivity_ok, validate_layout  # noqa: E402
+from pipeline.repair_loop import run_repair, write_repair_trace  # noqa: E402
 from train.graph import expand_graph, layout_to_graph  # noqa: E402
-from train.repair_local import apply_local_repairs  # noqa: E402
 
 OUT = ROOT / "data" / "train" / "graph"
 WAD = ROOT / "data" / "maps" / "demo.wad"
+REPAIR_TRACE = ROOT / "data" / "scores" / "demo.repair.json"
 CHECKS = (
     "path_reaches_exit",
     "key_before_lock",
@@ -69,24 +70,49 @@ def grade_layout(layout: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def _fix_layout(graph: dict, layout: dict) -> tuple[dict, dict, dict, list[str]]:
-    """Grade; if unplayable, apply local repairs and regrade. Returns graph, layout, grade, repairs."""
-    repairs: list[str] = []
+def _fix_layout(
+    graph: dict,
+    layout: dict,
+    *,
+    brief: str = "",
+    reviser=None,
+    local_only: bool = True,
+) -> tuple[dict, dict, dict, list[str]]:
+    """Run R1–R4 repair driver; return graph, layout, grade, applied fix classes."""
     grade = grade_layout(layout)
-    if grade["playable_ok"]:
-        return graph, layout, grade, repairs
-    repaired, applied = apply_local_repairs(layout)
-    if not applied:
-        return graph, layout, grade, repairs
-    repairs.extend(applied)
+    if grade["generator_ok"]:
+        return graph, layout, grade, []
+
+    repaired, trace = run_repair(
+        layout,
+        brief or str(layout.get("brief") or layout.get("name") or ""),
+        rounds=4,
+        reviser=reviser,
+        local_only=local_only or reviser is None,
+    )
+    try:
+        write_repair_trace(trace, REPAIR_TRACE)
+    except OSError:
+        pass
+    repairs = [
+        str(r.get("fix_class") or r.get("mode"))
+        for r in trace.get("rounds") or []
+        if r.get("accepted")
+    ]
     try:
         graph2 = layout_to_graph(repaired)
-        layout2 = expand_graph(graph2, name="repaired")
+        layout2 = expand_graph(graph2, name=str(repaired.get("name") or "repaired"))
+        grade2 = grade_layout(layout2)
+        grade2["repairs"] = repairs
+        grade2["repair_trace"] = {
+            "accepted_count": trace.get("accepted_count"),
+            "rounds": len(trace.get("rounds") or []),
+        }
+        return graph2, layout2, grade2, repairs
     except (ValueError, KeyError, TypeError):
         grade2 = grade_layout(repaired)
+        grade2["repairs"] = repairs
         return graph, repaired, grade2, repairs
-    grade2 = grade_layout(layout2)
-    return graph2, layout2, grade2, repairs
 
 
 def _backup(prefer_verified: bool = True) -> tuple[dict, dict, str, dict] | None:
@@ -104,15 +130,22 @@ def _backup(prefer_verified: bool = True) -> tuple[dict, dict, str, dict] | None
             layout = expand_graph(graph, name=row.get("brief_id") or "backup")
         except (ValueError, KeyError, TypeError):
             continue
-        graph2, layout2, grade, repairs = _fix_layout(graph, layout)
+        text = row.get("text") or ""
+        graph2, layout2, grade, repairs = _fix_layout(graph, layout, brief=text)
         if not grade["playable_ok"]:
             continue
         grade["repairs"] = repairs
-        return graph2, layout2, row.get("text") or "", grade
+        return graph2, layout2, text, grade
     return None
 
 
-def _student_candidates(prompt: str, *, attempts: int) -> list[tuple[dict, dict, dict, list[str], int]]:
+def _student_candidates(
+    prompt: str,
+    *,
+    attempts: int,
+    reviser=None,
+    local_only: bool = True,
+) -> list[tuple[dict, dict, dict, list[str], int]]:
     """Return graded candidates that are playable after optional repair."""
     gen = OUT / "generator"
     if not (gen / "adapter_config.json").exists():
@@ -136,7 +169,9 @@ def _student_candidates(prompt: str, *, attempts: int) -> list[tuple[dict, dict,
             except (ValueError, KeyError, TypeError) as exc:
                 print(f"  realize fail: {exc}", flush=True)
                 continue
-            graph, layout, grade, repairs = _fix_layout(graph, layout)
+            graph, layout, grade, repairs = _fix_layout(
+                graph, layout, brief=prompt, reviser=reviser, local_only=local_only
+            )
             if not grade["playable_ok"]:
                 failed = ",".join(grade["failed_checks"]) or "hull"
                 print(f"  flawed ({failed}); rebuild", flush=True)
@@ -154,15 +189,23 @@ def _student_candidates(prompt: str, *, attempts: int) -> list[tuple[dict, dict,
     return found
 
 
-def build_playable(prompt: str, *, attempts: int = DEFAULT_ATTEMPTS) -> dict[str, Any]:
+def build_playable(
+    prompt: str,
+    *,
+    attempts: int = DEFAULT_ATTEMPTS,
+    reviser=None,
+    local_only: bool = True,
+) -> dict[str, Any]:
     """
     Sample until the Python grader marks the map playable.
-    Prefers a verified-finishable sample; repairs locally then resamples if still flawed.
+    Prefers a verified-finishable sample; runs the R1–R4 repair driver then resamples if still flawed.
     Falls back to a saved hull-passing graph only after attempts are exhausted.
     """
     prompt = (prompt or "").strip() or "A short techbase: start, hub, key, locked arena, exit."
     history: list[dict[str, Any]] = []
-    candidates = _student_candidates(prompt, attempts=attempts)
+    candidates = _student_candidates(
+        prompt, attempts=attempts, reviser=reviser, local_only=local_only
+    )
     for graph, layout, grade, repairs, attempt in candidates:
         history.append(
             {
@@ -242,9 +285,26 @@ def main() -> int:
     parser.add_argument("--attempts", type=int, default=DEFAULT_ATTEMPTS)
     parser.add_argument("--smoke", action="store_true", help="Launch UZDoom, load MAP01, and quit")
     parser.add_argument("--no-play", action="store_true")
+    parser.add_argument(
+        "--ollama",
+        action="store_true",
+        help="Use Ollama revise_layout for needs_model faults during repair",
+    )
     args = parser.parse_args()
+    reviser = None
+    local_only = True
+    if args.ollama:
+        local_only = False
+        from critic.layers import layered_metrics as _lm
+        from pipeline.stage2_layout import revise_layout as _revise
+
+        def reviser(layout_r, brief_r, fault_r):  # noqa: ANN001
+            return _revise(layout_r, brief_r, fault_r, metrics=_lm(layout_r))
+
     try:
-        result = build_playable(args.text, attempts=args.attempts)
+        result = build_playable(
+            args.text, attempts=args.attempts, reviser=reviser, local_only=local_only
+        )
     except RuntimeError as exc:
         print(str(exc), file=sys.stderr)
         return 1

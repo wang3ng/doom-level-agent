@@ -30,10 +30,31 @@ WALK_STEP = 16
 PORTAL_APPROACH = 64  # how far into rooms the portal "approach axis" extends
 
 
+# Default fix classes for hull codes the repair loop can name.
+HULL_FIX_BY_CODE = {
+    "PROP_ON_PORTAL_MIDLINE": "shift_prop_off_portal",
+    "PROP_VOID": "shift_prop_off_portal",
+    "CORRIDOR_TOO_NARROW": "widen_corridor",
+    "ROOM_OVERLAP": "separate_rooms",
+    "CLOSET_ROOM_OVERLAP": "move_closet",
+    "WALK_NO_START": "place_player_start",
+    "WALK_START_BLOCKED": "clear_spawn",
+    "WALK_EXIT_BLOCKED": "clear_exit",
+    "WALK_KEY_PATH": "open_key_path",
+    "WALKABILITY_BFS_FAIL": "open_key_path",
+}
+
+
 @dataclass
 class HullIssue:
     code: str
     message: str
+    room: str | None = None
+    fix: str | None = None
+
+    def __post_init__(self) -> None:
+        if self.fix is None:
+            self.fix = HULL_FIX_BY_CODE.get(self.code)
 
     def __str__(self) -> str:
         return f"{self.code}: {self.message}"
@@ -282,6 +303,8 @@ def check_prop_vs_portal(
                             "PROP_ON_PORTAL_MIDLINE",
                             f"{p['type']}@{p['x']},{p['y']} blocks {cid} "
                             f"({c.get('kind', 'open')})",
+                            room=p.get("in_room") or c.get("a"),
+                            fix="shift_prop_off_portal",
                         )
                     )
                     break

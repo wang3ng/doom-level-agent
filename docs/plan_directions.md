@@ -61,7 +61,7 @@ Supports **RQ3**: do playable + trajectory scores agree with human fair-play out
 
 ## 4. Verifier-guided repair loop (Rocktäschel)
 
-Status: **planned**. Trajectory checks already return `code`, `room`, and `fix`. Hull issues are still `code` plus `message`. Design repair waits on R5.
+Status: **R1–R4 prototype shipped**; R5 design-band faults + R6 compare script added. Trajectory checks return `code`, `room`, and `fix`. Hull issues carry optional `room`/`fix`. Design repair runs only after trajectory pass (≤2 rounds).
 
 Grounding: open-endedness as "novel but learnable" artifacts; self-improvement loops (Promptbreeder); cheap, harsh simulators (NetHack Learning Environment) that make iteration affordable. Supports **RQ2**: does structured feedback fix more failures per round than free-form critique?
 
@@ -119,12 +119,14 @@ Each round is appended to `data/scores/<name>.repair.json` with the fault, the f
 
 Built in the grader: key-aware grid walk (`WALK_KEY_PATH` when the card is behind its door), optional wings left out of the early-combat cap, lane clearance at 32u so peek cover passes, and the headline design term as fixed bands.
 
-Still missing before the project can do what a mapper does on foot:
+Shipped toward mapper parity:
 
-- **Repair R1–R4.** The fault list and the accept/reject driver. The grader can name a bad map and cannot yet revise it.
-- **One switch and one secret.** A linedef that opens a bar, and a use-wall that is off the only route to the exit. `part_designs` already names both. The writer does not build them.
-- **A rendered read.** GZDoom shots plus the VLM stub, so light, texture families, and whether the hub reads are judged from the walk rather than from integers in the JSON.
-- **Human fair play.** A short sheet on a frozen brief list: finishable without cheats, the key reads, the closet is fair, the exit is obvious. That is the check on the bands.
+- **Repair R1–R5 + R6 script.** Fault list, local fixes, thick revise, accept/reject traces; design bands after trajectory; `compare_repair_arms.py`.
+- **Switch and secret.** Schema `triggers` + writer remote switch bars and use/secret closets.
+- **Rendered read.** `capture_level.py` + Ollama VLM critic (`unavailable` if down).
+- **Human fair play.** `docs/fair_play_protocol.md` + `data/evals/fair_play_sheet.csv` + ingest.
+
+Still stretch: live R6 Ollama table filled on william; style LoRA weights trained into WebUI; denser human ratings.
 
 ## 6. Diversity (stretch, after 1–4 are reliable)
 
