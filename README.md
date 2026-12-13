@@ -124,7 +124,7 @@ doom-level-agent/
 │   ├── styles.css
 │   ├── app.js
 │   ├── data/showcase.json
-│   ├── maps/                 ← playable PWADs (built, often gitignored)
+│   ├── maps/                 ← playable PWADs (tracked)
 │   └── player/               ← ZDoomWeb engine (fetched, mostly gitignored)
 ├── netlify.toml              ← publish web/; rebuild showcase + player
 ├── tests/
@@ -167,6 +167,7 @@ doom-level-agent/
 
 **Changelog (newest first)**
 
+- *Showcase WADs:* `web/maps/*.wad` and `data/maps/demo.wad` are tracked so the in-browser demo and the local playable demo are in the repo. Freedoom stays out; `Doom2.wad` stays ignored.
 - *Close remaining gaps:* `critical_path` IR + validator; switch/secret writer; R5 design-band repair; pattern archive; ≥30 frozen briefs; `compare_repair_arms.py`; fair-play protocol/CSV/ingest; `capture_level` + Ollama VLM; william `train_lora.sh` + `WEBUI_LORA` Stage 1 injection.
 - *Verifier repair R1–R4:* `repair_faults` packs one structured fault; local `use_lift` / `shift_prop_off_portal` in `pipeline.repair`; thick-context `revise_layout` (grader card + field guide + classic + fix patterns); `run_repair` accept/reject with traces. CLI `scripts/repair_layout.py`; `demo_level` uses the driver.
 - *Stage 1 WebUI:* william runs A1111 (SD 1.5, API `:7860`, medvram + SDP). `stage1_image` / `scripts/concept_image.py` call it over SSH; SVG stub if down. `scripts/remote/` installs conda py3.10, WebUI, `w-e-w/stablediffusion` fork, CLIP + xformers fixes, kohya LoRA scaffold (`dla_techbase`).
