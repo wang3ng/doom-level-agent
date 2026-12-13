@@ -1,44 +1,49 @@
 # Launch the demo
 
-The playable showcase is this directory. Serve **`web/`** as the site root so `styles.css`, `app.js`, and `maps/*.wad` resolve. Serving the repo root breaks those relative paths.
+Anyone with this repository can play the saved maps in a browser. You need Python 3.10 or newer and a network connection for the one-time engine download. You do not need `Doom2.wad`, a GPU, an API key, or the trained LoRA.
 
-Saved maps already in `maps/`: `demo.wad`, `prompt.wad`, `brine_pump_station.wad`, `nuclear_plant_v0.wad`, `proto_techbase_v1.wad`, `proto_two_rooms.wad`.
+The playable page is this directory. The six PWADs are already in `maps/`: `demo.wad`, `prompt.wad`, `brine_pump_station.wad`, `nuclear_plant_v0.wad`, `proto_techbase_v1.wad`, `proto_two_rooms.wad`.
 
-## Play a saved map in the browser
+The GZDoom WASM player and Freedoom are not in git. `scripts/fetch_web_player.py` downloads them from public GitHub into `web/player/`.
 
-From the repo root:
+## Play a saved map
+
+From the repository root:
 
 ```bash
 python scripts/fetch_web_player.py
-cd web
-python -m http.server 8765
+python web/serve.py
 ```
 
-Open http://127.0.0.1:8765/ , go to **Play a level**, pick a map, and **Launch**. Click the game view for mouse look (WASD move, click fire).
+Open http://127.0.0.1:8765/ . Scroll to **Play a level**, pick a map, and press **Launch**. Click the game view, then use WASD to move and the mouse button to fire.
 
-`fetch_web_player.py` downloads GZDoom WASM and Freedoom into `web/player/`. Those files are gitignored, so a fresh clone needs that step once. This static server cannot run **Generate & play**.
+`web/serve.py` serves this directory and sends the cross-origin isolation headers the WASM player requires (`Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: credentialless`), plus `Content-Type: application/wasm`. Leave that process running while you play. Stop it with Ctrl+C.
+
+If the page says the browser engine is missing, the fetch did not finish. Run `python scripts/fetch_web_player.py` again from the repository root and reload.
+
+Fetch once per machine. Later sessions only need `python web/serve.py`.
 
 ## Generate a map from a prompt
 
-From the repo root (the server still publishes `web/`):
+This step needs the Python grader (`pip install -r requirements.txt` from the repository root). It still does not need the LoRA weights.
 
 ```bash
 python scripts/fetch_web_player.py
 python scripts/serve_showcase.py
 ```
 
-Open http://127.0.0.1:8765/ , type a brief, and use **Generate & play**. That calls `POST /api/generate`, writes `web/maps/prompt.wad`, and launches it. Generation needs the Python grader on this machine. A local LoRA under `data/train/graph/` is optional; without it the script uses its built-in backup layout.
+Open the same URL, type a brief, and press **Generate & play**. The server writes `maps/prompt.wad` and launches it. `serve_showcase.py` sends the same isolation headers as `web/serve.py`.
 
-## Play the same PWAD in UZDoom
+## Play a PWAD in a desktop port
 
-`Doom2.wad` is not in the repo. Put your IWAD at the repo root and UZDoom at `doom/uzdoom.exe`, then from the repo root:
+`Doom2.wad` is not in the repository. With UZDoom at `doom/uzdoom.exe` and your IWAD at the repo root:
 
 ```bash
 python scripts/play_level.py --file web/maps/demo.wad
 ```
 
-Freedoom works the same way:
+Freedoom, after the fetch above, is at `web/player/wad/freedoom2.wad`:
 
 ```bash
-gzdoom -iwad path/to/freedoom2.wad -file web/maps/demo.wad
+gzdoom -iwad web/player/wad/freedoom2.wad -file web/maps/demo.wad
 ```

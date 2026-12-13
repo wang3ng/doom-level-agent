@@ -125,6 +125,8 @@ doom-level-agent/
 │   ├── app.js
 │   ├── data/showcase.json
 │   ├── maps/                 ← playable PWADs (tracked)
+│   ├── serve.py              ← saved-map server with WASM headers
+│   ├── README.md             ← clone-to-Launch steps
 │   └── player/               ← ZDoomWeb engine (fetched, mostly gitignored)
 ├── netlify.toml              ← publish web/; rebuild showcase + player
 ├── tests/
@@ -167,7 +169,7 @@ doom-level-agent/
 
 **Changelog (newest first)**
 
-- *Demo launch:* `web/README.md` is how to serve the `web/` subdirectory, launch a saved PWAD, or generate from a prompt.
+- *Demo launch:* `web/README.md` is the clone-to-Launch path. `web/serve.py` serves that directory with the WASM isolation headers; `serve_showcase.py` sends the same headers for Generate & play.
 - *Showcase WADs:* `web/maps/*.wad` and `data/maps/demo.wad` are tracked so the in-browser demo and the local playable demo are in the repo. Freedoom stays out; `Doom2.wad` stays ignored.
 - *Close remaining gaps:* `critical_path` IR + validator; switch/secret writer; R5 design-band repair; pattern archive; ≥30 frozen briefs; `compare_repair_arms.py`; fair-play protocol/CSV/ingest; `capture_level` + Ollama VLM; william `train_lora.sh` + `WEBUI_LORA` Stage 1 injection.
 - *Verifier repair R1–R4:* `repair_faults` packs one structured fault; local `use_lift` / `shift_prop_off_portal` in `pipeline.repair`; thick-context `revise_layout` (grader card + field guide + classic + fix patterns); `run_repair` accept/reject with traces. CLI `scripts/repair_layout.py`; `demo_level` uses the driver.
@@ -280,9 +282,9 @@ If WebUI is down, Stage 1 writes an SVG stub instead of failing. Set `--no-stub`
 Launch steps for the `web/` subdirectory are in [`web/README.md`](web/README.md). Short form:
 
 ```bash
-python scripts/build_showcase.py      # layouts → web/data/showcase.json + web/maps/*.wad
-python scripts/fetch_web_player.py    # GZDoom WASM + Freedoom into web/player/ (gitignored)
-python scripts/serve_showcase.py      # http://127.0.0.1:8765/  (needed for Generate & play)
+python scripts/fetch_web_player.py    # once: GZDoom WASM + Freedoom into web/player/ (gitignored)
+python web/serve.py                   # http://127.0.0.1:8765/  saved maps, isolation headers
+python scripts/serve_showcase.py      # same URL, plus POST /api/generate
 ```
 
 Open **http://127.0.0.1:8765/**:
