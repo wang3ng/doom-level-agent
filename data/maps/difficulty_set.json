@@ -1,0 +1,59 @@
+[
+  {
+    "id": "diff_easy",
+    "source": "student",
+    "attempt": 1,
+    "stamped": true,
+    "monsters_before": {
+      "Zombieman": 1,
+      "ShotgunGuy": 0,
+      "Imp": 1
+    },
+    "monsters": {
+      "Zombieman": 1,
+      "ShotgunGuy": 0,
+      "Imp": 0
+    },
+    "headline": 4.708,
+    "playable_ok": true,
+    "checks": "7/7"
+  },
+  {
+    "id": "diff_medium",
+    "source": "student",
+    "attempt": 1,
+    "stamped": false,
+    "monsters_before": {
+      "Zombieman": 0,
+      "ShotgunGuy": 0,
+      "Imp": 2
+    },
+    "monsters": {
+      "Zombieman": 0,
+      "ShotgunGuy": 0,
+      "Imp": 2
+    },
+    "headline": 4.562,
+    "playable_ok": true,
+    "checks": "7/7"
+  },
+  {
+    "id": "diff_hard",
+    "source": "student",
+    "attempt": 1,
+    "stamped": true,
+    "monsters_before": {
+      "Zombieman": 0,
+      "ShotgunGuy": 0,
+      "Imp": 0
+    },
+    "monsters": {
+      "Zombieman": 0,
+      "ShotgunGuy": 2,
+      "Imp": 3
+    },
+    "headline": 4.708,
+    "playable_ok": true,
+    "checks": "7/7"
+  }
+]

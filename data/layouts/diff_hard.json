@@ -1,0 +1,169 @@
+{
+  "name": "diff_hard",
+  "brief": "Hard slag foundry: open start with a shotgun, a hub, a red key alcove, a red-locked arena with two shotgun guys and three imps, and an exit switch. No monsters before the shotgun.",
+  "objective_room": "exit",
+  "critical_path": {
+    "nodes": [
+      {
+        "id": "start",
+        "role": "start"
+      },
+      {
+        "id": "hub",
+        "role": "hub"
+      },
+      {
+        "id": "key_alcove",
+        "role": "key"
+      },
+      {
+        "id": "arena",
+        "role": "peak"
+      },
+      {
+        "id": "exit",
+        "role": "exit"
+      }
+    ],
+    "optional": []
+  },
+  "rooms": [
+    {
+      "id": "start",
+      "role": "start",
+      "x": 0,
+      "y": 320,
+      "w": 192,
+      "h": 256,
+      "floor_height": 0,
+      "ceiling_height": 128,
+      "light": 220
+    },
+    {
+      "id": "hub",
+      "role": "hub",
+      "x": 320,
+      "y": 320,
+      "w": 256,
+      "h": 384,
+      "floor_height": 0,
+      "ceiling_height": 128,
+      "light": 160
+    },
+    {
+      "id": "key_alcove",
+      "role": "key",
+      "x": 320,
+      "y": 832,
+      "w": 192,
+      "h": 128,
+      "floor_height": 0,
+      "ceiling_height": 128,
+      "light": 160
+    },
+    {
+      "id": "arena",
+      "role": "arena",
+      "x": 704,
+      "y": 320,
+      "w": 320,
+      "h": 448,
+      "floor_height": 0,
+      "ceiling_height": 128,
+      "light": 160
+    },
+    {
+      "id": "exit",
+      "role": "exit",
+      "x": 320,
+      "y": 0,
+      "w": 128,
+      "h": 192,
+      "floor_height": 0,
+      "ceiling_height": 128,
+      "light": 160
+    }
+  ],
+  "connections": [
+    {
+      "a": "start",
+      "b": "hub",
+      "kind": "door",
+      "width": 64
+    },
+    {
+      "a": "hub",
+      "b": "key_alcove",
+      "kind": "door",
+      "width": 64
+    },
+    {
+      "a": "hub",
+      "b": "arena",
+      "kind": "lift",
+      "width": 64
+    },
+    {
+      "a": "hub",
+      "b": "exit",
+      "kind": "door",
+      "width": 64
+    }
+  ],
+  "things": [
+    {
+      "type": "Player1Start",
+      "x": 80,
+      "y": 368,
+      "angle": 0
+    },
+    {
+      "type": "Shotgun",
+      "x": 48,
+      "y": 368,
+      "angle": 0
+    },
+    {
+      "type": "RedCard",
+      "x": 368,
+      "y": 880,
+      "angle": 0
+    },
+    {
+      "type": "ExitSwitch",
+      "x": 368,
+      "y": 48,
+      "angle": 0
+    },
+    {
+      "type": "ShotgunGuy",
+      "x": 752,
+      "y": 368,
+      "angle": 180
+    },
+    {
+      "type": "ShotgunGuy",
+      "x": 784,
+      "y": 368,
+      "angle": 180
+    },
+    {
+      "type": "Imp",
+      "x": 816,
+      "y": 368,
+      "angle": 180
+    },
+    {
+      "type": "Imp",
+      "x": 848,
+      "y": 368,
+      "angle": 180
+    },
+    {
+      "type": "Imp",
+      "x": 752,
+      "y": 400,
+      "angle": 180
+    }
+  ]
+}

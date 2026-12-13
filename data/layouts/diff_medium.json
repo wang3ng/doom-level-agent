@@ -1,0 +1,145 @@
+{
+  "name": "diff_medium",
+  "brief": "Medium boiler house: tool-room start with a shotgun, a door, a hub, a yellow key alcove, a yellow-locked arena with two imps, and an exit switch. No monsters before the shotgun.",
+  "objective_room": "exit",
+  "critical_path": {
+    "nodes": [
+      {
+        "id": "start",
+        "role": "start"
+      },
+      {
+        "id": "hub",
+        "role": "hub"
+      },
+      {
+        "id": "key-alcove",
+        "role": "key"
+      },
+      {
+        "id": "arena",
+        "role": "peak"
+      },
+      {
+        "id": "exit",
+        "role": "exit"
+      }
+    ],
+    "optional": []
+  },
+  "rooms": [
+    {
+      "id": "start",
+      "role": "start",
+      "x": 0,
+      "y": 320,
+      "w": 128,
+      "h": 128,
+      "floor_height": 0,
+      "ceiling_height": 128,
+      "light": 220
+    },
+    {
+      "id": "hub",
+      "role": "hub",
+      "x": 256,
+      "y": 320,
+      "w": 192,
+      "h": 192,
+      "floor_height": 0,
+      "ceiling_height": 128,
+      "light": 160
+    },
+    {
+      "id": "key-alcove",
+      "role": "key",
+      "x": 256,
+      "y": 640,
+      "w": 128,
+      "h": 128,
+      "floor_height": 0,
+      "ceiling_height": 128,
+      "light": 160
+    },
+    {
+      "id": "arena",
+      "role": "arena",
+      "x": 256,
+      "y": 0,
+      "w": 192,
+      "h": 192,
+      "floor_height": 0,
+      "ceiling_height": 128,
+      "light": 160
+    },
+    {
+      "id": "exit",
+      "role": "exit",
+      "x": 576,
+      "y": 320,
+      "w": 128,
+      "h": 128,
+      "floor_height": 0,
+      "ceiling_height": 128,
+      "light": 160
+    }
+  ],
+  "connections": [
+    {
+      "a": "start",
+      "b": "hub",
+      "kind": "door",
+      "width": 64
+    },
+    {
+      "a": "hub",
+      "b": "key-alcove",
+      "kind": "door",
+      "width": 64
+    },
+    {
+      "a": "hub",
+      "b": "exit",
+      "kind": "door",
+      "width": 64
+    },
+    {
+      "a": "hub",
+      "b": "arena",
+      "kind": "door",
+      "width": 64
+    }
+  ],
+  "things": [
+    {
+      "type": "Player1Start",
+      "x": 48,
+      "y": 368,
+      "angle": 0
+    },
+    {
+      "type": "Shotgun",
+      "x": 80,
+      "y": 368,
+      "angle": 0
+    },
+    {
+      "type": "Imp",
+      "x": 304,
+      "y": 48,
+      "angle": 0
+    },
+    {
+      "type": "Imp",
+      "x": 336,
+      "y": 48,
+      "angle": 0
+    },
+    {
+      "type": "ExitSwitch",
+      "x": 624,
+      "y": 368,
+      "angle": 0
+    }
+  ]
+}

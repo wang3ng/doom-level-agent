@@ -15,6 +15,12 @@ data/maps/*.txt
 !data/maps/demo.txt
 !data/maps/proto_two_rooms.wad
 !data/maps/proto_two_rooms.txt
+!data/maps/diff_easy.wad
+!data/maps/diff_easy.txt
+!data/maps/diff_medium.wad
+!data/maps/diff_medium.txt
+!data/maps/diff_hard.wad
+!data/maps/diff_hard.txt
 data/screenshots/*
 !data/screenshots/.gitkeep
 data/scores/*

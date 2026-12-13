@@ -110,6 +110,7 @@ doom-level-agent/
 │   ├── overnight_train.py    ← teacher sample, grade, LoRA fit
 │   ├── train_watch.py        ← resume a failed fit phase
 │   ├── generate_level.py     ← brief to graph, grader, optional WAD
+│   ├── generate_difficulty_set.py ← easy / medium / hard student maps
 │   ├── demo_level.py         ← prompt, grader card, UZDoom (+ repair driver)
 │   ├── repair_layout.py      ← R1–R5 repair CLI + traces
 │   ├── build_showcase.py     ← pack layouts + grader + web/maps WADs
@@ -164,7 +165,7 @@ doom-level-agent/
 | Stage 1 concept image | **wired** | A1111 WebUI on william (SD 1.5, `--api :7860`). `stage1_image` calls it over SSH; SVG stub if down. `WEBUI_LORA=1` injects `<lora:dla_techbase:0.8>`; kohya train script on william. |
 | Design rubric scorer | **v0.2 strict** | Heuristic caps 3.5 / 2.5 vision; gaps count as 1.0; 4–5 need annotation/VLM |
 | Hull audit | **done** | `scripts/hull_audit.py` (HALF_PORTAL_APPEARANCE, portal punch, prop void) |
-| Prototype WAD | **built** | `proto_techbase_v1` + playable `brine_pump_station` / `nuclear_plant_v0` |
+| Prototype WAD | **built** | `proto_techbase_v1` + playable `brine_pump_station` / `nuclear_plant_v0`; student difficulty set `diff_easy` / `diff_medium` / `diff_hard` |
 | VLM critic / GZDoom capture | **wired** | `scripts/capture_level.py` + Ollama multimodal `vlm_critic` (`--vlm` on `score_level`); returns `unavailable` if the VL model is down. |
 | critical_path IR | **done** | Schema block + validator (optional never sole bridge); `expand_graph` fills nodes; Stage 2 emits graph-first. |
 | Switch / secret writer | **done** | Schema `triggers` + remote switch bars + use/secret closets in UDMF writer. |
@@ -183,6 +184,7 @@ doom-level-agent/
 
 **Changelog (newest first)**
 
+- *Difficulty set:* the graph student sampled three hull-playable maps (`diff_easy`, `diff_medium`, `diff_hard`). Arena monsters were set so the fights rise from one zombie, to two imps, to two shotgun guys and three imps. `scripts/generate_difficulty_set.py` writes the layouts and PWADs.
 - *Merge training pack:* idgames SFT, the WAD taste critic, and the public contrastive PWADs land beside the graph LoRA loop. LoRA weights under `data/train/graph/` stay ignored.
 - *Demo launch:* `web/README.md` is the clone-to-Launch path. `web/serve.py` serves that directory with the WASM isolation headers; `serve_showcase.py` sends the same headers for Generate & play.
 - *Showcase WADs:* `web/maps/*.wad` and `data/maps/demo.wad` are tracked so the in-browser demo and the local playable demo are in the repo. Freedoom stays out; `Doom2.wad` stays ignored.

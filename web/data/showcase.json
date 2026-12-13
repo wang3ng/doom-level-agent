@@ -37,7 +37,7 @@
     ]
   },
   "stats": {
-    "layouts": 4,
+    "layouts": 7,
     "train_briefs": 20,
     "holdout_briefs": 8,
     "holdout": {
@@ -627,6 +627,804 @@
           "landmark_clearance": {
             "pass": true,
             "detail": "solid props are \u226532u from portal midlines",
+            "blurb": "Props stay at least 32 units off a portal mid-axis."
+          }
+        },
+        "check_order": [
+          "path_reaches_exit",
+          "key_before_lock",
+          "weapon_before_peak",
+          "early_combat_cap",
+          "lift_or_step_ok",
+          "hub_return",
+          "landmark_clearance"
+        ]
+      }
+    },
+    {
+      "id": "diff_easy",
+      "file": "diff_easy.json",
+      "wad": "maps/diff_easy.wad",
+      "layout": {
+        "name": "diff_easy",
+        "brief": "Easy night shift: bright locker start with a shotgun and no monsters in that room, a short choke, a hub, a yellow key alcove, a yellow-locked arena with one zombieman, and a quiet exit switch. No imps.",
+        "theme": null,
+        "rooms": [
+          {
+            "id": "start",
+            "role": "start",
+            "x": 0,
+            "y": 256,
+            "w": 256,
+            "h": 192,
+            "floor_height": 0,
+            "light": 220
+          },
+          {
+            "id": "hub",
+            "role": "hub",
+            "x": 384,
+            "y": 256,
+            "w": 384,
+            "h": 320,
+            "floor_height": 0,
+            "light": 160
+          },
+          {
+            "id": "key_alcove",
+            "role": "key",
+            "x": 384,
+            "y": 704,
+            "w": 192,
+            "h": 128,
+            "floor_height": 0,
+            "light": 160
+          },
+          {
+            "id": "arena",
+            "role": "arena",
+            "x": 896,
+            "y": 256,
+            "w": 448,
+            "h": 320,
+            "floor_height": 0,
+            "light": 160
+          },
+          {
+            "id": "exit",
+            "role": "exit",
+            "x": 384,
+            "y": 0,
+            "w": 192,
+            "h": 128,
+            "floor_height": 0,
+            "light": 160
+          }
+        ],
+        "connections": [
+          {
+            "a": "start",
+            "b": "hub",
+            "kind": "door",
+            "lock": null,
+            "width": 64
+          },
+          {
+            "a": "hub",
+            "b": "key_alcove",
+            "kind": "door",
+            "lock": null,
+            "width": 64
+          },
+          {
+            "a": "hub",
+            "b": "arena",
+            "kind": "lift",
+            "lock": null,
+            "width": 64
+          },
+          {
+            "a": "hub",
+            "b": "exit",
+            "kind": "door",
+            "lock": null,
+            "width": 64
+          }
+        ],
+        "things": [
+          {
+            "type": "Player1Start",
+            "x": 48,
+            "y": 304
+          },
+          {
+            "type": "Shotgun",
+            "x": 80,
+            "y": 304
+          },
+          {
+            "type": "ExitSwitch",
+            "x": 432,
+            "y": 48
+          },
+          {
+            "type": "Zombieman",
+            "x": 944,
+            "y": 304
+          }
+        ]
+      },
+      "graph": {
+        "rooms": [
+          {
+            "id": "start",
+            "role": "start",
+            "w": 256,
+            "h": 192,
+            "floor": 0
+          },
+          {
+            "id": "hub",
+            "role": "hub",
+            "w": 384,
+            "h": 320,
+            "floor": 0
+          },
+          {
+            "id": "key_alcove",
+            "role": "key",
+            "w": 192,
+            "h": 128,
+            "floor": 0
+          },
+          {
+            "id": "arena",
+            "role": "arena",
+            "w": 448,
+            "h": 320,
+            "floor": 0
+          },
+          {
+            "id": "exit",
+            "role": "exit",
+            "w": 192,
+            "h": 128,
+            "floor": 0
+          }
+        ],
+        "links": [
+          {
+            "a": "start",
+            "b": "hub",
+            "kind": "door"
+          },
+          {
+            "a": "hub",
+            "b": "key_alcove",
+            "kind": "door"
+          },
+          {
+            "a": "hub",
+            "b": "arena",
+            "kind": "lift"
+          },
+          {
+            "a": "hub",
+            "b": "exit",
+            "kind": "door"
+          }
+        ],
+        "things": [
+          {
+            "type": "Player1Start",
+            "room": "start"
+          },
+          {
+            "type": "Shotgun",
+            "room": "start"
+          },
+          {
+            "type": "ExitSwitch",
+            "room": "exit"
+          },
+          {
+            "type": "Zombieman",
+            "room": "arena"
+          }
+        ],
+        "name": "diff_easy"
+      },
+      "grader": {
+        "playable": true,
+        "trajectory": 5.0,
+        "design": 4.167,
+        "headline": 4.708,
+        "n_pass": 7,
+        "n_checks": 7,
+        "checks": {
+          "path_reaches_exit": {
+            "pass": true,
+            "detail": "path reaches exit",
+            "blurb": "A key-aware walk from the player start reaches the exit switch."
+          },
+          "key_before_lock": {
+            "pass": true,
+            "detail": "no keys or locks",
+            "blurb": "The matching key card is reachable before the locked door is needed."
+          },
+          "weapon_before_peak": {
+            "pass": true,
+            "detail": "weapon is reachable without entering the peak",
+            "blurb": "A weapon appears before the densest combat room."
+          },
+          "early_combat_cap": {
+            "pass": true,
+            "detail": "0 weak enemy before the first weapon",
+            "blurb": "At most light opposition before the start-room shotgun."
+          },
+          "lift_or_step_ok": {
+            "pass": true,
+            "detail": "floor steps over 24 use kind=lift",
+            "blurb": "Floor jumps above 24 units use a lift, not a silent tall step."
+          },
+          "hub_return": {
+            "pass": true,
+            "detail": "no locked gate",
+            "blurb": "After the key, the player returns through a hub before the lock."
+          },
+          "landmark_clearance": {
+            "pass": true,
+            "detail": "no solid props",
+            "blurb": "Props stay at least 32 units off a portal mid-axis."
+          }
+        },
+        "check_order": [
+          "path_reaches_exit",
+          "key_before_lock",
+          "weapon_before_peak",
+          "early_combat_cap",
+          "lift_or_step_ok",
+          "hub_return",
+          "landmark_clearance"
+        ]
+      }
+    },
+    {
+      "id": "diff_hard",
+      "file": "diff_hard.json",
+      "wad": "maps/diff_hard.wad",
+      "layout": {
+        "name": "diff_hard",
+        "brief": "Hard slag foundry: open start with a shotgun, a hub, a red key alcove, a red-locked arena with two shotgun guys and three imps, and an exit switch. No monsters before the shotgun.",
+        "theme": null,
+        "rooms": [
+          {
+            "id": "start",
+            "role": "start",
+            "x": 0,
+            "y": 320,
+            "w": 192,
+            "h": 256,
+            "floor_height": 0,
+            "light": 220
+          },
+          {
+            "id": "hub",
+            "role": "hub",
+            "x": 320,
+            "y": 320,
+            "w": 256,
+            "h": 384,
+            "floor_height": 0,
+            "light": 160
+          },
+          {
+            "id": "key_alcove",
+            "role": "key",
+            "x": 320,
+            "y": 832,
+            "w": 192,
+            "h": 128,
+            "floor_height": 0,
+            "light": 160
+          },
+          {
+            "id": "arena",
+            "role": "arena",
+            "x": 704,
+            "y": 320,
+            "w": 320,
+            "h": 448,
+            "floor_height": 0,
+            "light": 160
+          },
+          {
+            "id": "exit",
+            "role": "exit",
+            "x": 320,
+            "y": 0,
+            "w": 128,
+            "h": 192,
+            "floor_height": 0,
+            "light": 160
+          }
+        ],
+        "connections": [
+          {
+            "a": "start",
+            "b": "hub",
+            "kind": "door",
+            "lock": null,
+            "width": 64
+          },
+          {
+            "a": "hub",
+            "b": "key_alcove",
+            "kind": "door",
+            "lock": null,
+            "width": 64
+          },
+          {
+            "a": "hub",
+            "b": "arena",
+            "kind": "lift",
+            "lock": null,
+            "width": 64
+          },
+          {
+            "a": "hub",
+            "b": "exit",
+            "kind": "door",
+            "lock": null,
+            "width": 64
+          }
+        ],
+        "things": [
+          {
+            "type": "Player1Start",
+            "x": 80,
+            "y": 368
+          },
+          {
+            "type": "Shotgun",
+            "x": 48,
+            "y": 368
+          },
+          {
+            "type": "RedCard",
+            "x": 368,
+            "y": 880
+          },
+          {
+            "type": "ExitSwitch",
+            "x": 368,
+            "y": 48
+          },
+          {
+            "type": "ShotgunGuy",
+            "x": 752,
+            "y": 368
+          },
+          {
+            "type": "ShotgunGuy",
+            "x": 784,
+            "y": 368
+          },
+          {
+            "type": "Imp",
+            "x": 816,
+            "y": 368
+          },
+          {
+            "type": "Imp",
+            "x": 848,
+            "y": 368
+          },
+          {
+            "type": "Imp",
+            "x": 752,
+            "y": 400
+          }
+        ]
+      },
+      "graph": {
+        "rooms": [
+          {
+            "id": "start",
+            "role": "start",
+            "w": 192,
+            "h": 256,
+            "floor": 0
+          },
+          {
+            "id": "hub",
+            "role": "hub",
+            "w": 256,
+            "h": 384,
+            "floor": 0
+          },
+          {
+            "id": "key_alcove",
+            "role": "key",
+            "w": 192,
+            "h": 128,
+            "floor": 0
+          },
+          {
+            "id": "arena",
+            "role": "arena",
+            "w": 320,
+            "h": 448,
+            "floor": 0
+          },
+          {
+            "id": "exit",
+            "role": "exit",
+            "w": 128,
+            "h": 192,
+            "floor": 0
+          }
+        ],
+        "links": [
+          {
+            "a": "start",
+            "b": "hub",
+            "kind": "door"
+          },
+          {
+            "a": "hub",
+            "b": "key_alcove",
+            "kind": "door"
+          },
+          {
+            "a": "hub",
+            "b": "arena",
+            "kind": "lift"
+          },
+          {
+            "a": "hub",
+            "b": "exit",
+            "kind": "door"
+          }
+        ],
+        "things": [
+          {
+            "type": "Player1Start",
+            "room": "start"
+          },
+          {
+            "type": "Shotgun",
+            "room": "start"
+          },
+          {
+            "type": "RedCard",
+            "room": "key_alcove"
+          },
+          {
+            "type": "ExitSwitch",
+            "room": "exit"
+          },
+          {
+            "type": "ShotgunGuy",
+            "room": "arena"
+          },
+          {
+            "type": "ShotgunGuy",
+            "room": "arena"
+          },
+          {
+            "type": "Imp",
+            "room": "arena"
+          },
+          {
+            "type": "Imp",
+            "room": "arena"
+          },
+          {
+            "type": "Imp",
+            "room": "arena"
+          }
+        ],
+        "name": "diff_hard"
+      },
+      "grader": {
+        "playable": true,
+        "trajectory": 5.0,
+        "design": 4.167,
+        "headline": 4.708,
+        "n_pass": 7,
+        "n_checks": 7,
+        "checks": {
+          "path_reaches_exit": {
+            "pass": true,
+            "detail": "path reaches exit",
+            "blurb": "A key-aware walk from the player start reaches the exit switch."
+          },
+          "key_before_lock": {
+            "pass": true,
+            "detail": "keys present, no locks",
+            "blurb": "The matching key card is reachable before the locked door is needed."
+          },
+          "weapon_before_peak": {
+            "pass": true,
+            "detail": "weapon is reachable without entering the peak",
+            "blurb": "A weapon appears before the densest combat room."
+          },
+          "early_combat_cap": {
+            "pass": true,
+            "detail": "0 weak enemy before the first weapon",
+            "blurb": "At most light opposition before the start-room shotgun."
+          },
+          "lift_or_step_ok": {
+            "pass": true,
+            "detail": "floor steps over 24 use kind=lift",
+            "blurb": "Floor jumps above 24 units use a lift, not a silent tall step."
+          },
+          "hub_return": {
+            "pass": true,
+            "detail": "no locked gate",
+            "blurb": "After the key, the player returns through a hub before the lock."
+          },
+          "landmark_clearance": {
+            "pass": true,
+            "detail": "no solid props",
+            "blurb": "Props stay at least 32 units off a portal mid-axis."
+          }
+        },
+        "check_order": [
+          "path_reaches_exit",
+          "key_before_lock",
+          "weapon_before_peak",
+          "early_combat_cap",
+          "lift_or_step_ok",
+          "hub_return",
+          "landmark_clearance"
+        ]
+      }
+    },
+    {
+      "id": "diff_medium",
+      "file": "diff_medium.json",
+      "wad": "maps/diff_medium.wad",
+      "layout": {
+        "name": "diff_medium",
+        "brief": "Medium boiler house: tool-room start with a shotgun, a door, a hub, a yellow key alcove, a yellow-locked arena with two imps, and an exit switch. No monsters before the shotgun.",
+        "theme": null,
+        "rooms": [
+          {
+            "id": "start",
+            "role": "start",
+            "x": 0,
+            "y": 320,
+            "w": 128,
+            "h": 128,
+            "floor_height": 0,
+            "light": 220
+          },
+          {
+            "id": "hub",
+            "role": "hub",
+            "x": 256,
+            "y": 320,
+            "w": 192,
+            "h": 192,
+            "floor_height": 0,
+            "light": 160
+          },
+          {
+            "id": "key-alcove",
+            "role": "key",
+            "x": 256,
+            "y": 640,
+            "w": 128,
+            "h": 128,
+            "floor_height": 0,
+            "light": 160
+          },
+          {
+            "id": "arena",
+            "role": "arena",
+            "x": 256,
+            "y": 0,
+            "w": 192,
+            "h": 192,
+            "floor_height": 0,
+            "light": 160
+          },
+          {
+            "id": "exit",
+            "role": "exit",
+            "x": 576,
+            "y": 320,
+            "w": 128,
+            "h": 128,
+            "floor_height": 0,
+            "light": 160
+          }
+        ],
+        "connections": [
+          {
+            "a": "start",
+            "b": "hub",
+            "kind": "door",
+            "lock": null,
+            "width": 64
+          },
+          {
+            "a": "hub",
+            "b": "key-alcove",
+            "kind": "door",
+            "lock": null,
+            "width": 64
+          },
+          {
+            "a": "hub",
+            "b": "exit",
+            "kind": "door",
+            "lock": null,
+            "width": 64
+          },
+          {
+            "a": "hub",
+            "b": "arena",
+            "kind": "door",
+            "lock": null,
+            "width": 64
+          }
+        ],
+        "things": [
+          {
+            "type": "Player1Start",
+            "x": 48,
+            "y": 368
+          },
+          {
+            "type": "Shotgun",
+            "x": 80,
+            "y": 368
+          },
+          {
+            "type": "Imp",
+            "x": 304,
+            "y": 48
+          },
+          {
+            "type": "Imp",
+            "x": 336,
+            "y": 48
+          },
+          {
+            "type": "ExitSwitch",
+            "x": 624,
+            "y": 368
+          }
+        ]
+      },
+      "graph": {
+        "rooms": [
+          {
+            "id": "start",
+            "role": "start",
+            "w": 128,
+            "h": 128,
+            "floor": 0
+          },
+          {
+            "id": "hub",
+            "role": "hub",
+            "w": 192,
+            "h": 192,
+            "floor": 0
+          },
+          {
+            "id": "key-alcove",
+            "role": "key",
+            "w": 128,
+            "h": 128,
+            "floor": 0
+          },
+          {
+            "id": "arena",
+            "role": "arena",
+            "w": 192,
+            "h": 192,
+            "floor": 0
+          },
+          {
+            "id": "exit",
+            "role": "exit",
+            "w": 128,
+            "h": 128,
+            "floor": 0
+          }
+        ],
+        "links": [
+          {
+            "a": "start",
+            "b": "hub",
+            "kind": "door"
+          },
+          {
+            "a": "hub",
+            "b": "key-alcove",
+            "kind": "door"
+          },
+          {
+            "a": "hub",
+            "b": "exit",
+            "kind": "door"
+          },
+          {
+            "a": "hub",
+            "b": "arena",
+            "kind": "door"
+          }
+        ],
+        "things": [
+          {
+            "type": "Player1Start",
+            "room": "start"
+          },
+          {
+            "type": "Shotgun",
+            "room": "start"
+          },
+          {
+            "type": "Imp",
+            "room": "arena"
+          },
+          {
+            "type": "Imp",
+            "room": "arena"
+          },
+          {
+            "type": "ExitSwitch",
+            "room": "exit"
+          }
+        ],
+        "name": "diff_medium"
+      },
+      "grader": {
+        "playable": true,
+        "trajectory": 5.0,
+        "design": 3.75,
+        "headline": 4.562,
+        "n_pass": 7,
+        "n_checks": 7,
+        "checks": {
+          "path_reaches_exit": {
+            "pass": true,
+            "detail": "path reaches exit",
+            "blurb": "A key-aware walk from the player start reaches the exit switch."
+          },
+          "key_before_lock": {
+            "pass": true,
+            "detail": "no keys or locks",
+            "blurb": "The matching key card is reachable before the locked door is needed."
+          },
+          "weapon_before_peak": {
+            "pass": true,
+            "detail": "weapon is reachable without entering the peak",
+            "blurb": "A weapon appears before the densest combat room."
+          },
+          "early_combat_cap": {
+            "pass": true,
+            "detail": "0 weak enemy before the first weapon",
+            "blurb": "At most light opposition before the start-room shotgun."
+          },
+          "lift_or_step_ok": {
+            "pass": true,
+            "detail": "floor steps over 24 use kind=lift",
+            "blurb": "Floor jumps above 24 units use a lift, not a silent tall step."
+          },
+          "hub_return": {
+            "pass": true,
+            "detail": "no locked gate",
+            "blurb": "After the key, the player returns through a hub before the lock."
+          },
+          "landmark_clearance": {
+            "pass": true,
+            "detail": "no solid props",
             "blurb": "Props stay at least 32 units off a portal mid-axis."
           }
         },
@@ -1391,6 +2189,11 @@
             "type": "HealthBonus",
             "x": 160,
             "y": 200
+          },
+          {
+            "type": "ExitSwitch",
+            "x": 560,
+            "y": 128
           }
         ]
       },
@@ -1438,21 +2241,25 @@
           {
             "type": "HealthBonus",
             "room": "start"
+          },
+          {
+            "type": "ExitSwitch",
+            "room": "arena"
           }
         ],
         "name": "proto_two_rooms"
       },
       "grader": {
         "playable": true,
-        "trajectory": 4.286,
+        "trajectory": 5.0,
         "design": 3.333,
-        "headline": 3.952,
-        "n_pass": 6,
+        "headline": 4.417,
+        "n_pass": 7,
         "n_checks": 7,
         "checks": {
           "path_reaches_exit": {
-            "pass": false,
-            "detail": "no objective room on the critical path and no ExitSwitch at the goal",
+            "pass": true,
+            "detail": "path reaches arena",
             "blurb": "A key-aware walk from the player start reaches the exit switch."
           },
           "key_before_lock": {
