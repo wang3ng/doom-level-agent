@@ -10,6 +10,61 @@
     "theme": { "type": "string" },
     "brief": { "type": "string" },
     "objective_room": { "type": "string" },
+    "critical_path": {
+      "type": "object",
+      "description": "Plot graph: ordered nodes start→teach→key→lock→peak→exit plus optional wings that must not be the sole bridge between plot rooms.",
+      "additionalProperties": false,
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "role"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "description": "Room id on the plot." },
+              "role": {
+                "type": "string",
+                "enum": ["start", "teach", "key", "lock", "peak", "exit", "hub", "choke"]
+              }
+            }
+          }
+        },
+        "optional": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["attach_after", "room"],
+            "additionalProperties": false,
+            "properties": {
+              "attach_after": { "type": "string", "description": "Plot room id the wing hangs off." },
+              "room": { "type": "string", "description": "Optional / secret room id." }
+            }
+          }
+        }
+      }
+    },
+    "triggers": {
+      "type": "array",
+      "description": "Remote switches and secret use-walls.",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "kind": { "type": "string", "enum": ["switch", "secret"] },
+          "at_room": { "type": "string" },
+          "x": { "type": "integer" },
+          "y": { "type": "integer" },
+          "opens": {
+            "type": "string",
+            "description": "For switch: 'roomA:roomB' connection to open remotely."
+          },
+          "design": { "type": "string" }
+        }
+      }
+    },
     "part_designs": {
       "type": "array",
       "description": "Per-room micro-design notes. Prefer measurable strings (sizes, light ints, named textures, kind=lift). See configs/prompts/layout_json_format.md.",

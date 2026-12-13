@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import os
 import urllib.request
-from typing import Any
+from typing import Any, Callable
 
 DEFAULT_API = os.environ.get("OLLAMA_HOST", "http://127.0.0.1:11434")
 DEFAULT_MODEL = os.environ.get("LAYOUT_MODEL", "qwen3-coder:30b")
@@ -24,6 +24,8 @@ Output ONLY valid JSON matching this shape:
   "theme": "string",
   "brief": "string",
   "objective_room": "exit_id",
+  "critical_path": {{"nodes":[{{"id":"start","role":"start"}},{{"id":"hub","role":"hub"}},{{"id":"key","role":"key"}},{{"id":"arena","role":"peak"}},{{"id":"exit","role":"exit"}}],"optional":[{{"attach_after":"hub","room":"secret_wing"}}]}},
+  "triggers": [{{"id":"bar_sw","kind":"switch","at_room":"hub","x":400,"y":200,"opens":"hub:secret_wing"}},{{"id":"sec1","kind":"secret","at_room":"secret_wing","x":420,"y":360}}],
   "part_designs": [{{"id":"service_choke","role":"choke","shape":"narrow 192x128","elevation":"...","cover":"...","mobs":"...","triggers":"...","light":"...","textures":"...","detail":"..."}}],
   "rooms": [{{"id":"r1","x":0,"y":0,"w":256,"h":256,"floor_height":0,"ceiling_height":128,"floor_flat":"FLOOR0_1","ceil_flat":"CEIL1_1","wall_texture":"STARTAN3","light":220,"shape":"narrow","design":"..."}}],
   "connections": [{{"a":"r1","b":"r2","kind":"corridor","width":64,"lock":"yellow","design":"..."}}],
@@ -45,6 +47,8 @@ Rules:
 - Prefer true L footprints: shape "L" + wing_side/wing_w/wing_h on ONE room (not a separate wing room).
 - Connection kind may be corridor, door, open, or lift. Locked links use kind "door" plus lock color. Rideable height changes use kind "lift".
 - Set objective_room to the exit room id.
+- FIRST emit critical_path.nodes (start→teach/hub/key→lock/peak→exit) bound to room ids, then geometry. Optional wings go in critical_path.optional and must NOT be the only bridge between plot rooms.
+- Maps with 6+ rooms: include one triggers switch (opens a side bar via opens "a:b") and one secret use-wall or use-closet off the critical path (exit must not require the secret).
 - Use free Doom texture names (STARTAN3, BROWN96, SLADWALL, GSTONE1, COMPSPAN, FLOOR0_1, NUKAGE1, …).
 - Honor light levels and room roles stated in the brief when present.
 - ALWAYS fill part_designs for every room (and important doors). Honor those notes in rooms/props/closets.
@@ -56,17 +60,24 @@ Example part_designs:
 """
 
 
-def _chat(prompt: str, model: str = DEFAULT_MODEL, api_base: str = DEFAULT_API) -> str:
+def _chat(
+    prompt: str,
+    model: str = DEFAULT_MODEL,
+    api_base: str = DEFAULT_API,
+    *,
+    system: str | None = None,
+    temperature: float = 0.35,
+) -> str:
     url = api_base.rstrip("/") + "/api/chat"
     body = {
         "model": model,
         "stream": False,
         "format": "json",
         "messages": [
-            {"role": "system", "content": SYSTEM},
+            {"role": "system", "content": system if system is not None else SYSTEM},
             {"role": "user", "content": prompt},
         ],
-        "options": {"temperature": 0.35},
+        "options": {"temperature": temperature},
     }
     req = urllib.request.Request(
         url,
@@ -77,6 +88,54 @@ def _chat(prompt: str, model: str = DEFAULT_MODEL, api_base: str = DEFAULT_API) 
     with urllib.request.urlopen(req, timeout=300) as resp:
         payload = json.loads(resp.read().decode("utf-8"))
     return payload["message"]["content"]
+
+
+def _parse_layout_json(raw: str) -> dict[str, Any]:
+    """Parse model JSON; keep the first object if the sample continues."""
+    text = raw.strip()
+    if text.startswith("```"):
+        text = text.strip("`")
+        if text.startswith("json"):
+            text = text[4:].lstrip()
+    try:
+        data = json.loads(text)
+        if isinstance(data, dict):
+            return data
+    except json.JSONDecodeError:
+        pass
+    decoder = json.JSONDecoder()
+    obj, _ = decoder.raw_decode(text)
+    if not isinstance(obj, dict):
+        raise ValueError("revise_layout expected a JSON object")
+    return obj
+
+
+def revise_layout(
+    layout: dict[str, Any],
+    brief: str,
+    fault: dict[str, Any],
+    *,
+    metrics: dict[str, Any] | None = None,
+    reviser: Callable[..., dict[str, Any]] | None = None,
+    model: str = DEFAULT_MODEL,
+    api_base: str = DEFAULT_API,
+) -> dict[str, Any]:
+    """
+    One-fault revise. Injectable ``reviser(layout, brief, fault)`` for tests.
+    Live Ollama uses temperature 0.2 and the repair addendum.
+    """
+    if reviser is not None:
+        out = reviser(layout, brief, fault)
+        if not isinstance(out, dict):
+            raise ValueError("reviser must return a layout dict")
+        return out
+
+    from pipeline.repair_context import build_revise_prompt, load_repair_revise_addendum
+
+    user = build_revise_prompt(layout, brief, fault, metrics=metrics)
+    system = SYSTEM + "\n\n" + load_repair_revise_addendum()
+    raw = _chat(user, model=model, api_base=api_base, system=system, temperature=0.2)
+    return _parse_layout_json(raw)
 
 
 def brief_to_layout(

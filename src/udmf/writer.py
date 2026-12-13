@@ -231,6 +231,11 @@ def _apply_door_linedefs(
                 applied += 1
                 continue
 
+            if room.get("_remote_only"):
+                # Opened only by a remote switch; no playeruse on the bar face.
+                applied += 1
+                continue
+
             if lock in LOCK_NUMBERS:
                 ld["special"] = DOOR_LOCKED_RAISE_SPECIAL
                 ld["arg0"] = tag
@@ -322,22 +327,156 @@ def _apply_closet_tripwires(
                 "texturebottom": DEFAULT_OPEN,
             }
         )
+        use_trigger = str(door.get("_closet_trigger") or "walk") == "use"
+        ld: dict[str, Any] = {
+            "v1": v1,
+            "v2": v2,
+            "sidefront": sd,
+            "sideback": sd_back,
+            "twosided": True,
+            "blocking": False,
+            "special": DOOR_OPEN_SPECIAL,
+            "arg0": tag,
+            "arg1": 16,
+            "repeatspecial": False,
+        }
+        if use_trigger:
+            ld["playeruse"] = True
+        else:
+            ld["playercross"] = True
+        linedefs.append(ld)
+        applied += 1
+    return applied
+
+
+def _mark_switch_gates(layout: dict[str, Any], rooms: list[dict[str, Any]]) -> None:
+    """Mark door corridors that a triggers[].opens switch must open remotely."""
+    wanted: set[tuple[str, str]] = set()
+    for tr in layout.get("triggers") or []:
+        if tr.get("kind") != "switch":
+            continue
+        opens = tr.get("opens") or ""
+        if ":" not in opens:
+            continue
+        a, b = opens.split(":", 1)
+        wanted.add((a, b))
+        wanted.add((b, a))
+    if not wanted:
+        return
+    for room in rooms:
+        if not room.get("_door") or not room.get("_synthetic"):
+            continue
+        # Corridor id corr_a_b_i
+        rid = str(room.get("id") or "")
+        parts = rid.split("_")
+        if len(parts) < 4 or parts[0] != "corr":
+            continue
+        a, b = parts[1], parts[2]
+        if (a, b) in wanted:
+            room["_remote_only"] = True
+
+
+def _apply_remote_switches(
+    *,
+    layout: dict[str, Any],
+    rooms: list[dict[str, Any]],
+    id_to_sector: dict[str, int],
+    vertices: list[Vertex],
+    vindex: dict[tuple[int, int], int],
+    sidedefs: list[dict[str, Any]],
+    linedefs: list[dict[str, Any]],
+) -> int:
+    """Place playeruse switches that Door_Open a remote-only door tag."""
+    by_pair: dict[tuple[str, str], dict[str, Any]] = {}
+    for room in rooms:
+        if not room.get("_remote_only") or not room.get("_door_tag"):
+            continue
+        rid = str(room.get("id") or "")
+        parts = rid.split("_")
+        if len(parts) < 4:
+            continue
+        a, b = parts[1], parts[2]
+        by_pair[(a, b)] = room
+        by_pair[(b, a)] = room
+
+    applied = 0
+    for tr in layout.get("triggers") or []:
+        if tr.get("kind") != "switch":
+            continue
+        opens = tr.get("opens") or ""
+        if ":" not in opens:
+            continue
+        a, b = opens.split(":", 1)
+        door = by_pair.get((a, b))
+        if not door:
+            continue
+        at = tr.get("at_room") or a
+        if at not in id_to_sector:
+            continue
+        parent_sid = id_to_sector[at]
+        tag = int(door["_door_tag"])
+        x = int(tr.get("x") or 0)
+        y = int(tr.get("y") or 0)
+        if x == 0 and y == 0:
+            room = next((r for r in rooms if r.get("id") == at), None)
+            if room:
+                x = int(room["x"]) + int(room["w"]) // 2
+                y = int(room["y"]) + 24
+        v1 = _add_vertex(vertices, vindex, x - 16, y)
+        v2 = _add_vertex(vertices, vindex, x + 16, y)
+        sd = len(sidedefs)
+        sidedefs.append(
+            {
+                "sector": parent_sid,
+                "texturetop": DEFAULT_OPEN,
+                "texturemiddle": "SW1BRCOM",
+                "texturebottom": DEFAULT_OPEN,
+            }
+        )
         linedefs.append(
             {
                 "v1": v1,
                 "v2": v2,
                 "sidefront": sd,
-                "sideback": sd_back,
-                "twosided": True,
-                "blocking": False,
+                "blocking": True,
                 "special": DOOR_OPEN_SPECIAL,
                 "arg0": tag,
                 "arg1": 16,
-                "playercross": True,
-                "repeatspecial": False,
+                "playeruse": True,
+                "repeatspecial": True,
             }
         )
         applied += 1
+    return applied
+
+
+def _apply_secret_sectors(
+    *,
+    layout: dict[str, Any],
+    rooms: list[dict[str, Any]],
+    id_to_sector: dict[str, int],
+    sectors: list[Sector],
+) -> int:
+    """Mark secret closets / secret trigger rooms (UDMF secret flag via special 9)."""
+    secret_rooms: set[str] = set()
+    for tr in layout.get("triggers") or []:
+        if tr.get("kind") == "secret" and tr.get("at_room"):
+            secret_rooms.add(str(tr["at_room"]))
+    for closet in layout.get("closets") or []:
+        if closet.get("trigger") == "use" or closet.get("secret"):
+            secret_rooms.add(str(closet.get("id")))
+    applied = 0
+    for rid in secret_rooms:
+        if rid not in id_to_sector:
+            continue
+        sid = id_to_sector[rid]
+        # Doom sector special 9 = secret
+        if sectors[sid].special is None:
+            sectors[sid].special = 9
+            applied += 1
+        for room in rooms:
+            if room.get("id") == rid:
+                room["_secret"] = True
     return applied
 
 
@@ -591,7 +730,7 @@ def _door_fields(
             "_lift_low": lo,
         }
 
-    is_door = kind == "door" or lock in LOCK_NUMBERS
+    is_door = kind == "door" or lock in LOCK_NUMBERS or conn.get("gate") == "switch"
     if not is_door:
         return {
             "floor_height": lo,
@@ -612,6 +751,8 @@ def _door_fields(
     }
     if lock in LOCK_NUMBERS:
         fields["_lock"] = lock
+    if conn.get("gate") == "switch":
+        fields["_remote_only"] = True
     return fields
 
 
@@ -656,6 +797,22 @@ def materialize_corridors(layout: dict[str, Any]) -> dict[str, Any]:
     out = copy.deepcopy(layout)
     rooms = {r["id"]: r for r in out["rooms"]}
     extras: list[dict[str, Any]] = []
+
+    switch_opens: set[tuple[str, str]] = set()
+    for tr in out.get("triggers") or []:
+        if tr.get("kind") != "switch":
+            continue
+        opens = tr.get("opens") or ""
+        if ":" not in opens:
+            continue
+        oa, ob = opens.split(":", 1)
+        switch_opens.add((oa, ob))
+        switch_opens.add((ob, oa))
+    for c in out.get("connections", []):
+        if (c.get("a"), c.get("b")) in switch_opens:
+            c["gate"] = "switch"
+            if c.get("kind") not in ("door", "lift"):
+                c["kind"] = "door"
 
     for i, c in enumerate(out.get("connections", [])):
         a, b = rooms.get(c["a"]), rooms.get(c["b"])
@@ -1461,6 +1618,13 @@ def layout_to_udmf(layout: dict[str, Any]) -> str:
             }
         )
 
+    _mark_switch_gates(layout, rooms)
+    n_secrets = _apply_secret_sectors(
+        layout=layout,
+        rooms=rooms,
+        id_to_sector=id_to_sector,
+        sectors=sectors,
+    )
     n_exits = _apply_exit_linedefs(
         layout=layout,
         rooms=rooms,
@@ -1484,6 +1648,15 @@ def layout_to_udmf(layout: dict[str, Any]) -> str:
         sidedefs=sidedefs,
         linedefs=linedefs,
     )
+    n_switches = _apply_remote_switches(
+        layout=layout,
+        rooms=rooms,
+        id_to_sector=id_to_sector,
+        vertices=vertices,
+        vindex=vindex,
+        sidedefs=sidedefs,
+        linedefs=linedefs,
+    )
     n_lifts = _apply_lift_linedefs(
         rooms=rooms,
         id_to_sector=id_to_sector,
@@ -1499,7 +1672,8 @@ def layout_to_udmf(layout: dict[str, Any]) -> str:
         (
             f"// rooms={len(normal)} corridors={len(corridors)} "
             f"exits={n_exits} doors={n_doors} props={n_props} "
-            f"tripwires={n_tripwires} lifts={n_lifts}"
+            f"tripwires={n_tripwires} lifts={n_lifts} "
+            f"switches={n_switches} secrets={n_secrets}"
         ),
         "// linedefs clockwise so front midtex faces into sector",
     ]

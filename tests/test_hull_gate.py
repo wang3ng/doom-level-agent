@@ -28,6 +28,36 @@ def test_demo_layouts_pass_hull_gate(name: str):
     assert report["ok"], report["issues"]
 
 
+def _locked_three_rooms(key_x: int) -> dict:
+    """Start, open mid room, yellow door into a vault that holds the exit."""
+    return {
+        "name": "key_walk",
+        "rooms": [
+            {"id": "start", "x": 0, "y": 0, "w": 256, "h": 256, "role": "start"},
+            {"id": "mid", "x": 320, "y": 0, "w": 256, "h": 256, "role": "hub"},
+            {"id": "vault", "x": 640, "y": 0, "w": 256, "h": 256, "role": "exit"},
+        ],
+        "connections": [
+            {"a": "start", "b": "mid", "kind": "corridor", "width": 64},
+            {"a": "mid", "b": "vault", "kind": "door", "lock": "yellow", "width": 64},
+        ],
+        "things": [
+            {"type": "Player1Start", "x": 64, "y": 128},
+            {"type": "YellowCard", "x": key_x, "y": 128},
+            {"type": "ExitSwitch", "x": 768, "y": 128},
+        ],
+    }
+
+
+def test_key_aware_walk_requires_the_card_before_the_lock():
+    behind = _locked_three_rooms(700)
+    ahead = _locked_three_rooms(96)
+    behind_codes = {issue["code"] for issue in audit_report(behind)["issues"]}
+    ahead_report = audit_report(ahead)
+    assert "WALK_KEY_PATH" in behind_codes
+    assert ahead_report["ok"], ahead_report["issues"]
+
+
 def test_build_refuses_prop_on_portal(tmp_path: Path):
     layout = json.loads(
         (ROOT / "data" / "layouts" / "proto_two_rooms.json").read_text(encoding="utf-8")

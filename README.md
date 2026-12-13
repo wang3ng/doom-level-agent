@@ -22,7 +22,7 @@ brief (+ optional concept image)
         │
         ▼
 ┌───────────────────┐
-│ Stage 1 · Image   │  local diffusion / stub SVG today
+│ Stage 1 · Image   │  william WebUI (SD 1.5) or SVG stub
 └─────────┬─────────┘
           ▼
 ┌───────────────────┐
@@ -67,20 +67,35 @@ doom-level-agent/
 │   └── rubric/design_rubric.json    ← 5-pillar scorer
 ├── src/
 │   ├── pipeline/
-│   │   ├── stage1_image.py   ← concept image stub
-│   │   ├── stage2_layout.py  ← Ollama → JSON
+│   │   ├── stage1_image.py   ← WebUI concept PNG (SSH) or SVG stub
+│   │   ├── stage2_layout.py  ← Ollama → JSON + revise_layout
 │   │   ├── stage3_build.py   ← JSON → WAD (refuses on hull-gate failure)
 │   │   ├── hull_gate.py      ← overlaps, portal punch, prop×portal, r=16 walk BFS
+│   │   ├── repair.py         ← one-fault local use_lift / shift_prop
+│   │   ├── repair_context.py ← thick revise prompt packing
+│   │   ├── repair_loop.py    ← R4 accept/reject + traces
 │   │   └── validate.py
 │   ├── udmf/
 │   │   └── writer.py         ← TEXTMAP + minimal PWAD
-│   └── critic/
-│       ├── metrics.py
-│       ├── scorer.py         ← design rubric
-│       └── vlm_critic.py     ← stub
+│   ├── critic/
+│   │   ├── metrics.py
+│   │   ├── layers.py         ← playable / trajectory / design / headline
+│   │   ├── bands.py          ← six structural design bands
+│   │   ├── scorer.py         ← design rubric
+│   │   └── vlm_critic.py     ← stub
+│   └── train/
+│       ├── briefs.py         ← 20 train / 8 holdout briefs
+│       ├── synthesize.py     ← template faults from brine and nuclear
+│       ├── label_record.py   ← grader label the critic learns
+│       ├── repair_local.py   ← use_lift and shift_prop
+│       ├── teacher.py        ← Ollama layout draft
+│       ├── fit_lora.py       ← LoRA critic and generator
+│       └── graph.py          ← short graph, grid packer
 ├── data/
 │   ├── briefs/               ← text design briefs
 │   ├── layouts/              ← layout JSON
+│   ├── archive/              ← one accepted layout per repair pattern
+│   ├── evals/                ← fair-play sheet and repair-arm reports
 │   ├── maps/                 ← generated .wad / .txt (often gitignored)
 │   ├── scores/               ← rubric JSON reports (gitignored)
 │   └── screenshots/
@@ -90,13 +105,39 @@ doom-level-agent/
 │   ├── run_pipeline.py
 │   ├── hull_audit.py         ← geometry hull + portal/void probes
 │   ├── score_level.py
-│   └── generate_brief.py
+│   ├── generate_brief.py
+│   ├── overnight_train.py    ← teacher sample, grade, LoRA fit
+│   ├── train_watch.py        ← resume a failed fit phase
+│   ├── generate_level.py     ← brief to graph, grader, optional WAD
+│   ├── demo_level.py         ← prompt, grader card, UZDoom (+ repair driver)
+│   ├── repair_layout.py      ← R1–R5 repair CLI + traces
+│   ├── build_showcase.py     ← pack layouts + grader + web/maps WADs
+│   ├── fetch_web_player.py   ← GZDoom WASM + Freedoom into web/player/
+│   ├── serve_showcase.py     ← static web/ + POST /api/generate
+│   ├── concept_image.py      ← Stage 1 via william WebUI
+│   ├── compare_repair_arms.py← R6 none/freeform/structured compare
+│   ├── capture_level.py      ← GZDoom/UZDoom screenshots
+│   ├── ingest_fair_play.py   ← fair-play CSV ↔ metrics
+│   └── remote/               ← william WebUI / kohya / train_lora
+├── web/                      ← interactive showcase (Netlify publish); see web/README.md
+│   ├── index.html
+│   ├── styles.css
+│   ├── app.js
+│   ├── data/showcase.json
+│   ├── maps/                 ← playable PWADs (tracked)
+│   ├── serve.py              ← saved-map server with WASM headers
+│   ├── README.md             ← clone-to-Launch steps
+│   └── player/               ← ZDoomWeb engine (fetched, mostly gitignored)
+├── netlify.toml              ← publish web/; rebuild showcase + player
 ├── tests/
 │   ├── test_build.py
 │   ├── test_hull_gate.py
-│   └── test_scorer.py
+│   ├── test_layers.py
+│   ├── test_scorer.py
+│   └── test_synthesize.py
 └── docs/
-    └── plan_directions.md    ← plan: IR, gate, metrics, repair loop, diversity
+    ├── plan_directions.md    ← plan: IR, gate, metrics, repair loop, diversity
+    └── fair_play_protocol.md ← human finishability sheet
 ```
 
 ---
@@ -109,20 +150,44 @@ doom-level-agent/
 | UDMF / PWAD writer | **playtested** | STEP bottoms, self-ref props, L-outline portals; **hull gate refuses bad WADs** |
 | Hull / walkability | **gated** | `pipeline.hull_gate` + `scripts/hull_audit.py` (r=16 BFS, prop×portal, overlaps) |
 | Stage 2 Ollama layout | **wired** | Default `qwen3-coder:30b` on william |
-| Stage 1 concept image | **stub** | SVG placeholder |
+| Stage 1 concept image | **wired** | A1111 WebUI on william (SD 1.5, `--api :7860`). `stage1_image` calls it over SSH; SVG stub if down. `WEBUI_LORA=1` injects `<lora:dla_techbase:0.8>`; kohya train script on william. |
 | Design rubric scorer | **v0.2 strict** | Heuristic caps 3.5 / 2.5 vision; gaps count as 1.0; 4–5 need annotation/VLM |
 | Hull audit | **done** | `scripts/hull_audit.py` (HALF_PORTAL_APPEARANCE, portal punch, prop void) |
 | Prototype WAD | **built** | `proto_techbase_v1` + playable `brine_pump_station` / `nuclear_plant_v0` |
-| VLM critic / GZDoom capture | **stub** | |
+| VLM critic / GZDoom capture | **wired** | `scripts/capture_level.py` + Ollama multimodal `vlm_critic` (`--vlm` on `score_level`); returns `unavailable` if the VL model is down. |
+| critical_path IR | **done** | Schema block + validator (optional never sole bridge); `expand_graph` fills nodes; Stage 2 emits graph-first. |
+| Switch / secret writer | **done** | Schema `triggers` + remote switch bars + use/secret closets in UDMF writer. |
 | Proposal PDF | **revised** | Verified-generation framing, RQ1–RQ3, Riedl / Rocktäschel grounding |
 | Plan directions | **done** | `docs/plan_directions.md` |
-| Layered metrics report | **planned** | playable / trajectory / design → headline (see plan) |
+| Layered metrics report | **v0 + bands** | Headline design term is six structural bands (`critic.bands`). Rubric float kept as `design.rubric_score`. Key-aware walk refuses a locked door until the card's room is entered. Optional wings are left out of the early-combat cap. Lane clearance is 32u. |
+| Repair loop | **prototype** | R1–R5: hull/trajectory/design faults → local or thick `revise_layout` → accept/reject traces. R6: `scripts/compare_repair_arms.py` (`--fake` / `--ollama`). Pattern archive under `data/archive/`. |
+| Qwen train loop | **prototype** | Student emits a room graph. `train.graph` packs it and moves a lock on the key room onto the hub. Critic trains on the graph; generator trains on hull passes. `train_watch.py` resumes a failed phase. `generate_level.py` reports hull-playable and verified-finishable. `demo_level.py` builds a PWAD and opens UZDoom. |
+| Showcase site | **done** | `web/` UI + typed prompts. Generate grades each sample, repairs, resamples until playable, then plays in GZDoom WASM. `serve_showcase.py` / `fetch_web_player.py`. |
 | Mid report + talk | **in progress** | Due Oct 19 (`mid-presentation.md`) |
-| Human eval protocol | **planned** | Final term; annotations already pluggable |
+| Human eval protocol | **wired** | `docs/fair_play_protocol.md` + `data/evals/fair_play_sheet.csv` + `scripts/ingest_fair_play.py`. |
 | GitHub remote | **this repo** | |
 
 **Changelog (newest first)**
 
+- *Demo launch:* `web/README.md` is the clone-to-Launch path. `web/serve.py` serves that directory with the WASM isolation headers; `serve_showcase.py` sends the same headers for Generate & play.
+- *Showcase WADs:* `web/maps/*.wad` and `data/maps/demo.wad` are tracked so the in-browser demo and the local playable demo are in the repo. Freedoom stays out; `Doom2.wad` stays ignored.
+- *Close remaining gaps:* `critical_path` IR + validator; switch/secret writer; R5 design-band repair; pattern archive; ≥30 frozen briefs; `compare_repair_arms.py`; fair-play protocol/CSV/ingest; `capture_level` + Ollama VLM; william `train_lora.sh` + `WEBUI_LORA` Stage 1 injection.
+- *Verifier repair R1–R4:* `repair_faults` packs one structured fault; local `use_lift` / `shift_prop_off_portal` in `pipeline.repair`; thick-context `revise_layout` (grader card + field guide + classic + fix patterns); `run_repair` accept/reject with traces. CLI `scripts/repair_layout.py`; `demo_level` uses the driver.
+- *Stage 1 WebUI:* william runs A1111 (SD 1.5, API `:7860`, medvram + SDP). `stage1_image` / `scripts/concept_image.py` call it over SSH; SVG stub if down. `scripts/remote/` installs conda py3.10, WebUI, `w-e-w/stablediffusion` fork, CLIP + xformers fixes, kohya LoRA scaffold (`dla_techbase`).
+- *Graded generate loop:* `demo_level.build_playable` samples up to 8 graphs, runs the Python grader, applies local repairs, and resamples until hull-playable (preferring verified-finishable). Only then is a WAD written. Showcase `POST /api/generate` uses the same loop.
+- *Typed prompts:* the showcase has a free-text brief box (presets only fill it). `scripts/serve_showcase.py` serves `web/` and `POST /api/generate`, then launches the playable PWAD in GZDoom WASM.
+- *In-browser play:* Play launches GZDoom WASM ([ZDoomWeb](https://github.com/nbarkhina/ZDoomWeb)) with Freedoom Phase 2 and a UDMF PWAD. `fetch_web_player.py` downloads the engine; `build_showcase.py` writes saved `web/maps/*.wad`.
+- *Showcase page:* `web/` is an interactive demo of the pipeline, map explorer (canvas), grader checks, room graph, frozen briefs, and holdout rates. Rebuild with `python scripts/build_showcase.py`. Netlify `publish = web`.
+- *0.6B graph fit:* critic and generator each ran in their own process on Qwen3-0.6B (length 768). The second round trained the critic on 71 scored graphs and the generator on 61 hull passes. On the 8 frozen briefs the saved weights are 7/8 hull-playable and 5/8 verified-finishable. A generation that keeps writing after the JSON object is read as the first object only.
+- *Playable demo:* `scripts/demo_level.py` samples up to four graphs, keeps the first hull pass, and otherwise packs a saved hull pass marked `backup`. It prints the Python grader (playable, trajectory, design, headline, seven checks) and the critic's predicted vector, writes `data/maps/demo.wad`, and opens UZDoom. `--smoke` loads MAP01 and quits.
+- *Recoverable fit:* `scripts/train_watch.py` runs teacher, critic, generator, and holdout as separate processes and records phase, exit code, and the last error line in `data/train/graph/watch_state.json`. A CUDA out-of-memory starts a new process at length 512. A second round starts only when 4 of 8 holdout graphs parse and 2 are hull-playable. A second launch leaves a running phase alone.
+- *Generate command:* `scripts/generate_level.py` turns a brief into a graph, packs it, and writes a WAD when the hull passes. `--holdout` prints hull-playable and verified-finishable on the 8 frozen briefs. The number to quote is verified-finishable.
+- *Hub pack:* a lock drawn on the key room moves onto the hub, and the key and locked rooms pack on different sides so they do not face. Rescoring the 52 stored graphs left 42 hull-playable; verified-finishable went from 16 to 36, and hub-return misses among hull passes went from 25 to 5.
+- *First Qwen fit:* Qwen3-0.6B LoRA after the 1.5B fit hit a CUDA error on the 4070. Critic loss fell from 3.85 to 0.06. The generator saw 5 hull-and-trajectory passes. On 8 held-out briefs the verified-finishable rate was 0/8; one sample parsed and failed the schema, the rest were not valid JSON.
+- *Qwen train loop:* `scripts/overnight_train.py` freezes 20 train and 8 holdout briefs, labels template faults plus Ollama drafts with the current grader, repairs tall steps and midline props, then LoRA-fits a critic and a generator. The generator trains only on hull-and-trajectory passes. Weights and jsonl stay in gitignored `data/train/`.
+- *Designer-gap grader:* key-aware spawn→exit walk (`WALK_KEY_PATH`); early-combat ignores optional and secret wings; portal-axis clearance is 32u so peek cover passes; headline design score is the 0–2 band mean of the six non-vision criteria. Switches, secrets, rendered critique, and the repair driver remain planned.
+- *Repair loop plan:* `docs/plan_directions.md` §4 sequences R1 fault list, R2 local fixes (`use_lift`, `shift_prop_off_portal`), R3 `revise_layout`, R4 accept/reject driver, R5 design bands, R6 pattern archive and the three-arm comparison. One fault per round; a round is kept only when that fault clears and the hull still passes.
+- *Layered metrics:* `src/critic/layers.py` scores playable (hull gate), trajectory (7 JSON checks: exit, key before lock, weapon before peak, early-combat cap, lift-or-step, hub return, 64u landmark clearance), design (rubric, kept separate from the hull collapse), and headline `0.65·trajectory + 0.35·design` (0 if unplayable). `scripts/score_level.py` and `run_pipeline.py --score` write `data/scores/<name>.metrics.json`. Failures carry a code, room, and fix class.
 - *Proposal + plan:* reframed proposal around a critical-path IR, verified compiler, layered metrics, and verifier-guided repair (RQ1–RQ3), grounded in Riedl (plot graphs, islands and bridges) and Rocktäschel (novel-but-learnable, self-improvement loops). Added `docs/plan_directions.md` and mid-presentation requirements.
 - *Hull gate (required):* `pipeline.hull_gate` + `scripts/hull_audit.py` — overlaps, PROP_ON_PORTAL_MIDLINE, portal punch/lifts, PROP_VOID, r=16 walkability BFS spawn→exit. `stage3_build` **refuses to emit a WAD** on failure; scorer overall collapses to 0. Validator flags closet/room overlaps early. Stage 2 prompts bias landmark≥64–96u off portal mids and soft early combat.
 - *Hub pillars off corridor axis:* brine `pump_hub` (608,192)→(720,300); nuclear `plant_hub` (528,176)→(660,280). Rebuilt both WADs; `scripts/hull_audit.py` PASS. Notes in `patches/hub_pillar_off_axis.md`.
@@ -147,19 +212,21 @@ doom-level-agent/
 
 ### Requirements
 
-- Python 3.10+
-- Optional: [Ollama](https://ollama.com/) with a coding model (e.g. `qwen3-coder:30b`)
-- Optional: Ultimate Doom Builder, GZDoom, [Freedoom](https://freedoom.github.io/) IWAD
+- **This PC (Avalon):** Python 3.10+, RTX GPU for the graph student LoRA (`requirements-train.txt`), optional local UZDoom + `Doom2.wad` (gitignored).
+- **william (SSH host `william`):** Ollama teacher + A1111 WebUI on the 3060 (6 GB). Concept images and teacher drafts run there; do not run WebUI and a large Ollama model at the same time.
+- Optional: Ultimate Doom Builder, GZDoom / UZDoom, [Freedoom](https://freedoom.github.io/) IWAD for redistribution-safe play.
 
-### Install
+### Install (this PC)
 
 ```bash
 git clone https://github.com/wang3ng/doom-level-agent.git
 cd doom-level-agent
 python -m pip install -r requirements.txt
+# only if you will LoRA-fit the graph student/critic:
+python -m pip install -r requirements-train.txt
 ```
 
-### Build the sample layout (no LLM)
+### 1) Build known layouts (no LLM)
 
 ```bash
 python tests/test_build.py
@@ -167,26 +234,121 @@ python scripts/run_pipeline.py --layout data/layouts/proto_techbase_v1.json \
   --out data/maps/proto_techbase_v1.wad --score
 python scripts/run_pipeline.py --layout data/layouts/brine_pump_station.json \
   --out data/maps/brine_pump_station.wad
-python scripts/run_pipeline.py --layout data/layouts/nuclear_plant_v0.json \
-  --out data/maps/nuclear_plant_v0.wad
 python scripts/hull_audit.py
 ```
 
-Play in GZDoom (Freedoom IWAD), e.g.:
+### 2) Concept art on william (Stage 1)
+
+One-time setup (already scripted under `scripts/remote/`):
 
 ```bash
+scp scripts/remote/*.sh william:~/sd/
+ssh william 'chmod +x ~/sd/*.sh && bash ~/sd/william_setup_webui.sh'
+ssh william 'bash ~/sd/william_setup_kohya.sh'   # LoRA dataset folder + kohya clone
+```
+
+Start / stop the API (port **7860**, `--medvram --opt-sdp-attention`, SD 1.5; no `--xformers` — the pip wheel often lacks CUDA):
+
+```bash
+ssh william 'bash ~/sd/start_webui.sh'
+# log: ~/sd/webui.log — wait until sd-models responds
+ssh william 'curl -s http://127.0.0.1:7860/sdapi/v1/sd-models | head'
+ssh william 'bash ~/sd/stop_webui.sh'
+```
+
+From this PC (SSH BatchMode to `william`; default `WEBUI_VIA_SSH=1`):
+
+```bash
+python scripts/concept_image.py --probe
+python scripts/concept_image.py "flooded pump station, yellow key, hub" --out data/screenshots/concept.png
+# or with the pipeline:
+python scripts/run_pipeline.py --brief data/briefs/some.txt --ollama --concept --out data/maps/from_brief.wad
+```
+
+If WebUI is down, Stage 1 writes an SVG stub instead of failing. Set `--no-stub` / `allow_stub=False` to require a real PNG.
+
+**Env knobs (this PC):** `WEBUI_VIA_SSH=1` (default), `WEBUI_SSH_HOST=william`, `WEBUI_URL=http://127.0.0.1:7860` when tunneling locally. SSH must work non-interactively (`ssh william true`).
+
+**Troubleshoot first boot:**
+- CLIP / `pkg_resources`: `bash ~/sd/fix_clip.sh`, then restart.
+- `Couldn't clone Stable Diffusion` (Stability-AI repo gone): `webui-user.sh` / `start_webui.sh` set `STABLE_DIFFUSION_REPO=https://github.com/w-e-w/stablediffusion.git`. Re-run `bash ~/sd/patch_webui_user.sh` if needed.
+- `memory_efficient_attention` / xFormers CUDA: `pip uninstall xformers` in the WebUI venv (or `bash ~/sd/fix_attention.sh`); scripts use `--opt-sdp-attention`.
+- Do not run WebUI and a large Ollama model together on the 3060.
+
+**Style LoRA (optional, 6 GB):** put 30–80 captioned techbase stills in `william:~/sd/lora_data/20_dla_techbase/` (captions must include `dla_techbase`). Train with kohya_ss on SD 1.5 (dim 32, batch 1, 512, fp16, grad checkpoint). Copy the `.safetensors` into `~/sd/stable-diffusion-webui/models/Lora/` and add `<lora:name:0.8> dla_techbase` to prompts.
+
+### 3) Interactive showcase (browser)
+
+Launch steps for the `web/` subdirectory are in [`web/README.md`](web/README.md). Short form:
+
+```bash
+python scripts/fetch_web_player.py    # once: GZDoom WASM + Freedoom into web/player/ (gitignored)
+python web/serve.py                   # http://127.0.0.1:8765/  saved maps, isolation headers
+python scripts/serve_showcase.py      # same URL, plus POST /api/generate
+```
+
+Open **http://127.0.0.1:8765/**:
+
+1. **Your prompt** — type a brief (presets only fill the box).
+2. **Generate & play** — samples graphs, grades, repairs, resamples until hull-playable, writes `web/maps/prompt.wad`, launches GZDoom WASM.
+3. Or **Launch** a saved map from the Play section.
+4. Click the game view for mouse look (WASD move, click fire).
+
+Plain `python -m http.server` can show the site but **cannot** run `/api/generate`.
+
+### 4) Graph student + critic (this PC GPU)
+
+Teacher graphs: Ollama on william (`qwen2.5-coder:7b-instruct-q4_K_M`). Student: **`Qwen/Qwen3-0.6B`** LoRA under gitignored `data/train/graph/`.
+
+```bash
+# recoverable overnight / morning pickup
+python scripts/train_watch.py
+# holdout rates (quote verified-finishable)
+python scripts/generate_level.py --holdout
+# one-shot demo map + optional UZDoom
+python scripts/demo_level.py "a flooded pump station with a yellow key"
+python scripts/demo_level.py --smoke --no-play
+```
+
+`demo_level` / showcase generate: up to 8 samples, Python grader each time, R1–R4 repair driver (local fixes; `--ollama` for model revise), resample if still unplayable; backup hull pass only if all fail. Prefer verified-finishable when available.
+
+### 5) Verifier-guided repair (layout JSON)
+
+```bash
+# local-only rounds (use_lift / shift_prop); writes data/scores/<stem>.repair.json
+python scripts/repair_layout.py --layout data/layouts/brine_pump_station.json --rounds 4
+# live Ollama revise for needs_model faults (william):
+python scripts/repair_layout.py --layout data/layouts/brine_pump_station.json --ollama
+```
+
+Each round: one fault packet → local fix or thick-context `revise_layout` → accept only if that fault clears and playable does not regress. Design-band faults run only after trajectory pass (≤2 rounds).
+
+```bash
+# R6 three-arm compare (CI fake reviser):
+python scripts/compare_repair_arms.py --fake --limit 8
+# live Ollama arms on william:
+python scripts/compare_repair_arms.py --ollama --limit 8
+# fair-play ingest:
+python scripts/ingest_fair_play.py
+# screenshots + VLM notes:
+python scripts/capture_level.py --wad data/maps/brine_pump_station.wad
+python scripts/score_level.py --layout data/layouts/brine_pump_station.json --vlm
+# Stage 1 with style LoRA (after train_lora.sh on william):
+set WEBUI_LORA=1
+python scripts/concept_image.py "techbase hub" --out data/screenshots/concept.png
+```
+
+### 6) Play with a native engine
+
+```bash
+# repo-local UZDoom (not committed):
+python scripts/play_level.py --file data/maps/brine_pump_station.wad
+python scripts/play_level.py --smoke --file data/maps/demo.wad
+# or Freedoom + GZDoom:
 gzdoom -iwad path/to/freedoom2.wad -file data/maps/proto_techbase_v1.wad
 ```
 
-Or with the local **UZDoom** install (repo-local; not committed):
-
-```bash
-python scripts/play_level.py
-# smoke check (load + quit):
-python scripts/play_level.py --smoke
-```
-
-Defaults: `doom/uzdoom.exe`, `Doom2.wad`, `data/maps/proto_techbase_v1.wad`. Or open the same `.wad` in Ultimate Doom Builder (UDMF).
+Defaults for `play_level.py`: `doom/uzdoom.exe`, `Doom2.wad`, `data/maps/proto_techbase_v1.wad`.
 
 ## Critical path analysis
 
@@ -207,6 +369,7 @@ python scripts/analyze_path.py --wad data/corpus/wads/Project1.wad --ollama --ca
 python tests/test_scorer.py
 python scripts/score_level.py --layout data/layouts/proto_two_rooms.json
 python scripts/run_pipeline.py --layout data/layouts/proto_two_rooms.json --score
+# rubric JSON + data/scores/<name>.metrics.json (playable / trajectory / design / headline)
 ```
 
 Optional human/VLM overrides:

@@ -257,8 +257,45 @@ def _reconstruct(parent: dict, goal: tuple) -> list[tuple]:
     return chain
 
 
+def _from_explicit_critical_path(layout: dict[str, Any]) -> dict[str, Any] | None:
+    """Prefer schema critical_path.nodes when present and well-formed."""
+    cp = layout.get("critical_path") or {}
+    nodes = cp.get("nodes") or []
+    if len(nodes) < 2:
+        return None
+    rooms = {r["id"] for r in layout.get("rooms", []) if r.get("id")}
+    path = [n["id"] for n in nodes if n.get("id") in rooms]
+    if len(path) < 2:
+        return None
+    optional = [
+        {"attach_after": o.get("attach_after"), "room": o.get("room")}
+        for o in (cp.get("optional") or [])
+        if o.get("room")
+    ]
+    return {
+        "ok": True,
+        "source": "layout_critical_path",
+        "map": layout.get("name"),
+        "reached_exit": True,
+        "start_room": path[0],
+        "goal_room": path[-1],
+        "path_rooms": path,
+        "path_length": len(path),
+        "unique_rooms_on_path": len(set(path)),
+        "n_rooms_total": len(rooms),
+        "coverage": round(len(set(path)) / max(len(rooms), 1), 3),
+        "optional": optional,
+        "keys_collected": [],
+        "locks_used": [],
+        "avg_branching_on_path": 0.0,
+    }
+
+
 def extract_critical_path_from_layout(layout: dict[str, Any]) -> dict[str, Any]:
     """Room-graph critical path for DoomLayoutV0 JSON."""
+    explicit = _from_explicit_critical_path(layout)
+    if explicit is not None:
+        return explicit
     rooms = {r["id"]: r for r in layout.get("rooms", [])}
     if not rooms:
         return {"ok": False, "error": "no rooms"}

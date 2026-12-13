@@ -68,6 +68,80 @@ def validate_layout(layout: dict[str, Any]) -> list[str]:
     except Exception as exc:  # noqa: BLE001
         errors.append(f"overlap check failed: {exc}")
 
+    errors.extend(_validate_critical_path(layout, room_ids))
+    errors.extend(_validate_triggers(layout, room_ids))
+
+    return errors
+
+
+def _validate_critical_path(layout: dict[str, Any], room_ids: set[Any]) -> list[str]:
+    """Optional never sole bridge between consecutive plot nodes."""
+    cp = layout.get("critical_path")
+    if not cp:
+        return []
+    errors: list[str] = []
+    nodes = cp.get("nodes") or []
+    plot_ids = [n.get("id") for n in nodes if n.get("id")]
+    for nid in plot_ids:
+        if nid not in room_ids:
+            errors.append(f"critical_path node references unknown room: {nid}")
+    optional = cp.get("optional") or []
+    optional_rooms = {o.get("room") for o in optional if o.get("room")}
+    for o in optional:
+        if o.get("room") and o["room"] not in room_ids:
+            errors.append(f"critical_path optional room unknown: {o.get('room')}")
+        if o.get("attach_after") and o["attach_after"] not in room_ids:
+            errors.append(f"critical_path attach_after unknown: {o.get('attach_after')}")
+
+    if len(plot_ids) < 2:
+        return errors
+
+    adj: dict[str, set[str]] = {r: set() for r in room_ids if r}
+    for c in layout.get("connections", []):
+        a, b = c.get("a"), c.get("b")
+        if a in adj and b in adj:
+            adj[a].add(b)
+            adj[b].add(a)
+
+    def reachable(src: str, dst: str, *, blocked: set[str]) -> bool:
+        if src == dst:
+            return True
+        seen = {src}
+        stack = [src]
+        while stack:
+            u = stack.pop()
+            for v in adj.get(u, ()):
+                if v in blocked or v in seen:
+                    continue
+                if v == dst:
+                    return True
+                seen.add(v)
+                stack.append(v)
+        return False
+
+    for i in range(len(plot_ids) - 1):
+        a, b = plot_ids[i], plot_ids[i + 1]
+        if a not in room_ids or b not in room_ids:
+            continue
+        if not reachable(a, b, blocked=optional_rooms):
+            errors.append(
+                f"critical_path optional rooms are the sole bridge between plot nodes {a}→{b}"
+            )
+    return errors
+
+
+def _validate_triggers(layout: dict[str, Any], room_ids: set[Any]) -> list[str]:
+    errors: list[str] = []
+    for tr in layout.get("triggers") or []:
+        room = tr.get("at_room")
+        if room and room not in room_ids:
+            errors.append(f"trigger {tr.get('id')} at_room unknown: {room}")
+        if tr.get("kind") == "switch":
+            opens = tr.get("opens") or ""
+            if ":" in opens:
+                a, b = opens.split(":", 1)
+                if a not in room_ids or b not in room_ids:
+                    errors.append(f"trigger {tr.get('id')} opens unknown connection {opens}")
     return errors
 
 

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Doom Level Agent</title>
+    <meta
+      name="description"
+      content="Interactive showcase: brief to graph to grader to PWAD for EN.601.762."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="grid-bg" aria-hidden="true"></div>
+
+    <header class="hero">
+      <p class="course" id="course-line">EN.601.762 · Johns Hopkins</p>
+      <h1>Doom Level Agent</h1>
+      <p class="tagline" id="tagline">
+        Brief to verified PWAD: graph student, packer, Python grader, UZDoom.
+      </p>
+      <div class="hero-cta">
+        <a class="btn primary" href="#prompt">Type a prompt</a>
+        <a class="btn ghost" href="#play">Play a level</a>
+        <a class="btn ghost" href="#explorer">Open a map</a>
+      </div>
+      <canvas id="hero-canvas" width="1456" height="420" aria-hidden="true"></canvas>
+    </header>
+
+    <main>
+      <section id="pipeline" class="section">
+        <div class="section-head">
+          <h2>Pipeline</h2>
+          <p>One path from a short brief to a playable PWAD. Click a stage.</p>
+        </div>
+        <div class="stage-rail" id="stage-rail" role="tablist" aria-label="Pipeline stages"></div>
+        <article class="stage-panel" id="stage-panel" aria-live="polite">
+          <h3 id="stage-title"></h3>
+          <p id="stage-body"></p>
+        </article>
+      </section>
+
+      <section id="explorer" class="section">
+        <div class="section-head">
+          <h2>Map explorer</h2>
+          <p>Hand-authored layouts with the live Python grader card.</p>
+        </div>
+        <div class="explorer">
+          <aside class="map-list" id="map-list" aria-label="Layouts"></aside>
+          <div class="map-view">
+            <canvas id="map-canvas" width="900" height="560" role="img" aria-label="Top-down layout"></canvas>
+            <p class="map-hint" id="map-hint">Hover a room or thing.</p>
+          </div>
+          <aside class="grader" id="grader-card" aria-label="Grader card">
+            <h3>Grader</h3>
+            <div class="score-row">
+              <span>Playable</span>
+              <strong id="g-playable">—</strong>
+            </div>
+            <div class="score-row">
+              <span>Trajectory</span>
+              <strong id="g-traj">—</strong>
+            </div>
+            <div class="score-row">
+              <span>Design</span>
+              <strong id="g-design">—</strong>
+            </div>
+            <div class="score-row headline">
+              <span>Headline</span>
+              <strong id="g-headline">—</strong>
+            </div>
+            <ul class="checks" id="g-checks"></ul>
+          </aside>
+        </div>
+      </section>
+
+      <section id="graph" class="section">
+        <div class="section-head">
+          <h2>Room graph</h2>
+          <p>What the student model writes. Coordinates come from the packer.</p>
+        </div>
+        <div class="graph-split">
+          <pre id="graph-json" class="code-block" tabindex="0"></pre>
+          <div class="graph-legend" id="graph-legend"></div>
+        </div>
+      </section>
+
+      <section id="prompt" class="section">
+        <div class="section-head">
+          <h2>Your prompt</h2>
+          <p>Type a design brief. Presets only fill the box — you can edit every word.</p>
+        </div>
+        <label class="prompt-label" for="prompt-input">Brief</label>
+        <textarea
+          id="prompt-input"
+          rows="4"
+          maxlength="800"
+          placeholder="Example: flooded pump station, yellow key off a hub, locked arena, quiet exit"
+        ></textarea>
+        <div class="brief-bar prompt-presets">
+          <label>
+            Preset split
+            <select id="brief-split">
+              <option value="holdout">Holdout (8)</option>
+              <option value="train">Train (20)</option>
+            </select>
+          </label>
+          <label class="grow">
+            Load preset
+            <select id="brief-pick"></select>
+          </label>
+          <button type="button" class="btn ghost" id="brief-load">Fill from preset</button>
+        </div>
+        <div class="prompt-actions">
+          <button type="button" class="btn primary" id="prompt-generate">Generate &amp; play</button>
+          <button type="button" class="btn ghost" id="brief-run">Walk through</button>
+        </div>
+        <p class="play-status" id="prompt-status">
+          Generate grades each sample, repairs when it can, and rebuilds until the map is playable.
+          Needs <code>python scripts/serve_showcase.py</code>.
+        </p>
+        <ol class="walk" id="brief-walk"></ol>
+      </section>
+
+      <section id="play" class="section">
+        <div class="section-head">
+          <h2>Play in the browser</h2>
+          <p>
+            UDMF PWADs need a GZDoom-family engine. This page loads
+            <a href="https://github.com/nbarkhina/ZDoomWeb">ZDoom Web</a>
+            with Freedoom Phase 2. Use a saved map or the one from your typed prompt.
+          </p>
+        </div>
+        <div class="play-bar">
+          <label class="grow">
+            Level
+            <select id="play-map"></select>
+          </label>
+          <button type="button" class="btn primary" id="play-start">Launch</button>
+          <button type="button" class="btn ghost" id="play-stop" hidden>Stop</button>
+          <a class="btn ghost" id="play-download" href="#" download>Download WAD</a>
+        </div>
+        <p class="play-status" id="play-status">Pick a level, then Launch. Click the game view to capture the mouse.</p>
+        <div class="play-frame-wrap" id="play-frame-wrap" hidden>
+          <iframe
+            id="play-frame"
+            title="GZDoom browser player"
+            allow="autoplay; fullscreen; gamepad; pointer-lock"
+          ></iframe>
+        </div>
+        <p class="play-keys">
+          Move <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>
+          · Look mouse · Fire click · Use <kbd>E</kbd> / Space · Menu Esc
+        </p>
+      </section>
+
+      <section id="numbers" class="section">
+        <div class="section-head">
+          <h2>Training snapshot</h2>
+          <p>Quote verified-finishable, not hull-playable alone.</p>
+        </div>
+        <div class="stat-grid" id="stat-grid"></div>
+        <div class="holdout-table-wrap">
+          <table class="holdout-table" id="holdout-table">
+            <thead>
+              <tr>
+                <th>Brief</th>
+                <th>Parsed</th>
+                <th>Hull</th>
+                <th>Verified</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="local" class="section">
+        <div class="section-head">
+          <h2>Run it locally</h2>
+          <p>GPU fit and UZDoom stay on the workstation. The page is the audience view.</p>
+        </div>
+        <pre class="code-block commands">python scripts/demo_level.py "a flooded pump station with a yellow key"
+python scripts/generate_level.py --holdout
+python scripts/train_watch.py
+python scripts/build_showcase.py</pre>
+      </section>
+    </main>
+
+    <footer class="site-foot">
+      <span>Doom Level Agent</span>
+      <span id="foot-note">Layout JSON → UDMF PWAD. The LLM never writes the binary WAD.</span>
+    </footer>
+
+    <script type="module" src="./app.js?v=5"></script>
+  </body>
+</html>

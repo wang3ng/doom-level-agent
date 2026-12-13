@@ -1,0 +1,15 @@
+{
+  "n": 1,
+  "rows": [
+    {
+      "brief_id": "brine_pump_station",
+      "human_finishable": 1,
+      "human_key_ok": 1,
+      "auto_playable": true,
+      "auto_headline": 5.0,
+      "auto_trajectory": 5.0,
+      "agree_finishable": true
+    }
+  ],
+  "finishable_agreement": 1.0
+}

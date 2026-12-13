@@ -1,0 +1,265 @@
+{
+  "date": "2026-12-11",
+  "n_briefs": 6,
+  "mode": "fake",
+  "arms": {
+    "none": {
+      "per_brief": [
+        {
+          "verified_finishable": true,
+          "repairs_to_pass": 0,
+          "patterns": [
+            "closet",
+            "key_loop",
+            "l_hub",
+            "nukage"
+          ],
+          "headline": 5.0
+        },
+        {
+          "verified_finishable": false,
+          "repairs_to_pass": 0,
+          "patterns": [
+            "closet",
+            "key_loop",
+            "l_hub",
+            "nukage"
+          ],
+          "headline": 4.536
+        },
+        {
+          "verified_finishable": true,
+          "repairs_to_pass": 0,
+          "patterns": [
+            "closet",
+            "key_loop",
+            "l_hub",
+            "nukage"
+          ],
+          "headline": 5.0
+        },
+        {
+          "verified_finishable": false,
+          "repairs_to_pass": 0,
+          "patterns": [
+            "closet",
+            "key_loop",
+            "l_hub",
+            "nukage"
+          ],
+          "headline": 4.536
+        },
+        {
+          "verified_finishable": true,
+          "repairs_to_pass": 0,
+          "patterns": [
+            "closet",
+            "key_loop",
+            "l_hub",
+            "nukage"
+          ],
+          "headline": 5.0
+        },
+        {
+          "verified_finishable": true,
+          "repairs_to_pass": 0,
+          "patterns": [
+            "closet",
+            "key_loop",
+            "l_hub",
+            "nukage"
+          ],
+          "headline": 5.0
+        }
+      ],
+      "summary": {
+        "n": 6,
+        "verified_finishable_rate": 0.667,
+        "mean_repairs_to_pass": 0.0,
+        "pattern_coverage": [
+          "closet",
+          "key_loop",
+          "l_hub",
+          "nukage"
+        ],
+        "n_patterns": 4
+      }
+    },
+    "freeform": {
+      "per_brief": [
+        {
+          "verified_finishable": true,
+          "repairs_to_pass": 1,
+          "patterns": [
+            "closet",
+            "key_loop",
+            "l_hub",
+            "nukage"
+          ],
+          "headline": 5.0
+        },
+        {
+          "verified_finishable": true,
+          "repairs_to_pass": 1,
+          "patterns": [
+            "closet",
+            "key_loop",
+            "l_hub",
+            "lift",
+            "nukage"
+          ],
+          "headline": 5.0
+        },
+        {
+          "verified_finishable": true,
+          "repairs_to_pass": 1,
+          "patterns": [
+            "closet",
+            "key_loop",
+            "l_hub",
+            "nukage"
+          ],
+          "headline": 5.0
+        },
+        {
+          "verified_finishable": true,
+          "repairs_to_pass": 1,
+          "patterns": [
+            "closet",
+            "key_loop",
+            "l_hub",
+            "lift",
+            "nukage"
+          ],
+          "headline": 5.0
+        },
+        {
+          "verified_finishable": true,
+          "repairs_to_pass": 1,
+          "patterns": [
+            "closet",
+            "key_loop",
+            "l_hub",
+            "nukage"
+          ],
+          "headline": 5.0
+        },
+        {
+          "verified_finishable": true,
+          "repairs_to_pass": 1,
+          "patterns": [
+            "closet",
+            "key_loop",
+            "l_hub",
+            "nukage"
+          ],
+          "headline": 5.0
+        }
+      ],
+      "summary": {
+        "n": 6,
+        "verified_finishable_rate": 1.0,
+        "mean_repairs_to_pass": 1.0,
+        "pattern_coverage": [
+          "closet",
+          "key_loop",
+          "l_hub",
+          "lift",
+          "nukage"
+        ],
+        "n_patterns": 5
+      }
+    },
+    "structured": {
+      "per_brief": [
+        {
+          "verified_finishable": true,
+          "repairs_to_pass": 0,
+          "patterns": [
+            "closet",
+            "key_loop",
+            "l_hub",
+            "nukage"
+          ],
+          "headline": 5.0,
+          "trace_rounds": 0
+        },
+        {
+          "verified_finishable": true,
+          "repairs_to_pass": 1,
+          "patterns": [
+            "closet",
+            "key_loop",
+            "l_hub",
+            "lift",
+            "nukage"
+          ],
+          "headline": 5.0,
+          "trace_rounds": 1
+        },
+        {
+          "verified_finishable": true,
+          "repairs_to_pass": 0,
+          "patterns": [
+            "closet",
+            "key_loop",
+            "l_hub",
+            "nukage"
+          ],
+          "headline": 5.0,
+          "trace_rounds": 0
+        },
+        {
+          "verified_finishable": true,
+          "repairs_to_pass": 1,
+          "patterns": [
+            "closet",
+            "key_loop",
+            "l_hub",
+            "lift",
+            "nukage"
+          ],
+          "headline": 5.0,
+          "trace_rounds": 1
+        },
+        {
+          "verified_finishable": true,
+          "repairs_to_pass": 0,
+          "patterns": [
+            "closet",
+            "key_loop",
+            "l_hub",
+            "nukage"
+          ],
+          "headline": 5.0,
+          "trace_rounds": 0
+        },
+        {
+          "verified_finishable": true,
+          "repairs_to_pass": 0,
+          "patterns": [
+            "closet",
+            "key_loop",
+            "l_hub",
+            "nukage"
+          ],
+          "headline": 5.0,
+          "trace_rounds": 0
+        }
+      ],
+      "summary": {
+        "n": 6,
+        "verified_finishable_rate": 1.0,
+        "mean_repairs_to_pass": 0.333,
+        "pattern_coverage": [
+          "closet",
+          "key_loop",
+          "l_hub",
+          "lift",
+          "nukage"
+        ],
+        "n_patterns": 5
+      }
+    }
+  }
+}
