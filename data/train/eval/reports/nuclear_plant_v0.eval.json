@@ -1,0 +1,224 @@
+{
+  "layout_name": "nuclear_plant_v0",
+  "verdict": "pass",
+  "headline": 3.792,
+  "layers": {
+    "playable": 5.0,
+    "trajectory": 5.0,
+    "design": 2.22,
+    "community": 3.128
+  },
+  "weights": {
+    "trajectory": 0.5,
+    "design": 0.3,
+    "community": 0.2
+  },
+  "hull": {
+    "ok": true,
+    "n_issues": 0,
+    "player_radius": 16,
+    "issues": []
+  },
+  "trajectory": {
+    "score": 5.0,
+    "n_ok": 7,
+    "n_checks": 7,
+    "checks": [
+      {
+        "code": "path_reaches_exit",
+        "ok": true,
+        "detail": "start=start_hall goal=exit_bay reached=True"
+      },
+      {
+        "code": "key_before_lock",
+        "ok": true,
+        "detail": "each lock color has a key off the locked door"
+      },
+      {
+        "code": "weapon_before_peak",
+        "ok": true,
+        "detail": "weapon_rooms=['shotgun_nook'] peak=drop_arena"
+      },
+      {
+        "code": "early_combat_cap",
+        "ok": true,
+        "detail": "weak enemies in start room: 1"
+      },
+      {
+        "code": "lift_or_step_ok",
+        "ok": true,
+        "detail": "floor delta >24 uses kind=lift"
+      },
+      {
+        "code": "hub_return",
+        "ok": true,
+        "detail": "locked maps keep a degree\u22653 hub and an off-path key"
+      },
+      {
+        "code": "landmark_clearance",
+        "ok": true,
+        "detail": "solid props off portal midlines"
+      }
+    ],
+    "start": "start_hall",
+    "goal": "exit_bay",
+    "n_reached": 8
+  },
+  "design": {
+    "summary": {
+      "overall": 2.22,
+      "overall_with_gaps": 2.062,
+      "gap_fill_score": 1.0,
+      "heuristic_max": 3.5,
+      "heuristic_max_vision": 2.5,
+      "calibration": "v0.2-strict",
+      "scale": {
+        "min": 0,
+        "max": 5
+      },
+      "categories": {
+        "navigation_and_orientation": {
+          "title": "Navigation and Orientation",
+          "score": 2.667,
+          "n_scored": 3,
+          "n_total": 3,
+          "weight": 1.0
+        },
+        "pacing_and_flow": {
+          "title": "Pacing and Flow",
+          "score": 2.433,
+          "n_scored": 3,
+          "n_total": 3,
+          "weight": 1.0
+        },
+        "mechanic_utilization": {
+          "title": "Mechanic Utilization (Teach, Test, Twist)",
+          "score": 2.15,
+          "n_scored": 2,
+          "n_total": 3,
+          "weight": 1.0
+        },
+        "affordance_and_signifiers": {
+          "title": "Affordance and Signifiers",
+          "score": 1.35,
+          "n_scored": 2,
+          "n_total": 2,
+          "weight": 1.0
+        },
+        "narrative_integration": {
+          "title": "Narrative Integration (Environmental Storytelling)",
+          "score": 2.5,
+          "n_scored": 1,
+          "n_total": 2,
+          "weight": 1.0
+        }
+      },
+      "missing_criteria": [
+        "subversion",
+        "showing_vs_telling"
+      ],
+      "n_scored": 11,
+      "n_criteria": 13
+    },
+    "critical_path_score": {
+      "score": 4.75,
+      "method": "critical_path",
+      "notes": "reaches exit; path length 7; key gating on critical path; moderate branching 2.00; coverage 0.75",
+      "evidence": {
+        "path_length": 7,
+        "coverage": 0.75,
+        "reached_exit": true,
+        "keys": [
+          "red"
+        ]
+      }
+    }
+  },
+  "community": {
+    "status": "ok",
+    "backend": "gold-knn",
+    "overall": 3.128,
+    "pillars": {
+      "navigation": {
+        "score": 3.445,
+        "method": "blend",
+        "notes": "Central plant landmark, bright-to-dark contrast, red-key detour with return, optional maze, nukage walkway as hero space, drop arena then tight exit. Revisiting the hub makes the p"
+      },
+      "pacing": {
+        "score": 3.201,
+        "method": "blend",
+        "notes": "Central plant landmark, bright-to-dark contrast, red-key detour with return, optional maze, nukage walkway as hero space, drop arena then tight exit. Revisiting the hub makes the p"
+      },
+      "mechanics": {
+        "score": 3.186,
+        "method": "blend",
+        "notes": "Central plant landmark, bright-to-dark contrast, red-key detour with return, optional maze, nukage walkway as hero space, drop arena then tight exit. Revisiting the hub makes the p"
+      },
+      "affordances": {
+        "score": 2.532,
+        "method": "blend",
+        "notes": "Central plant landmark, bright-to-dark contrast, red-key detour with return, optional maze, nukage walkway as hero space, drop arena then tight exit. Revisiting the hub makes the p"
+      },
+      "narrative": {
+        "score": 3.275,
+        "method": "blend",
+        "notes": "Central plant landmark, bright-to-dark contrast, red-key detour with return, optional maze, nukage walkway as hero space, drop arena then tight exit. Revisiting the hub makes the p"
+      }
+    },
+    "nearest": [
+      {
+        "id": "classic_nuclear_plant",
+        "title": "Nuclear Plant (E1M2 homage notes)",
+        "source": "classic",
+        "similarity": 0.0714
+      },
+      {
+        "id": "idgames_going_down",
+        "title": "Going Down",
+        "source": "idgames",
+        "similarity": 0.0633
+      },
+      {
+        "id": "idgames_dickie02",
+        "title": "dickie02",
+        "source": "idgames",
+        "similarity": 0.0263
+      }
+    ],
+    "lessons": [
+      "Key detour must return through the hub before the lock.",
+      "Optional wings cannot sit on the only path to the exit.",
+      "A repeating mechanical loop (lift + key) is a landmark.",
+      "Keep maps small if combat density is high.",
+      "Do not open on an unlit maze.",
+      "Limit wall texture families so zones stay readable."
+    ],
+    "layout_summary": {
+      "name": "nuclear_plant_v0",
+      "theme": "phobos_tech_plant",
+      "brief": "E1M2 homage with measurable micro-specs: STARTAN3 bright start (light 255), L-shaped BROWN96 hub (160) with METAL pillar, SUPPORT3 lift down to shotgun nook (-24, light 110), SLADWALL flicker maze (light 64 special 17), STARBR2 key alcove (224), NUKAGE1 walk (96), L-shaped arena (140), COMPSPAN exit (200).",
+      "n_rooms": 8,
+      "n_connections": 7,
+      "locks": [
+        "red"
+      ],
+      "has_hub": true,
+      "has_lift": true,
+      "has_closet": true,
+      "has_l_room": true,
+      "n_monsters": 8,
+      "n_weapons": 1,
+      "n_unique_walls": 8,
+      "light_min": 64,
+      "light_max": 255,
+      "n_pillars": 1,
+      "part_designs": 8
+    },
+    "feature_tags": [
+      "affordances",
+      "mechanics",
+      "navigation"
+    ]
+  },
+  "text": "Eval nuclear_plant_v0: headline 3.792/5  verdict=pass\n  playable=5.0/5  trajectory=5.0/5  design=2.22  community=3.128 (gold-knn)\n\nNearest gold critics:\n  - Nuclear Plant (E1M2 homage notes) (classic) sim=0.0714\n  - Going Down (idgames) sim=0.0633\n  - dickie02 (idgames) sim=0.0263\n\nLessons:\n  - Key detour must return through the hub before the lock.\n  - Optional wings cannot sit on the only path to the exit.\n  - A repeating mechanical loop (lift + key) is a landmark.\n  - Keep maps small if combat density is high.\n  - Do not open on an unlit maze.\n  - Limit wall texture families so zones stay readable.\n\nLevel score: 2.22/5 scored-only  |  2.062/5 with gaps (11/13 criteria; calibration=v0.2-strict)\nHeuristic caps: 3.5 general / 2.5 vision-proxy (4-5 needs annotation/VLM)\n\nHull/walkability gate: PASS (r=16)\n\nCritical path clarity: 4.75/5 - reaches exit; path length 7; key gating on critical path; moderate branching 2.00; coverage 0.75\n\n## Navigation and Orientation: 2.667/5 (3/3)\n## Pacing and Flow: 2.433/5 (3/3)\n## Mechanic Utilization (Teach, Test, Twist): 2.15/5 (2/3)\n## Affordance and Signifiers: 1.35/5 (2/2)\n## Narrative Integration (Environmental Storytelling): 2.5/5 (1/2)\n\nUnscored (count as 1.0 in with-gaps): subversion, showing_vs_telling\n\nPer-criterion:\n- [heuristic] Visual Hierarchy: 2.40 - light span 191; area ratio 9.00; exit marker. Needs screenshots for landmarks/color.\n- [heuristic] Signposting: 2.10 - connected path exists; 6 corridor/door links; enough rooms for route reading; no texture/light signifiers in JSON\n- [heuristic] Breadcrumbs: 3.50 - pickups in 7 rooms; mid-path hits=5 [calibrated: raw 3.60 -> 3.50; cap 3.5; complexity x1.00]\n- [heuristic] Intensity Curve: 1.60 - spawn under fire; 4 quiet room(s)\n- [heuristic] Choke Points and Arenas: 3.50 - 7 choke link(s); 2 combat arena(s); multi-approach arena; 5 cover/prop(s); 1 monster closet(s); elevation contrast [calibrated: raw 3.65 -> 3.50; cap 3.5; complexity x1.00]\n- [heuristic] Symmetry vs. Asymmetry: 2.20 - SP footprint variety 8/8 (weak proxy; not MP balance)\n- [heuristic] Introduction: 2.40 - weapon present; door mechanic; 1 key(s)\n- [heuristic] Escalation: 1.90 - uneven monster load; 3 monster types; short map; limited escalation ladder\n- [unavailable] Subversion: n/a - Twist beats need designer annotation or VLM playtrace; not inferred from v0 JSON.\n- [heuristic] Readability: 0.70 - stock Doom things only (baseline readability); 2 unknown thing type(s); hazard/affordance readability needs vision\n- [heuristic] Consistency: 2.00 - no JSON role contradictions (weak positive only); invisible walls / climbables need playtest\n- [heuristic] Sense of Place: 2.50 - theme=phobos_tech_plant; lighting mood variation; flat variation; 8 part_design(s); floor elevation contrast [calibrated: raw 3.05 -> 2.50; cap 2.5; complexity x1.00]\n- [unavailable] Showing vs. Telling: n/a - Environmental storytelling needs screenshots/VLM or prop annotations."
+}

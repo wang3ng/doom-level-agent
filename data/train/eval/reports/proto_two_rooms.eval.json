@@ -1,0 +1,220 @@
+{
+  "layout_name": "proto_two_rooms",
+  "verdict": "weak",
+  "headline": 2.916,
+  "layers": {
+    "playable": 5.0,
+    "trajectory": 4.286,
+    "design": 1.174,
+    "community": 2.105
+  },
+  "weights": {
+    "trajectory": 0.5,
+    "design": 0.3,
+    "community": 0.2
+  },
+  "hull": {
+    "ok": true,
+    "n_issues": 0,
+    "player_radius": 16,
+    "issues": []
+  },
+  "trajectory": {
+    "score": 4.286,
+    "n_ok": 6,
+    "n_checks": 7,
+    "checks": [
+      {
+        "code": "path_reaches_exit",
+        "ok": false,
+        "detail": "start=start goal=None reached=False"
+      },
+      {
+        "code": "key_before_lock",
+        "ok": true,
+        "detail": "each lock color has a key off the locked door"
+      },
+      {
+        "code": "weapon_before_peak",
+        "ok": true,
+        "detail": "weapon_rooms=['start'] peak=arena"
+      },
+      {
+        "code": "early_combat_cap",
+        "ok": true,
+        "detail": "weak enemies in start room: 0"
+      },
+      {
+        "code": "lift_or_step_ok",
+        "ok": true,
+        "detail": "floor delta >24 uses kind=lift"
+      },
+      {
+        "code": "hub_return",
+        "ok": true,
+        "detail": "locked maps keep a degree\u22653 hub and an off-path key"
+      },
+      {
+        "code": "landmark_clearance",
+        "ok": true,
+        "detail": "solid props off portal midlines"
+      }
+    ],
+    "start": "start",
+    "goal": null,
+    "n_reached": 2
+  },
+  "design": {
+    "summary": {
+      "overall": 1.174,
+      "overall_with_gaps": 1.147,
+      "gap_fill_score": 1.0,
+      "heuristic_max": 3.5,
+      "heuristic_max_vision": 2.5,
+      "calibration": "v0.2-strict",
+      "scale": {
+        "min": 0,
+        "max": 5
+      },
+      "categories": {
+        "navigation_and_orientation": {
+          "title": "Navigation and Orientation",
+          "score": 0.968,
+          "n_scored": 3,
+          "n_total": 3,
+          "weight": 1.0
+        },
+        "pacing_and_flow": {
+          "title": "Pacing and Flow",
+          "score": 1.26,
+          "n_scored": 3,
+          "n_total": 3,
+          "weight": 1.0
+        },
+        "mechanic_utilization": {
+          "title": "Mechanic Utilization (Teach, Test, Twist)",
+          "score": 1.365,
+          "n_scored": 2,
+          "n_total": 3,
+          "weight": 1.0
+        },
+        "affordance_and_signifiers": {
+          "title": "Affordance and Signifiers",
+          "score": 1.225,
+          "n_scored": 2,
+          "n_total": 2,
+          "weight": 1.0
+        },
+        "narrative_integration": {
+          "title": "Narrative Integration (Environmental Storytelling)",
+          "score": 1.05,
+          "n_scored": 1,
+          "n_total": 2,
+          "weight": 1.0
+        }
+      },
+      "missing_criteria": [
+        "subversion",
+        "showing_vs_telling"
+      ],
+      "n_scored": 11,
+      "n_criteria": 13
+    },
+    "critical_path_score": {
+      "score": 1.55,
+      "method": "critical_path",
+      "notes": "no exit reached (exploration path only); short path length 2; line-like branching 1.00; very high coverage 1.00",
+      "evidence": {
+        "path_length": 2,
+        "coverage": 1.0,
+        "reached_exit": false,
+        "keys": []
+      }
+    }
+  },
+  "community": {
+    "status": "ok",
+    "backend": "gold-knn",
+    "overall": 2.105,
+    "pillars": {
+      "navigation": {
+        "score": 1.863,
+        "method": "blend",
+        "notes": "Dark cavern maze at the start, then it improves outdoors. Texture mix (cave/metal/wood/brick) felt blended. Atmosphere was the save; the opening maze was the complaint."
+      },
+      "pacing": {
+        "score": 2.044,
+        "method": "blend",
+        "notes": "Dark cavern maze at the start, then it improves outdoors. Texture mix (cave/metal/wood/brick) felt blended. Atmosphere was the save; the opening maze was the complaint."
+      },
+      "mechanics": {
+        "score": 2.233,
+        "method": "blend",
+        "notes": "Dark cavern maze at the start, then it improves outdoors. Texture mix (cave/metal/wood/brick) felt blended. Atmosphere was the save; the opening maze was the complaint."
+      },
+      "affordances": {
+        "score": 2.081,
+        "method": "blend",
+        "notes": "Dark cavern maze at the start, then it improves outdoors. Texture mix (cave/metal/wood/brick) felt blended. Atmosphere was the save; the opening maze was the complaint."
+      },
+      "narrative": {
+        "score": 2.304,
+        "method": "blend",
+        "notes": "Dark cavern maze at the start, then it improves outdoors. Texture mix (cave/metal/wood/brick) felt blended. Atmosphere was the save; the opening maze was the complaint."
+      }
+    },
+    "nearest": [
+      {
+        "id": "idgames_dickie02",
+        "title": "dickie02",
+        "source": "idgames",
+        "similarity": 0.0294
+      },
+      {
+        "id": "idgames_derceto",
+        "title": "Derceto",
+        "source": "idgames",
+        "similarity": 0.0263
+      },
+      {
+        "id": "idgames_going_down",
+        "title": "Going Down",
+        "source": "idgames",
+        "similarity": 0.025
+      }
+    ],
+    "lessons": [
+      "Do not open on an unlit maze.",
+      "Limit wall texture families so zones stay readable.",
+      "Never instakill through the first door after a key pickup.",
+      "Avoid a chain of identical rectangles even if the brief is atmospheric.",
+      "A repeating mechanical loop (lift + key) is a landmark.",
+      "Keep maps small if combat density is high."
+    ],
+    "layout_summary": {
+      "name": "proto_two_rooms",
+      "theme": "techbase",
+      "brief": "Two connected rooms, light opposition, shotgun pickup.",
+      "n_rooms": 2,
+      "n_connections": 1,
+      "locks": [],
+      "has_hub": false,
+      "has_lift": false,
+      "has_closet": false,
+      "has_l_room": false,
+      "n_monsters": 2,
+      "n_weapons": 1,
+      "n_unique_walls": 0,
+      "light_min": 150,
+      "light_max": 180,
+      "n_pillars": 0,
+      "part_designs": 0
+    },
+    "feature_tags": [
+      "affordances",
+      "mechanics",
+      "navigation"
+    ]
+  },
+  "text": "Eval proto_two_rooms: headline 2.916/5  verdict=weak\n  playable=5.0/5  trajectory=4.286/5  design=1.174  community=2.105 (gold-knn)\n\nTrajectory misses:\n  - path_reaches_exit: start=start goal=None reached=False\n\nNearest gold critics:\n  - dickie02 (idgames) sim=0.0294\n  - Derceto (idgames) sim=0.0263\n  - Going Down (idgames) sim=0.025\n\nLessons:\n  - Do not open on an unlit maze.\n  - Limit wall texture families so zones stay readable.\n  - Never instakill through the first door after a key pickup.\n  - Avoid a chain of identical rectangles even if the brief is atmospheric.\n  - A repeating mechanical loop (lift + key) is a landmark.\n  - Keep maps small if combat density is high.\n\nLevel score: 1.174/5 scored-only  |  1.147/5 with gaps (11/13 criteria; calibration=v0.2-strict)\nHeuristic caps: 3.5 general / 2.5 vision-proxy (4-5 needs annotation/VLM)\n\nHull/walkability gate: PASS (r=16)\n\nCritical path clarity: 1.55/5 - no exit reached (exploration path only); short path length 2; line-like branching 1.00; very high coverage 1.00\n\n## Navigation and Orientation: 0.968/5 (3/3)\n## Pacing and Flow: 1.26/5 (3/3)\n## Mechanic Utilization (Teach, Test, Twist): 1.365/5 (2/3)\n## Affordance and Signifiers: 1.225/5 (2/2)\n## Narrative Integration (Environmental Storytelling): 1.05/5 (1/2)\n\nUnscored (count as 1.0 in with-gaps): subversion, showing_vs_telling\n\nPer-criterion:\n- [heuristic] Visual Hierarchy: 0.81 - modest light span 30; no explicit objective landmark in JSON. Needs screenshots for landmarks/color. [calibrated: raw 1.15 -> 0.80; cap 2.5; complexity x0.70]\n- [heuristic] Signposting: 1.23 - connected path exists; 1 corridor/door links; only 2 rooms; route cues are thin; no texture/light signifiers in JSON [calibrated: raw 1.75 -> 1.22; cap 2.5; complexity x0.70]\n- [heuristic] Breadcrumbs: 0.88 - pickups clustered only in start [calibrated: raw 1.25 -> 0.87; cap 3.5; complexity x0.70]\n- [heuristic] Intensity Curve: 1.61 - safe start; later threat peak; 1 quiet room(s); curve is too short to read as a designed arc [calibrated: raw 2.30 -> 1.61; cap 3.5; complexity x0.70]\n- [heuristic] Choke Points and Arenas: 0.84 - 1 choke link(s); no flanking routes detected; no cover/closet micro-geometry [calibrated: raw 1.20 -> 0.84; cap 3.5; complexity x0.70]\n- [heuristic] Symmetry vs. Asymmetry: 1.33 - SP footprint variety 2/2 (weak proxy; not MP balance) [calibrated: raw 1.90 -> 1.33; cap 3.5; complexity x0.70]\n- [heuristic] Introduction: 1.40 - weapon present; no door/hazard teach beat beyond combat; safe start [calibrated: raw 2.00 -> 1.40; cap 3.5; complexity x0.70]\n- [heuristic] Escalation: 1.33 - uneven monster load; 2 monster types; short map; limited escalation ladder [calibrated: raw 1.90 -> 1.33; cap 3.5; complexity x0.70]\n- [unavailable] Subversion: n/a - Twist beats need designer annotation or VLM playtrace; not inferred from v0 JSON.\n- [heuristic] Readability: 1.05 - stock Doom things only (baseline readability); hazard/affordance readability needs vision [calibrated: raw 1.50 -> 1.05; cap 2.5; complexity x0.70]\n- [heuristic] Consistency: 1.40 - no JSON role contradictions (weak positive only); invisible walls / climbables need playtest [calibrated: raw 2.00 -> 1.40; cap 2.5; complexity x0.70]\n- [heuristic] Sense of Place: 1.05 - theme=techbase; lived-in detail not present in v0 geometry [calibrated: raw 1.50 -> 1.05; cap 2.5; complexity x0.70]\n- [unavailable] Showing vs. Telling: n/a - Environmental storytelling needs screenshots/VLM or prop annotations."
+}

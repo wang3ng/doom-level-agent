@@ -1,0 +1,135 @@
+{
+  "n": 10,
+  "maps": [
+    {
+      "wad": "brine_pump_station",
+      "kind": "udmf",
+      "headline": 2.996,
+      "verdict": "weak",
+      "taste": {
+        "fun": 2.992,
+        "intrigue": 3.006,
+        "story": 2.914,
+        "design": 3.062,
+        "art": 2.987
+      }
+    },
+    {
+      "wad": "nuclear_plant_v0",
+      "kind": "udmf",
+      "headline": 3.172,
+      "verdict": "weak",
+      "taste": {
+        "fun": 3.103,
+        "intrigue": 3.109,
+        "story": 3.223,
+        "design": 3.175,
+        "art": 3.279
+      }
+    },
+    {
+      "wad": "proto_techbase_v1",
+      "kind": "udmf",
+      "headline": 2.336,
+      "verdict": "fail",
+      "taste": {
+        "fun": 2.455,
+        "intrigue": 2.27,
+        "story": 2.559,
+        "design": 2.049,
+        "art": 2.372
+      }
+    },
+    {
+      "wad": "proto_two_rooms",
+      "kind": "udmf",
+      "headline": 2.402,
+      "verdict": "weak",
+      "taste": {
+        "fun": 2.431,
+        "intrigue": 2.314,
+        "story": 2.558,
+        "design": 2.347,
+        "art": 2.393
+      }
+    },
+    {
+      "wad": "Project1",
+      "kind": "classic",
+      "headline": 4.476,
+      "verdict": "pass",
+      "taste": {
+        "fun": 4.538,
+        "intrigue": 4.585,
+        "story": 4.2,
+        "design": 4.67,
+        "art": 4.3
+      }
+    },
+    {
+      "wad": "William",
+      "kind": "classic",
+      "headline": 4.481,
+      "verdict": "pass",
+      "taste": {
+        "fun": 4.503,
+        "intrigue": 4.623,
+        "story": 4.245,
+        "design": 4.65,
+        "art": 4.32
+      }
+    },
+    {
+      "wad": "dickie02",
+      "kind": "classic",
+      "headline": 3.513,
+      "verdict": "pass",
+      "taste": {
+        "fun": 3.623,
+        "intrigue": 3.618,
+        "story": 3.77,
+        "design": 3.315,
+        "art": 3.278
+      }
+    },
+    {
+      "wad": "hero",
+      "kind": "classic",
+      "headline": 4.465,
+      "verdict": "pass",
+      "taste": {
+        "fun": 4.51,
+        "intrigue": 4.585,
+        "story": 4.2,
+        "design": 4.65,
+        "art": 4.3
+      }
+    },
+    {
+      "wad": "simple",
+      "kind": "classic",
+      "headline": 4.465,
+      "verdict": "pass",
+      "taste": {
+        "fun": 4.503,
+        "intrigue": 4.598,
+        "story": 4.2,
+        "design": 4.65,
+        "art": 4.3
+      }
+    },
+    {
+      "wad": "trouble",
+      "kind": "classic",
+      "headline": 3.092,
+      "verdict": "weak",
+      "taste": {
+        "fun": 2.55,
+        "intrigue": 3.405,
+        "story": 3.494,
+        "design": 3.108,
+        "art": 3.141
+      }
+    }
+  ]
+}

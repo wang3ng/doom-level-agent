@@ -1,0 +1,22 @@
+[
+  "A key plus an exit is not a level \u2014 add a second wing off the hub.",
+  "Place a combat peak after the first weapon, then a rest before the exit.",
+  "Give each zone a wall family and one landmark texture so the player knows where they are.",
+  "One locked door and a reachable exit must sit on a walkable path.",
+  "If the map is larger than a hub, hint one optional wing that is not required.",
+  "Contrast a bright landmark against darker service space.",
+  "Break the orthogonal box: punch real two-sided openings, not a rectangle of one-sided walls.",
+  "Full finished maps need size, a monster peak, texture variety, and a real path \u2014 not just a keycard.",
+  "Avoid: some errors found in jdoom, and not enough weapon.",
+  "Note: Labyrinthine non-linear maps, not a key-path hallway.",
+  "Note: Intertwining paths and secrets; encounters change based on which entrance you use.",
+  "Keep: Visceral vertical maze: shifting geometry, scarce ammo, secrets as rewards.",
+  "Keep: Tight SIGIL-like combat, the level itself is the enemy.",
+  "Keep: Strong atmosphere and sense of place from layout, lighting, and complexity.",
+  "Avoid: Starts annoying then opens into several paths.",
+  "Place a combat peak of 8\u201312 after the first weapon, then a rest.",
+  "Split the map into two texture families so wings read as different places.",
+  "Double the mid-map fight and give the shotgun before it.",
+  "Give each zone a wall family and one landmark texture.",
+  "Hint one optional wing that is not required to finish."
+]

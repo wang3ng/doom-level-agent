@@ -42,7 +42,8 @@ Produce one report per map (`data/scores/<name>.metrics.json`):
 | `playable` | hull gate, zero issues | 0 or 5 |
 | `trajectory` | pass rate over the checks below | 0–5 |
 | `design` | existing five-pillar rubric (heuristic caps kept) | 0–5 |
-| `headline` | 0 if not playable, else 0.65·trajectory + 0.35·design | 0–5 |
+| `community` | gold Cacoward/Wadazine kNN (optional Ollama) | 0–5 |
+| `headline` | 0 if not playable, else 0.50·trajectory + 0.30·design + 0.20·community | 0–5 |
 
 Trajectory checks (from layout JSON, cheap):
 
@@ -136,6 +137,15 @@ R6 keeps one passing layout per pattern. This section is the fuller archive, aft
 - Remix classic corpus parts (Guzdial & Riedl conceptual blending) as few-shot references.
 - Report diversity of the passing set, not of all samples.
 
+## 7. Training data
+
+Two corpora, same JSONL (`data/train/sft.jsonl`):
+
+- **Content building:** every hull-gated layout is a brief→JSON target, plus pillar-off-axis repair and classic-homage pairs. This is the Stage 2 contract.
+- **Community comments:** idgames file metadata + player reviews mapped onto the five-pillar critic. Lessons sidecar feeds Stage 2. Live scrape is 1 req/s and does not download WADs; Cloudflare-blocked VMs use fixtures.
+
+The graph student on this PC is Qwen3-0.6B LoRA. A separate QLoRA on a 3B coder is the william plan in this section. Until that adapter exists, the pack still helps as few-shot and lessons.
+
 ---
 
 ## Evaluation plan
@@ -151,7 +161,7 @@ R6 keeps one passing layout per pattern. This section is the fuller archive, aft
 | Date | Target |
 | --- | --- |
 | Oct 19 (mid) | IR schema + validator; gate as hard build step with regression tests; layered metrics on 10+ maps; failure gallery labeled by check; brief → IR → verified WAD demo |
-| Nov | Critical-path block in schema; key-aware BFS; repair loop v1; brief set frozen |
+| Nov | Critical-path block in schema; key-aware BFS; repair loop v1; brief set frozen; SFT pack |
 | Dec 9 (poster) | Show R1–R4 on fixtures, plus one live trace if william is up. RQ2 numbers wait on R6. |
 | Dec 15 (report) | R6 on the frozen brief list. Release compiler, gate, metrics, and the repair trace format. |
 

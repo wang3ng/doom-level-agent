@@ -1,0 +1,30 @@
+{
+  "gold_n": 8,
+  "gold_sources": [
+    "cacowards",
+    "classic",
+    "idgames",
+    "wadazine"
+  ],
+  "cacoward_winners_catalogued": 24,
+  "idgames_fixture_files": 4,
+  "idgames_fixture_reviews": 12,
+  "holdout": true,
+  "note": "Gold cards are eval-only. idgames short comments stay in SFT.",
+  "gold_ids": [
+    "cacoward_2024_osterity",
+    "cacoward_2015_valiant",
+    "idgames_going_down",
+    "classic_nuclear_plant",
+    "idgames_derceto",
+    "idgames_trouble_on_titan",
+    "idgames_dickie02",
+    "wadazine_master_loop"
+  ],
+  "idgames_titles": [
+    "Derceto",
+    "dickie02.WAD, issue 2.",
+    "Going Down",
+    "Trouble on Titan"
+  ]
+}

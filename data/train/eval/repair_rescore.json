@@ -1,0 +1,23 @@
+{
+  "pass_line": 3.5,
+  "maps": [
+    {
+      "name": "proto_techbase_v1",
+      "before": 2.336,
+      "after": 2.932,
+      "before_verdict": "fail",
+      "after_verdict": "weak",
+      "under_pass": true,
+      "rose": true
+    },
+    {
+      "name": "brine_pump_station",
+      "before": 2.996,
+      "after": 3.092,
+      "before_verdict": "weak",
+      "after_verdict": "weak",
+      "under_pass": true,
+      "rose": true
+    }
+  ]
+}

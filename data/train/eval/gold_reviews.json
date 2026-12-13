@@ -1,0 +1,182 @@
+{
+  "holdout": true,
+  "note": "Gold critic cards for EVAL only — do not mix into SFT. Excerpts are short paraphrases of public Cacoward/Wadazine/idgames commentary, labeled onto the five design pillars.",
+  "reviews": [
+    {
+      "id": "cacoward_2024_osterity",
+      "source": "cacowards",
+      "year": 2024,
+      "title": "Osterity",
+      "author": "Big Ol' Billy",
+      "url": "https://www.doomworld.com/cacowards/2024/best1/",
+      "split": "gold",
+      "tags": ["non-linear", "labyrinth", "theming", "hub", "exploration", "landmark", "vanilla-spirit"],
+      "excerpt": "Non-linear dungeon-crawl layouts; combat is attritional rather than set-piece spam. Strong landmark theming (Phobos–Deimos–Hell progression) so the player always knows which 'world' they are in. Weird is the point, but the map still reads as Doom.",
+      "pillars": {
+        "navigation": {"score": 4.5, "notes": "Labyrinthine but themed; not a key-path hallway chain."},
+        "pacing": {"score": 4.0, "notes": "Oppressive exploration with sparse climatic fights."},
+        "mechanics": {"score": 4.5, "notes": "Novel monsters that break default Doom expectations."},
+        "affordances": {"score": 4.5, "notes": "Texture/world banding teaches the episode beat."},
+        "narrative": {"score": 5.0, "notes": "Visual storytelling retells Doom's tonal arc."}
+      },
+      "lessons": [
+        "Prefer a readable landmark per zone over a straight key hallway.",
+        "Non-linear rooms still need a distinct visual identity."
+      ]
+    },
+    {
+      "id": "cacoward_2015_valiant",
+      "source": "cacowards",
+      "year": 2015,
+      "title": "Valiant",
+      "author": "Paul skillsaw DeBruyne",
+      "url": "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/valiant",
+      "split": "gold",
+      "tags": ["pistol-start", "episodes", "combat", "weapon", "setpiece", "hub"],
+      "excerpt": "Pistol-start maps in themed episodes. Combat is the star: each map teaches a weapon or encounter pattern, then tests it. Visual identity stays consistent inside an episode so the player never wonders which 'chapter' they are in.",
+      "pillars": {
+        "navigation": {"score": 4.0, "notes": "Episode landmarks; maps stay compact and readable."},
+        "pacing": {"score": 5.0, "notes": "Teach then peak; pistol-start forces a fair curve."},
+        "mechanics": {"score": 5.0, "notes": "Weapon/encounter teaching is explicit."},
+        "affordances": {"score": 4.0, "notes": "Episode texture families stay consistent."},
+        "narrative": {"score": 4.0, "notes": "Five themed episodes, not a texture grab-bag."}
+      },
+      "lessons": [
+        "Give the shotgun before the first real fight.",
+        "Keep one visual family per episode or hub wing."
+      ]
+    },
+    {
+      "id": "idgames_going_down",
+      "source": "idgames",
+      "year": 2014,
+      "title": "Going Down",
+      "author": "mouldy",
+      "url": "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/gd",
+      "split": "gold",
+      "tags": ["lift", "key", "hub", "small-maps", "hard", "floor"],
+      "excerpt": "Each map is a floor; each floor has a lift; each lift needs a key. Small, hard, high body-count. The loop is taught once and then repeated with escalating chaos.",
+      "pillars": {
+        "navigation": {"score": 4.5, "notes": "One rule (go down) plus a lift landmark."},
+        "pacing": {"score": 4.0, "notes": "Short maps, high intensity, chaotic-evil."},
+        "mechanics": {"score": 5.0, "notes": "Key-gated lift is the teach/test loop."},
+        "affordances": {"score": 4.0, "notes": "Lift + key colors stay consistent."},
+        "narrative": {"score": 4.0, "notes": "UAC HQ descent is the whole story."}
+      },
+      "lessons": [
+        "A repeating mechanical loop (lift + key) is a landmark.",
+        "Keep maps small if combat density is high."
+      ]
+    },
+    {
+      "id": "classic_nuclear_plant",
+      "source": "classic",
+      "year": 1993,
+      "title": "Nuclear Plant (E1M2 homage notes)",
+      "author": "John Romero / corpus",
+      "url": "https://doomwiki.org/wiki/E1M2:_Nuclear_Plant_(Doom)",
+      "split": "gold",
+      "tags": ["hub", "key-return", "nukage", "optional-maze", "landmark", "lift"],
+      "excerpt": "Central plant landmark, bright-to-dark contrast, red-key detour with return, optional maze, nukage walkway as hero space, drop arena then tight exit. Revisiting the hub makes the plant feel like a place.",
+      "pillars": {
+        "navigation": {"score": 5.0, "notes": "Hub you recognize later; optional maze is skippable."},
+        "pacing": {"score": 4.5, "notes": "Teach, pressure, hero walk, peak, coda."},
+        "mechanics": {"score": 4.5, "notes": "Key return; lift shotgun nook; optional wing."},
+        "affordances": {"score": 4.5, "notes": "Light hierarchy and named texture families."},
+        "narrative": {"score": 4.5, "notes": "Industrial plant you inhabit, not a corridor chain."}
+      },
+      "lessons": [
+        "Key detour must return through the hub before the lock.",
+        "Optional wings cannot sit on the only path to the exit."
+      ]
+    },
+    {
+      "id": "idgames_derceto",
+      "source": "idgames",
+      "year": 2014,
+      "title": "Derceto",
+      "author": "Mike MacDee",
+      "url": "https://www.doomworld.com/idgames/levels/doom2/Ports/d-f/derceto",
+      "split": "gold",
+      "tags": ["cramped", "rectangular", "popup", "key", "trap", "buggy"],
+      "excerpt": "Players called the layout rectangular and cramped. Monster popups/teleports got boring. After the yellow key, the nearest unopened door instakilled. Detail was praised; fairness was not.",
+      "pillars": {
+        "navigation": {"score": 2.0, "notes": "Boxy rooms; players reported no-exit confusion."},
+        "pacing": {"score": 1.5, "notes": "Popup combat and instant-death after a key."},
+        "mechanics": {"score": 2.0, "notes": "Key does not teach a fair next space."},
+        "affordances": {"score": 3.0, "notes": "Decoration good; doors did not read as lethal."},
+        "narrative": {"score": 3.5, "notes": "Mansion brief is strong; layout does not deliver it."}
+      },
+      "lessons": [
+        "Never instakill through the first door after a key pickup.",
+        "Avoid a chain of identical rectangles even if the brief is atmospheric."
+      ]
+    },
+    {
+      "id": "idgames_trouble_on_titan",
+      "source": "idgames",
+      "year": 1996,
+      "title": "Trouble on Titan",
+      "author": "Jim Flynn",
+      "url": "https://www.doomworld.com/idgames/levels/doom2/s-u/trouble",
+      "split": "gold",
+      "tags": ["puzzle", "switch", "height", "complex", "ugly", "lost"],
+      "excerpt": "Complex height variation and switch puzzles. Several players called the opening a fatiguing slog with not enough weapons. Complexity without a readable landmark reads as lost, not deep.",
+      "pillars": {
+        "navigation": {"score": 2.0, "notes": "Puzzle density without a hub landmark."},
+        "pacing": {"score": 2.0, "notes": "Mentally fatiguing; ammo/weapon starvation."},
+        "mechanics": {"score": 3.0, "notes": "Switch puzzles exist but are not taught gently."},
+        "affordances": {"score": 2.0, "notes": "Called ugly; height changes lack a visual language."},
+        "narrative": {"score": 3.0, "notes": "Titan brief is fine; spaces do not sell it."}
+      },
+      "lessons": [
+        "Give a weapon before a long puzzle wing.",
+        "Height variation needs a landmark, not only switches."
+      ]
+    },
+    {
+      "id": "idgames_dickie02",
+      "source": "idgames",
+      "year": 1998,
+      "title": "dickie02",
+      "author": "Richard Wiles",
+      "url": "https://www.doomworld.com/idgames/levels/doom2/d-f/dickie02",
+      "split": "gold",
+      "tags": ["maze", "dark", "texture-mix", "balcony", "atmosphere", "blue-key"],
+      "excerpt": "Dark cavern maze at the start, then it improves outdoors. Texture mix (cave/metal/wood/brick) felt blended. Atmosphere was the save; the opening maze was the complaint.",
+      "pillars": {
+        "navigation": {"score": 2.5, "notes": "Dark maze start hides the route."},
+        "pacing": {"score": 3.5, "notes": "Improves; health/ammo balance later is fair."},
+        "mechanics": {"score": 3.0, "notes": "Blue door as a border; balcony chaingunners."},
+        "affordances": {"score": 2.5, "notes": "Too many texture families in one map."},
+        "narrative": {"score": 4.0, "notes": "Old-school atmosphere is the strength."}
+      },
+      "lessons": [
+        "Do not open on an unlit maze.",
+        "Limit wall texture families so zones stay readable."
+      ]
+    },
+    {
+      "id": "wadazine_master_loop",
+      "source": "wadazine",
+      "year": 2021,
+      "title": "Wadazine Master Recommendation pattern",
+      "author": "Wadazine staff (paraphrase)",
+      "url": "https://wadazine.com/about/",
+      "split": "gold",
+      "tags": ["compact", "identity", "combat", "readable", "one-idea"],
+      "excerpt": "Monthly picks reward a single strong idea executed cleanly: a readable identity, a fair combat curve, and a map that can be finished without a walkthrough. Bigger is not better.",
+      "pillars": {
+        "navigation": {"score": 4.0, "notes": "Finishable without a guide."},
+        "pacing": {"score": 4.0, "notes": "One idea, human time budget."},
+        "mechanics": {"score": 4.0, "notes": "The gimmick is taught, then tested."},
+        "affordances": {"score": 4.0, "notes": "Visual identity is immediate."},
+        "narrative": {"score": 3.5, "notes": "Theme is in the spaces, not only the title."}
+      },
+      "lessons": [
+        "One clear idea per short map beats three vague ones.",
+        "A player should finish without a walkthrough."
+      ]
+    }
+  ]
+}

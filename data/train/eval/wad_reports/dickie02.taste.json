@@ -1,0 +1,169 @@
+{
+  "wad": "/workspace/data/corpus/wads/public/dickie02.wad",
+  "map": "MAP02",
+  "kind": "classic",
+  "verdict": "pass",
+  "headline": 3.513,
+  "completeness": {
+    "score": 1.0,
+    "label": "full",
+    "checks": {
+      "size": 1.0,
+      "population": 1.0,
+      "combat": 1.0,
+      "art": 1.0,
+      "path": 1.0,
+      "shape": 1.0,
+      "finishable": 1.0,
+      "progression": 1.0
+    },
+    "finishable": true,
+    "progression": 1.0
+  },
+  "feedback": [
+    {
+      "axis": "intrigue",
+      "severity": "moderate",
+      "evidence": "324 sectors, 0 secrets, 3 keys",
+      "fix": "Hint one optional wing that is not required to finish."
+    },
+    {
+      "axis": "design",
+      "severity": "polish",
+      "evidence": "completeness 1.0 (full): 324 sectors, 160 monsters",
+      "fix": "This already reads as a full level; only polish pacing and landmarks."
+    }
+  ],
+  "taste": {
+    "fun": {
+      "score": 3.623,
+      "notes": "Poor start with a dark cavern maze. Improves outdoors. Nice balance of health, ammo, and monsters, but too many chaingunner balconies.",
+      "method": "heuristic+title-comments+knn"
+    },
+    "intrigue": {
+      "score": 3.618,
+      "notes": "Blue door as a border; balcony chaingunners.",
+      "method": "heuristic+title-comments+knn"
+    },
+    "story": {
+      "score": 3.77,
+      "notes": "Special kind of atmosphere. Old-school 1995 feel without the usual shortcomings of those maps.",
+      "method": "heuristic+title-comments+knn"
+    },
+    "design": {
+      "score": 3.315,
+      "notes": "Poor start with a dark cavern maze. Improves outdoors. Nice balance of health, ammo, and monsters, but too many chaingunner balconies.",
+      "method": "heuristic+title-comments+knn"
+    },
+    "art": {
+      "score": 3.278,
+      "notes": "Two areas linked by a blue door. Texture mix of cave, metal, wood, redbrick feels blended. Early SSG grab is annoyingly tricky with barons on a narrow ledge.",
+      "method": "heuristic+title-comments+knn"
+    }
+  },
+  "weights": {
+    "fun": 0.25,
+    "intrigue": 0.2,
+    "story": 0.15,
+    "design": 0.2,
+    "art": 0.2
+  },
+  "backend": "comments+wad",
+  "ollama_model": null,
+  "features": {
+    "title": "dickie02",
+    "n_sectors": 324,
+    "n_linedefs": 1615,
+    "n_things": 517,
+    "n_monsters": 160,
+    "n_weapons": 5,
+    "n_keys": 3,
+    "n_secrets": 0,
+    "n_unique_walls": 31,
+    "n_unique_flats": 17,
+    "light_span": 175.0,
+    "height_span": 408.0,
+    "player_starts": 1,
+    "reached_exit": 0.0,
+    "path_length": 16,
+    "tags": [
+      "key",
+      "lock",
+      "exit",
+      "complex",
+      "theming",
+      "light-hierarchy",
+      "combat",
+      "slaughter",
+      "weapon",
+      "height",
+      "hub",
+      "full",
+      "complete"
+    ]
+  },
+  "nearest_comments": [
+    {
+      "id": "idgames_dickie02",
+      "title": "dickie02",
+      "source": "idgames",
+      "similarity": 0.75,
+      "excerpt": "Dark cavern maze at the start, then it improves outdoors. Texture mix (cave/metal/wood/brick) felt blended. Atmosphere was the save; the opening maze was the complaint."
+    },
+    {
+      "id": "idgames:dickie02.zip:0",
+      "title": "dickie02.WAD, issue 2.",
+      "source": "idgames",
+      "similarity": 0.675,
+      "excerpt": "Two areas linked by a blue door. Texture mix of cave, metal, wood, redbrick feels blended. Early SSG grab is annoyingly tricky with barons on a narrow ledge."
+    },
+    {
+      "id": "idgames:dickie02.zip:1",
+      "title": "dickie02.WAD, issue 2.",
+      "source": "idgames",
+      "similarity": 0.675,
+      "excerpt": "Poor start with a dark cavern maze. Improves outdoors. Nice balance of health, ammo, and monsters, but too many chaingunner balconies."
+    },
+    {
+      "id": "idgames:dickie02.zip:2",
+      "title": "dickie02.WAD, issue 2.",
+      "source": "idgames",
+      "similarity": 0.675,
+      "excerpt": "Special kind of atmosphere. Old-school 1995 feel without the usual shortcomings of those maps."
+    }
+  ],
+  "lessons": [
+    "Hint one optional wing that is not required to finish.",
+    "This already reads as a full level; only polish pacing and landmarks."
+  ],
+  "wad_knn": {
+    "fun": {
+      "score": 3.608,
+      "notes": "near dickie02",
+      "method": "wad-knn"
+    },
+    "intrigue": {
+      "score": 4.5,
+      "notes": "near dickie02",
+      "method": "wad-knn"
+    },
+    "story": {
+      "score": 3.633,
+      "notes": "near dickie02",
+      "method": "wad-knn"
+    },
+    "design": {
+      "score": 3.567,
+      "notes": "near dickie02",
+      "method": "wad-knn"
+    },
+    "art": {
+      "score": 3.433,
+      "notes": "near dickie02",
+      "method": "wad-knn"
+    }
+  },
+  "qwen": null,
+  "ollama_error": null,
+  "text": "WAD taste MAP02: headline 3.513/5  verdict=pass  (comments+wad)\n  fun=3.623  intrigue=3.618  story=3.77  design=3.315  art=3.278\n\n  geometry: 324 sectors, 160 monsters, 3 keys, 31 wall textures, kind=classic\n  completeness: 1.0 (full)  full maps score high; straightforward stubs stay low\n\nFeedback (this map's geometry, not analog paste):\n  - [intrigue/moderate] 324 sectors, 0 secrets, 3 keys\n      fix: Hint one optional wing that is not required to finish.\n  - [design/polish] completeness 1.0 (full): 324 sectors, 160 monsters\n      fix: This already reads as a full level; only polish pacing and landmarks.\n\nRelated community takes (style only):\n  - dickie02 (idgames) sim=0.75\n    Dark cavern maze at the start, then it improves outdoors. Texture mix (cave/metal/wood/brick) felt blended. Atmosphere was the save; the opening maze was the complaint.\n  - dickie02.WAD, issue 2. (idgames) sim=0.675\n    Two areas linked by a blue door. Texture mix of cave, metal, wood, redbrick feels blended. Early SSG grab is annoyingly tricky with barons on a narrow ledge.\n  - dickie02.WAD, issue 2. (idgames) sim=0.675\n    Poor start with a dark cavern maze. Improves outdoors. Nice balance of health, ammo, and monsters, but too many chaingunner balconies.\n  - dickie02.WAD, issue 2. (idgames) sim=0.675\n    Special kind of atmosphere. Old-school 1995 feel without the usual shortcomings of those maps.\n\nLessons:\n  - Hint one optional wing that is not required to finish.\n  - This already reads as a full level; only polish pacing and landmarks.\n"
+}

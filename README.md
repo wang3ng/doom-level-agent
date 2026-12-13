@@ -98,6 +98,7 @@ doom-level-agent/
 │   ├── evals/                ← fair-play sheet and repair-arm reports
 │   ├── maps/                 ← generated .wad / .txt (often gitignored)
 │   ├── scores/               ← rubric JSON reports (gitignored)
+│   ├── train/                ← SFT JSONL (verified layouts + idgames comments)
 │   └── screenshots/
 ├── assets/free/              ← free textures / WADs only (no commercial IWADs)
 ├── patches/                  ← playtest writer / hull notes
@@ -118,6 +119,14 @@ doom-level-agent/
 │   ├── compare_repair_arms.py← R6 none/freeform/structured compare
 │   ├── capture_level.py      ← GZDoom/UZDoom screenshots
 │   ├── ingest_fair_play.py   ← fair-play CSV ↔ metrics
+│   ├── scrape_idgames.py     ← idgames metadata + reviews (fixtures / live)
+│   ├── build_sft_pack.py     ← verified + community → data/train/sft.jsonl
+│   ├── harvest_reviews.py    ← gold critic index (Cacoward catalog + idgames)
+│   ├── train_wad_critic.py   ← comments + WAD geometry → taste kNN / SFT
+│   ├── fetch_public_wads.py  ← compact public PWADs (binaries, no TEXTFILEs)
+│   ├── eval_level.py         ← layered eval model for generated layouts
+│   ├── eval_wad.py           ← fun / intrigue / story / design / art for any .wad
+│   ├── eval_judge.py         ← pairwise + holdout + gold Spearman gates
 │   └── remote/               ← william WebUI / kohya / train_lora
 ├── web/                      ← interactive showcase (Netlify publish); see web/README.md
 │   ├── index.html
@@ -134,7 +143,9 @@ doom-level-agent/
 │   ├── test_hull_gate.py
 │   ├── test_layers.py
 │   ├── test_scorer.py
-│   └── test_synthesize.py
+│   ├── test_synthesize.py
+│   ├── test_train_sft.py
+│   └── test_eval_model.py
 └── docs/
     ├── plan_directions.md    ← plan: IR, gate, metrics, repair loop, diversity
     └── fair_play_protocol.md ← human finishability sheet
@@ -163,12 +174,16 @@ doom-level-agent/
 | Repair loop | **prototype** | R1–R5: hull/trajectory/design faults → local or thick `revise_layout` → accept/reject traces. R6: `scripts/compare_repair_arms.py` (`--fake` / `--ollama`). Pattern archive under `data/archive/`. |
 | Qwen train loop | **prototype** | Student emits a room graph. `train.graph` packs it and moves a lock on the key room onto the hub. Critic trains on the graph; generator trains on hull passes. `train_watch.py` resumes a failed phase. `generate_level.py` reports hull-playable and verified-finishable. `demo_level.py` builds a PWAD and opens UZDoom. |
 | Showcase site | **done** | `web/` UI + typed prompts. Generate grades each sample, repairs, resamples until playable, then plays in GZDoom WASM. `serve_showcase.py` / `fetch_web_player.py`. |
+| Training pack | **v0** | Verified layout SFT + idgames comment critic; `data/train/` (LoRA weights under `data/train/graph/` stay ignored). |
+| Eval critic (gold) | **v0** | Cacoward/Wadazine/idgames holdout cards; gold-kNN (+ optional Ollama) |
+| WAD taste critic | **v0.3** | Public contrastive PWADs + unseen holdout; Qwen notes-only; repair SFT from `feedback[]`; Stage 2 consumes per-map critic reports |
 | Mid report + talk | **in progress** | Due Oct 19 (`mid-presentation.md`) |
 | Human eval protocol | **wired** | `docs/fair_play_protocol.md` + `data/evals/fair_play_sheet.csv` + `scripts/ingest_fair_play.py`. |
 | GitHub remote | **this repo** | |
 
 **Changelog (newest first)**
 
+- *Merge training pack:* idgames SFT, the WAD taste critic, and the public contrastive PWADs land beside the graph LoRA loop. LoRA weights under `data/train/graph/` stay ignored.
 - *Demo launch:* `web/README.md` is the clone-to-Launch path. `web/serve.py` serves that directory with the WASM isolation headers; `serve_showcase.py` sends the same headers for Generate & play.
 - *Showcase WADs:* `web/maps/*.wad` and `data/maps/demo.wad` are tracked so the in-browser demo and the local playable demo are in the repo. Freedoom stays out; `Doom2.wad` stays ignored.
 - *Close remaining gaps:* `critical_path` IR + validator; switch/secret writer; R5 design-band repair; pattern archive; ≥30 frozen briefs; `compare_repair_arms.py`; fair-play protocol/CSV/ingest; `capture_level` + Ollama VLM; william `train_lora.sh` + `WEBUI_LORA` Stage 1 injection.
@@ -188,6 +203,14 @@ doom-level-agent/
 - *Designer-gap grader:* key-aware spawn→exit walk (`WALK_KEY_PATH`); early-combat ignores optional and secret wings; portal-axis clearance is 32u so peek cover passes; headline design score is the 0–2 band mean of the six non-vision criteria. Switches, secrets, rendered critique, and the repair driver remain planned.
 - *Repair loop plan:* `docs/plan_directions.md` §4 sequences R1 fault list, R2 local fixes (`use_lift`, `shift_prop_off_portal`), R3 `revise_layout`, R4 accept/reject driver, R5 design bands, R6 pattern archive and the three-arm comparison. One fault per round; a round is kept only when that fault clears and the hull still passes.
 - *Layered metrics:* `src/critic/layers.py` scores playable (hull gate), trajectory (7 JSON checks: exit, key before lock, weapon before peak, early-combat cap, lift-or-step, hub return, 64u landmark clearance), design (rubric, kept separate from the hull collapse), and headline `0.65·trajectory + 0.35·design` (0 if unplayable). `scripts/score_level.py` and `run_pipeline.py --score` write `data/scores/<name>.metrics.json`. Failures carry a code, room, and fix class.
+- *Judge v0.3.1:* a full map that misses pass (Trouble) cites the title-matched comment instead of “only polish.” `simple` is an unseen full-map stability check, not a ranking win. Repaired proto and brine rebuild and stay under 3.5.
+- *Judge v0.3:* public idgames PWADs (`simple` holdout, `trouble`/`dickie02`/`hero` train); `proto_two_rooms` is an unseen stub; Qwen may only rewrite notes and extra `feedback[]` — headline stays comments+geometry; weak reports become repair SFT; Stage 2 `--previous-layout` injects that map's `feedback[]`. Do not raise brine/proto to pass.
+- *Judge v0.2:* geometry-grounded `feedback[]` (axis / evidence / fix) instead of analog lesson paste; empty-parse praise is no longer `fail`; Project1 vs William get distinct labels; four synthetic hollow clones expand the kNN; `scripts/eval_judge.py` gates pairwise ranking and gold Spearman. Gold stay eval holdout.
+- *Fullness:* complete WADs (size, combat, art, path) score high 4s — Project1/William **4.48 pass**. Short generated maps stay weak: brine **3.00 weak**, nuclear **3.17 weak**, proto **2.34 fail**. Title-matched pans can still drag a full map (Trouble **3.09 weak**). Unseen holdout: `simple` **4.47 pass**, `proto_two_rooms` **2.40 weak**.
+- *Community harvest:* Cacoward / Wadazine / idgames / Doomworld comments in `data/train/community/reviews.json` train the WAD taste critic. Neighbors need tag overlap ≥ 0.12 so weak word-bag hits cannot steal another map's notes.
+- *WAD taste critic:* score any classic or UDMF `.wad` on **fun, intrigue, story, design, art**. On william, Qwen (Ollama) reads the WAD + nearest player comments; otherwise comments + geometry kNN. Gold stays layout-SFT holdout.
+- *Eval model:* harvest Cacoward catalogs + gold critic cards (holdout); layered scorer `playable / trajectory / design / community` via `scripts/eval_level.py`. Brine and nuclear **pass** (~3.8/5); proto maps stay weak. Optional `--ollama`. Gold stays out of SFT.
+- *Training pack:* hull-gated layouts + corpus cards → brief/layout/repair JSONL; idgames reviews (fixtures, live scrape when unblocked) → critic SFT and `community_lessons.json` injected into Stage 2. See `data/train/README.md`.
 - *Proposal + plan:* reframed proposal around a critical-path IR, verified compiler, layered metrics, and verifier-guided repair (RQ1–RQ3), grounded in Riedl (plot graphs, islands and bridges) and Rocktäschel (novel-but-learnable, self-improvement loops). Added `docs/plan_directions.md` and mid-presentation requirements.
 - *Hull gate (required):* `pipeline.hull_gate` + `scripts/hull_audit.py` — overlaps, PROP_ON_PORTAL_MIDLINE, portal punch/lifts, PROP_VOID, r=16 walkability BFS spawn→exit. `stage3_build` **refuses to emit a WAD** on failure; scorer overall collapses to 0. Validator flags closet/room overlaps early. Stage 2 prompts bias landmark≥64–96u off portal mids and soft early combat.
 - *Hub pillars off corridor axis:* brine `pump_hub` (608,192)→(720,300); nuclear `plant_hub` (528,176)→(660,280). Rebuilt both WADs; `scripts/hull_audit.py` PASS. Notes in `patches/hub_pillar_off_axis.md`.
@@ -235,6 +258,8 @@ python scripts/run_pipeline.py --layout data/layouts/proto_techbase_v1.json \
 python scripts/run_pipeline.py --layout data/layouts/brine_pump_station.json \
   --out data/maps/brine_pump_station.wad
 python scripts/hull_audit.py
+python tests/test_train_sft.py
+python scripts/build_sft_pack.py
 ```
 
 ### 2) Concept art on william (Stage 1)
@@ -380,6 +405,29 @@ python scripts/score_level.py --layout data/layouts/proto_two_rooms.json \
 ```
 
 Annotation shape: `{ "mechanic_utilization": { "subversion": { "score": 4, "notes": "..." } } }` (0–5 scale).
+
+### Training pack (SFT JSONL, no GPU)
+
+Verified layouts plus idgames comments. Details: [`data/train/README.md`](data/train/README.md).
+
+```bash
+python scripts/scrape_idgames.py
+python scripts/build_sft_pack.py
+python scripts/harvest_reviews.py
+python scripts/eval_level.py --all
+python scripts/harvest_community.py
+python scripts/train_wad_critic.py --offline
+python scripts/eval_wad.py --offline --wad data/corpus/wads/Project1.wad
+python scripts/eval_judge.py
+python scripts/run_pipeline.py --layout data/layouts/proto_two_rooms.json \
+  --out data/maps/proto_two_rooms.wad
+# on william (Ollama + Qwen; auto-detected):
+python scripts/eval_wad.py --wad data/corpus/wads/William.wad
+python scripts/eval_wad.py --qwen qwen2.5:7b
+python scripts/train_wad_critic.py --qwen qwen2.5:7b
+```
+
+`eval_wad.py` scores **fun / intrigue / story / design / art** from the `.wad` itself. On william it uses local **Qwen via Ollama** (prefer `CRITIC_MODEL`, else a pulled `qwen*` tag, else `qwen3-coder:30b`) few-shot with nearest player comments; if Ollama is down it falls back to comments + geometry kNN. Headline pass is ≥ 3.5. Gold Cacoward cards stay out of layout SFT.
 
 ## Layout JSON (v0)
 

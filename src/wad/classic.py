@@ -96,7 +96,7 @@ def _is_map_marker(name: str) -> bool:
 
 def load_classic_map(path: Path | str, map_name: str | None = None) -> ClassicMap:
     lumps = read_wad_lumps(path)
-    markers = [i for i, L in enumerate(lumps) if _is_map_marker(L.name) and L.data == b""]
+    markers = [i for i, L in enumerate(lumps) if _is_map_marker(L.name)]
     if not markers:
         raise ValueError(f"No map markers in {path}")
     start = markers[0]
@@ -108,7 +108,7 @@ def load_classic_map(path: Path | str, map_name: str | None = None) -> ClassicMa
 
     by_name: dict[str, bytes] = {}
     for L in lumps[start + 1 :]:
-        if _is_map_marker(L.name) and L.data == b"":
+        if _is_map_marker(L.name):
             break
         by_name[L.name] = L.data
 

@@ -1,0 +1,223 @@
+{
+  "layout_name": "brine_pump_station",
+  "verdict": "pass",
+  "headline": 3.796,
+  "layers": {
+    "playable": 5.0,
+    "trajectory": 5.0,
+    "design": 2.303,
+    "community": 3.024
+  },
+  "weights": {
+    "trajectory": 0.5,
+    "design": 0.3,
+    "community": 0.2
+  },
+  "hull": {
+    "ok": true,
+    "n_issues": 0,
+    "player_radius": 16,
+    "issues": []
+  },
+  "trajectory": {
+    "score": 5.0,
+    "n_ok": 7,
+    "n_checks": 7,
+    "checks": [
+      {
+        "code": "path_reaches_exit",
+        "ok": true,
+        "detail": "start=locker_start goal=exit_bay reached=True"
+      },
+      {
+        "code": "key_before_lock",
+        "ok": true,
+        "detail": "each lock color has a key off the locked door"
+      },
+      {
+        "code": "weapon_before_peak",
+        "ok": true,
+        "detail": "weapon_rooms=['locker_start'] peak=combat_arena"
+      },
+      {
+        "code": "early_combat_cap",
+        "ok": true,
+        "detail": "weak enemies in start room: 0"
+      },
+      {
+        "code": "lift_or_step_ok",
+        "ok": true,
+        "detail": "floor delta >24 uses kind=lift"
+      },
+      {
+        "code": "hub_return",
+        "ok": true,
+        "detail": "locked maps keep a degree\u22653 hub and an off-path key"
+      },
+      {
+        "code": "landmark_clearance",
+        "ok": true,
+        "detail": "solid props off portal midlines"
+      }
+    ],
+    "start": "locker_start",
+    "goal": "exit_bay",
+    "n_reached": 7
+  },
+  "design": {
+    "summary": {
+      "overall": 2.303,
+      "overall_with_gaps": 2.154,
+      "gap_fill_score": 1.0,
+      "heuristic_max": 3.5,
+      "heuristic_max_vision": 2.5,
+      "calibration": "v0.2-strict",
+      "scale": {
+        "min": 0,
+        "max": 5
+      },
+      "categories": {
+        "navigation_and_orientation": {
+          "title": "Navigation and Orientation",
+          "score": 2.667,
+          "n_scored": 3,
+          "n_total": 3,
+          "weight": 1.0
+        },
+        "pacing_and_flow": {
+          "title": "Pacing and Flow",
+          "score": 2.8,
+          "n_scored": 3,
+          "n_total": 3,
+          "weight": 1.0
+        },
+        "mechanic_utilization": {
+          "title": "Mechanic Utilization (Teach, Test, Twist)",
+          "score": 2.6,
+          "n_scored": 2,
+          "n_total": 3,
+          "weight": 1.0
+        },
+        "affordance_and_signifiers": {
+          "title": "Affordance and Signifiers",
+          "score": 0.95,
+          "n_scored": 2,
+          "n_total": 2,
+          "weight": 1.0
+        },
+        "narrative_integration": {
+          "title": "Narrative Integration (Environmental Storytelling)",
+          "score": 2.5,
+          "n_scored": 1,
+          "n_total": 2,
+          "weight": 1.0
+        }
+      },
+      "missing_criteria": [
+        "subversion",
+        "showing_vs_telling"
+      ],
+      "n_scored": 11,
+      "n_criteria": 13
+    },
+    "critical_path_score": {
+      "score": 4.45,
+      "method": "critical_path",
+      "notes": "reaches exit; path length 7; key gating on critical path; moderate branching 1.83; very high coverage 0.86",
+      "evidence": {
+        "path_length": 7,
+        "coverage": 0.857,
+        "reached_exit": true,
+        "keys": [
+          "yellow"
+        ]
+      }
+    }
+  },
+  "community": {
+    "status": "ok",
+    "backend": "gold-knn",
+    "overall": 3.024,
+    "pillars": {
+      "navigation": {
+        "score": 3.275,
+        "method": "blend",
+        "notes": "Each map is a floor; each floor has a lift; each lift needs a key. Small, hard, high body-count. The loop is taught once and then repeated with escalating chaos."
+      },
+      "pacing": {
+        "score": 3.123,
+        "method": "blend",
+        "notes": "Each map is a floor; each floor has a lift; each lift needs a key. Small, hard, high body-count. The loop is taught once and then repeated with escalating chaos."
+      },
+      "mechanics": {
+        "score": 3.246,
+        "method": "blend",
+        "notes": "Each map is a floor; each floor has a lift; each lift needs a key. Small, hard, high body-count. The loop is taught once and then repeated with escalating chaos."
+      },
+      "affordances": {
+        "score": 2.283,
+        "method": "blend",
+        "notes": "Each map is a floor; each floor has a lift; each lift needs a key. Small, hard, high body-count. The loop is taught once and then repeated with escalating chaos."
+      },
+      "narrative": {
+        "score": 3.195,
+        "method": "blend",
+        "notes": "Each map is a floor; each floor has a lift; each lift needs a key. Small, hard, high body-count. The loop is taught once and then repeated with escalating chaos."
+      }
+    },
+    "nearest": [
+      {
+        "id": "idgames_going_down",
+        "title": "Going Down",
+        "source": "idgames",
+        "similarity": 0.0536
+      },
+      {
+        "id": "classic_nuclear_plant",
+        "title": "Nuclear Plant (E1M2 homage notes)",
+        "source": "classic",
+        "similarity": 0.0484
+      },
+      {
+        "id": "idgames_derceto",
+        "title": "Derceto",
+        "source": "idgames",
+        "similarity": 0.0364
+      }
+    ],
+    "lessons": [
+      "A repeating mechanical loop (lift + key) is a landmark.",
+      "Keep maps small if combat density is high.",
+      "Key detour must return through the hub before the lock.",
+      "Optional wings cannot sit on the only path to the exit.",
+      "Never instakill through the first door after a key pickup.",
+      "Avoid a chain of identical rectangles even if the brief is atmospheric."
+    ],
+    "layout_summary": {
+      "name": "brine_pump_station",
+      "theme": "Coastal Brine Pump Station",
+      "brief": "Hub-return brine station with micro-design: hallway peek cover, raised hub pillar, yellow key alcove, walk-triggered arena closet, elevated exit bay.",
+      "n_rooms": 7,
+      "n_connections": 6,
+      "locks": [
+        "yellow"
+      ],
+      "has_hub": true,
+      "has_lift": false,
+      "has_closet": true,
+      "has_l_room": false,
+      "n_monsters": 4,
+      "n_weapons": 1,
+      "n_unique_walls": 0,
+      "light_min": 100,
+      "light_max": 200,
+      "n_pillars": 1,
+      "part_designs": 7
+    },
+    "feature_tags": [
+      "mechanics",
+      "navigation"
+    ]
+  },
+  "text": "Eval brine_pump_station: headline 3.796/5  verdict=pass\n  playable=5.0/5  trajectory=5.0/5  design=2.303  community=3.024 (gold-knn)\n\nNearest gold critics:\n  - Going Down (idgames) sim=0.0536\n  - Nuclear Plant (E1M2 homage notes) (classic) sim=0.0484\n  - Derceto (idgames) sim=0.0364\n\nLessons:\n  - A repeating mechanical loop (lift + key) is a landmark.\n  - Keep maps small if combat density is high.\n  - Key detour must return through the hub before the lock.\n  - Optional wings cannot sit on the only path to the exit.\n  - Never instakill through the first door after a key pickup.\n  - Avoid a chain of identical rectangles even if the brief is atmospheric.\n\nLevel score: 2.303/5 scored-only  |  2.154/5 with gaps (11/13 criteria; calibration=v0.2-strict)\nHeuristic caps: 3.5 general / 2.5 vision-proxy (4-5 needs annotation/VLM)\n\nHull/walkability gate: PASS (r=16)\n\nCritical path clarity: 4.45/5 - reaches exit; path length 7; key gating on critical path; moderate branching 1.83; very high coverage 0.86\n\n## Navigation and Orientation: 2.667/5 (3/3)\n## Pacing and Flow: 2.8/5 (3/3)\n## Mechanic Utilization (Teach, Test, Twist): 2.6/5 (2/3)\n## Affordance and Signifiers: 0.95/5 (2/2)\n## Narrative Integration (Environmental Storytelling): 2.5/5 (1/2)\n\nUnscored (count as 1.0 in with-gaps): subversion, showing_vs_telling\n\nPer-criterion:\n- [heuristic] Visual Hierarchy: 2.40 - light span 100; area ratio 7.50; exit marker. Needs screenshots for landmarks/color.\n- [heuristic] Signposting: 2.10 - connected path exists; 6 corridor/door links; enough rooms for route reading; no texture/light signifiers in JSON\n- [heuristic] Breadcrumbs: 3.50 - pickups in 7 rooms; mid-path hits=5 [calibrated: raw 3.60 -> 3.50; cap 3.5; complexity x1.00]\n- [heuristic] Intensity Curve: 2.70 - safe start; later threat peak; 5 quiet room(s)\n- [heuristic] Choke Points and Arenas: 3.50 - 6 choke link(s); 1 combat arena(s); multi-approach arena; 4 cover/prop(s); 1 monster closet(s); elevation contrast [calibrated: raw 3.65 -> 3.50; cap 3.5; complexity x1.00]\n- [heuristic] Symmetry vs. Asymmetry: 2.20 - SP footprint variety 5/7 (weak proxy; not MP balance)\n- [heuristic] Introduction: 2.90 - weapon present; door mechanic; 1 key(s); safe start\n- [heuristic] Escalation: 2.30 - uneven monster load; 3 monster types; end harder than start\n- [unavailable] Subversion: n/a - Twist beats need designer annotation or VLM playtrace; not inferred from v0 JSON.\n- [heuristic] Readability: 0.70 - stock Doom things only (baseline readability); 2 unknown thing type(s); hazard/affordance readability needs vision\n- [heuristic] Consistency: 1.20 - 1 look-alike role contradiction(s); invisible walls / climbables need playtest\n- [heuristic] Sense of Place: 2.50 - theme=Coastal Brine Pump Station; lighting mood variation; flat variation; 7 part_design(s); floor elevation contrast [calibrated: raw 3.05 -> 2.50; cap 2.5; complexity x1.00]\n- [unavailable] Showing vs. Telling: n/a - Environmental storytelling needs screenshots/VLM or prop annotations."
+}

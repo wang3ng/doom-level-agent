@@ -31,11 +31,13 @@
   "connections": [
     { "a": "start", "b": "arena", "kind": "corridor", "width": 64 }
   ],
+  "objective_room": "arena",
   "things": [
     { "type": "Player1Start", "x": 128, "y": 128, "angle": 0 },
     { "type": "Shotgun", "x": 200, "y": 128, "angle": 0 },
     { "type": "Imp", "x": 420, "y": 128, "angle": 180 },
     { "type": "Zombieman", "x": 480, "y": 160, "angle": 180 },
-    { "type": "HealthBonus", "x": 160, "y": 200, "angle": 0 }
+    { "type": "HealthBonus", "x": 160, "y": 200, "angle": 0 },
+    { "type": "ExitSwitch", "x": 560, "y": 128, "angle": 0 }
   ]
 }
