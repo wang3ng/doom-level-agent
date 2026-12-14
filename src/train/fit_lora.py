@@ -10,6 +10,10 @@ GEN_PREFIX = (
     "Write a Doom room graph as JSON. Rooms, links, and things only. No coordinates.\n"
     "Brief: {text}\nGraph:\n"
 )
+FLAT_PREFIX = (
+    "Write a Doom layout as JSON. Include rooms with x,y,w,h, connections, and things with x,y.\n"
+    "Brief: {text}\nLayout:\n"
+)
 CRITIC_PREFIX = (
     "Predict the grader scores for this Doom room graph. One JSON object.\n"
     "Brief: {text}\nGraph: {graph}\nScores:\n"
@@ -52,12 +56,18 @@ def pairs(rows: list[dict[str, Any]], kind: str) -> list[tuple[str, str]]:
                 continue
             prompt = CRITIC_PREFIX.format(text=row.get("text") or "", graph=blob)
             out.append((prompt, prompt + critic_target(row)))
-        elif kind == "generator":
+        elif kind in {"generator", "flat"}:
             graph = row.get("graph")
             if row.get("split") != "train" or not row.get("playable_ok") or not graph:
                 continue
-            prompt = GEN_PREFIX.format(text=row.get("text") or "")
-            blob = json.dumps(graph, separators=(",", ":"))
+            target = graph
+            prefix = GEN_PREFIX
+            if kind == "flat":
+                # Use the same records, with their packed coordinates as the training target.
+                target = {k: v for k, v in row["layout"].items() if k not in {"brief", "critical_path"}}
+                prefix = FLAT_PREFIX
+            prompt = prefix.format(text=row.get("text") or "")
+            blob = json.dumps(target, separators=(",", ":"))
             out.append((prompt, prompt + blob))
     return out
 
@@ -199,12 +209,13 @@ def generate_layout(
     temperature: float = 0.7,
     tok=None,
     model=None,
+    prefix: str = GEN_PREFIX,
 ) -> dict[str, Any] | None:
     from train.teacher import parse_json_object
 
     text = _complete(
         model_dir,
-        GEN_PREFIX.format(text=brief),
+        prefix.format(text=brief),
         max_new=max_new,
         sample=sample,
         temperature=temperature,

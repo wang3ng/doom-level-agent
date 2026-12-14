@@ -1,0 +1,3620 @@
+{
+  "reviser": "data/train/graph/generator",
+  "base": "Qwen/Qwen3-0.6B",
+  "temperature": 0.0,
+  "attempts": 4,
+  "prompt": "repair_revise.md",
+  "revisions": {
+    "hold_quay": {
+      "patches": [
+        {
+          "name": "Quay pumphouse",
+          "brief": "graph",
+          "objective_room": "exitRoom",
+          "rooms": [
+            {
+              "id": "start",
+              "x": 0,
+              "y": 0,
+              "w": 192,
+              "h": 192,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            },
+            {
+              "id": "hub",
+              "x": 320,
+              "y": 0,
+              "w": 192,
+              "h": 192,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            },
+            {
+              "id": "keyRoom",
+              "x": 640,
+              "y": 0,
+              "w": 128,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            },
+            {
+              "id": "cargo",
+              "x": 320,
+              "y": 320,
+              "w": 320,
+              "h": 320,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            },
+            {
+              "id": "exitRoom",
+              "x": 896,
+              "y": 0,
+              "w": 128,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            }
+          ],
+          "connections": [
+            {
+              "a": "start",
+              "b": "hub",
+              "kind": "door",
+              "width": 64
+            },
+            {
+              "a": "hub",
+              "b": "keyRoom",
+              "kind": "door",
+              "width": 64
+            },
+            {
+              "a": "keyRoom",
+              "b": "exitRoom",
+              "kind": "lift",
+              "width": 64
+            },
+            {
+              "a": "hub",
+              "b": "cargo",
+              "kind": "door",
+              "width": 64
+            }
+          ],
+          "things": [
+            {
+              "type": "Player1Start",
+              "x": 48,
+              "y": 48,
+              "angle": 0
+            },
+            {
+              "type": "Shotgun",
+              "x": 80,
+              "y": 48,
+              "angle": 0
+            },
+            {
+              "type": "ExitSwitch",
+              "x": 944,
+              "y": 48,
+              "angle": 0
+            }
+          ]
+        },
+        {
+          "name": "Quay pumphouse",
+          "brief": "graph",
+          "objective_room": "exitRoom",
+          "rooms": [
+            {
+              "id": "start",
+              "x": 0,
+              "y": 0,
+              "w": 192,
+              "h": 192,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            },
+            {
+              "id": "hub",
+              "x": 320,
+              "y": 0,
+              "w": 192,
+              "h": 192,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            },
+            {
+              "id": "keyRoom",
+              "x": 640,
+              "y": 0,
+              "w": 128,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            },
+            {
+              "id": "cargo",
+              "x": 320,
+              "y": 320,
+              "w": 320,
+              "h": 320,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            },
+            {
+              "id": "exitRoom",
+              "x": 896,
+              "y": 0,
+              "w": 128,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            }
+          ],
+          "connections": [
+            {
+              "a": "start",
+              "b": "hub",
+              "kind": "door",
+              "width": 64
+            },
+            {
+              "a": "hub",
+              "b": "keyRoom",
+              "kind": "door",
+              "width": 64
+            },
+            {
+              "a": "keyRoom",
+              "b": "exitRoom",
+              "kind": "lift",
+              "width": 64
+            },
+            {
+              "a": "hub",
+              "b": "cargo",
+              "kind": "door",
+              "width": 64
+            }
+          ],
+          "things": [
+            {
+              "type": "Player1Start",
+              "x": 48,
+              "y": 48,
+              "angle": 0
+            },
+            {
+              "type": "Shotgun",
+              "x": 80,
+              "y": 48,
+              "angle": 0
+            },
+            {
+              "type": "ExitSwitch",
+              "x": 944,
+              "y": 48,
+              "angle": 0
+            }
+          ]
+        },
+        {
+          "name": "Quay pumphouse",
+          "brief": "graph",
+          "objective_room": "exitRoom",
+          "rooms": [
+            {
+              "id": "start",
+              "x": 0,
+              "y": 0,
+              "w": 192,
+              "h": 192,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            },
+            {
+              "id": "hub",
+              "x": 320,
+              "y": 0,
+              "w": 192,
+              "h": 192,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            },
+            {
+              "id": "keyRoom",
+              "x": 640,
+              "y": 0,
+              "w": 128,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            },
+            {
+              "id": "cargo",
+              "x": 320,
+              "y": 320,
+              "w": 320,
+              "h": 320,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            },
+            {
+              "id": "exitRoom",
+              "x": 896,
+              "y": 0,
+              "w": 128,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            }
+          ],
+          "connections": [
+            {
+              "a": "start",
+              "b": "hub",
+              "kind": "door",
+              "width": 64
+            },
+            {
+              "a": "hub",
+              "b": "keyRoom",
+              "kind": "door",
+              "width": 64
+            },
+            {
+              "a": "keyRoom",
+              "b": "exitRoom",
+              "kind": "lift",
+              "width": 64
+            },
+            {
+              "a": "hub",
+              "b": "cargo",
+              "kind": "door",
+              "width": 64
+            }
+          ],
+          "things": [
+            {
+              "type": "Player1Start",
+              "x": 48,
+              "y": 48,
+              "angle": 0
+            },
+            {
+              "type": "Shotgun",
+              "x": 80,
+              "y": 48,
+              "angle": 0
+            },
+            {
+              "type": "ExitSwitch",
+              "x": 944,
+              "y": 48,
+              "angle": 0
+            }
+          ]
+        },
+        {
+          "name": "Quay pumphouse",
+          "brief": "graph",
+          "objective_room": "exitRoom",
+          "rooms": [
+            {
+              "id": "start",
+              "x": 0,
+              "y": 0,
+              "w": 192,
+              "h": 192,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            },
+            {
+              "id": "hub",
+              "x": 320,
+              "y": 0,
+              "w": 192,
+              "h": 192,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            },
+            {
+              "id": "keyRoom",
+              "x": 640,
+              "y": 0,
+              "w": 128,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            },
+            {
+              "id": "cargo",
+              "x": 320,
+              "y": 320,
+              "w": 320,
+              "h": 320,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            },
+            {
+              "id": "exitRoom",
+              "x": 896,
+              "y": 0,
+              "w": 128,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            }
+          ],
+          "connections": [
+            {
+              "a": "start",
+              "b": "hub",
+              "kind": "door",
+              "width": 64
+            },
+            {
+              "a": "hub",
+              "b": "keyRoom",
+              "kind": "door",
+              "width": 64
+            },
+            {
+              "a": "keyRoom",
+              "b": "exitRoom",
+              "kind": "lift",
+              "width": 64
+            },
+            {
+              "a": "hub",
+              "b": "cargo",
+              "kind": "door",
+              "width": 64
+            }
+          ],
+          "things": [
+            {
+              "type": "Player1Start",
+              "x": 48,
+              "y": 48,
+              "angle": 0
+            },
+            {
+              "type": "Shotgun",
+              "x": 80,
+              "y": 48,
+              "angle": 0
+            },
+            {
+              "type": "ExitSwitch",
+              "x": 944,
+              "y": 48,
+              "angle": 0
+            }
+          ]
+        }
+      ]
+    },
+    "hold_core": {
+      "patches": [
+        {
+          "name": "Core Tour",
+          "brief": "graph",
+          "objective_room": "lift",
+          "rooms": [
+            {
+              "id": "start",
+              "x": 0,
+              "y": 0,
+              "w": 256,
+              "h": 192,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 220,
+              "role": "start"
+            },
+            {
+              "id": "shotgun",
+              "x": 384,
+              "y": 0,
+              "w": 128,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "key"
+            },
+            {
+              "id": "hub",
+              "x": 640,
+              "y": 0,
+              "w": 320,
+              "h": 256,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "hub"
+            },
+            {
+              "id": "red_key",
+              "x": 640,
+              "y": 384,
+              "w": 128,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "key"
+            },
+            {
+              "id": "lift",
+              "x": 1088,
+              "y": 0,
+              "w": 192,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "exit"
+            }
+          ],
+          "connections": [
+            {
+              "a": "start",
+              "b": "shotgun",
+              "kind": "door"
+            },
+            {
+              "a": "shotgun",
+              "b": "hub",
+              "kind": "corridor"
+            },
+            {
+              "a": "hub",
+              "b": "red_key",
+              "kind": "door"
+            },
+            {
+              "a": "hub",
+              "b": "lift",
+              "kind": "door"
+            }
+          ],
+          "things": [
+            {
+              "type": "Player1Start",
+              "x": 48,
+              "y": 48
+            },
+            {
+              "type": "Shotgun",
+              "x": 432,
+              "y": 48
+            },
+            {
+              "type": "BlueCard",
+              "x": 688,
+              "y": 432
+            },
+            {
+              "type": "ExitSwitch",
+              "x": 1136,
+              "y": 48
+            }
+          ]
+        },
+        {
+          "name": "Core Tour",
+          "brief": "start, shotgun, hub, red key before the locked core, lift to a quiet exit.",
+          "objective_room": "lift",
+          "rooms": [
+            {
+              "id": "start",
+              "x": 0,
+              "y": 0,
+              "w": 256,
+              "h": 192,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 220,
+              "role": "start"
+            },
+            {
+              "id": "shotgun",
+              "x": 384,
+              "y": 0,
+              "w": 128,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "key"
+            },
+            {
+              "id": "hub",
+              "x": 640,
+              "y": 0,
+              "w": 320,
+              "h": 256,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "hub"
+            },
+            {
+              "id": "red_key",
+              "x": 640,
+              "y": 384,
+              "w": 128,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "key"
+            },
+            {
+              "id": "lift",
+              "x": 1088,
+              "y": 0,
+              "w": 192,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "exit"
+            }
+          ],
+          "connections": [
+            {
+              "a": "start",
+              "b": "shotgun",
+              "kind": "door"
+            },
+            {
+              "a": "shotgun",
+              "b": "hub",
+              "kind": "corridor"
+            },
+            {
+              "a": "hub",
+              "b": "red_key",
+              "kind": "door"
+            },
+            {
+              "a": "hub",
+              "b": "lift",
+              "kind": "door"
+            }
+          ],
+          "things": [
+            {
+              "type": "Player1Start",
+              "x": 48,
+              "y": 48
+            },
+            {
+              "type": "Shotgun",
+              "x": 432,
+              "y": 48
+            },
+            {
+              "type": "BlueCard",
+              "x": 688,
+              "y": 432
+            },
+            {
+              "type": "ExitSwitch",
+              "x": 1136,
+              "y": 48
+            }
+          ]
+        },
+        {
+          "name": "Core Tour",
+          "brief": "start, shotgun, hub, red key before the locked core, lift to a quiet exit.",
+          "objective_room": "lift",
+          "rooms": [
+            {
+              "id": "start",
+              "x": 0,
+              "y": 0,
+              "w": 256,
+              "h": 192,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 220,
+              "role": "start"
+            },
+            {
+              "id": "shotgun",
+              "x": 384,
+              "y": 0,
+              "w": 128,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "key"
+            },
+            {
+              "id": "hub",
+              "x": 640,
+              "y": 0,
+              "w": 320,
+              "h": 256,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "hub"
+            },
+            {
+              "id": "red_key",
+              "x": 640,
+              "y": 384,
+              "w": 128,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "key"
+            },
+            {
+              "id": "lift",
+              "x": 1088,
+              "y": 0,
+              "w": 192,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "exit"
+            }
+          ],
+          "connections": [
+            {
+              "a": "start",
+              "b": "shotgun",
+              "kind": "door"
+            },
+            {
+              "a": "shotgun",
+              "b": "hub",
+              "kind": "corridor"
+            },
+            {
+              "a": "hub",
+              "b": "red_key",
+              "kind": "door"
+            },
+            {
+              "a": "hub",
+              "b": "lift",
+              "kind": "door"
+            }
+          ],
+          "things": [
+            {
+              "type": "Player1Start",
+              "x": 48,
+              "y": 48
+            },
+            {
+              "type": "Shotgun",
+              "x": 432,
+              "y": 48
+            },
+            {
+              "type": "BlueCard",
+              "x": 688,
+              "y": 432
+            },
+            {
+              "type": "ExitSwitch",
+              "x": 1136,
+              "y": 48
+            }
+          ]
+        },
+        {
+          "name": "Core Tour",
+          "brief": "start, shotgun, hub, red key before the locked core, lift to a quiet exit.",
+          "objective_room": "lift",
+          "rooms": [
+            {
+              "id": "start",
+              "x": 0,
+              "y": 0,
+              "w": 256,
+              "h": 192,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 220,
+              "role": "start"
+            },
+            {
+              "id": "shotgun",
+              "x": 384,
+              "y": 0,
+              "w": 128,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "key"
+            },
+            {
+              "id": "hub",
+              "x": 640,
+              "y": 0,
+              "w": 320,
+              "h": 256,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "hub"
+            },
+            {
+              "id": "red_key",
+              "x": 640,
+              "y": 384,
+              "w": 128,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "key"
+            },
+            {
+              "id": "lift",
+              "x": 1088,
+              "y": 0,
+              "w": 192,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "exit"
+            }
+          ],
+          "connections": [
+            {
+              "a": "start",
+              "b": "shotgun",
+              "kind": "door"
+            },
+            {
+              "a": "shotgun",
+              "b": "hub",
+              "kind": "corridor"
+            },
+            {
+              "a": "hub",
+              "b": "red_key",
+              "kind": "door"
+            },
+            {
+              "a": "hub",
+              "b": "lift",
+              "kind": "door"
+            }
+          ],
+          "things": [
+            {
+              "type": "Player1Start",
+              "x": 48,
+              "y": 48
+            },
+            {
+              "type": "Shotgun",
+              "x": 432,
+              "y": 48
+            },
+            {
+              "type": "BlueCard",
+              "x": 688,
+              "y": 432
+            },
+            {
+              "type": "ExitSwitch",
+              "x": 1136,
+              "y": 48
+            }
+          ]
+        }
+      ]
+    },
+    "hold_silo": {
+      "patches": [
+        {
+          "name": "Silo",
+          "brief": "graph",
+          "objective_room": "exit",
+          "rooms": [
+            {
+              "id": "start",
+              "x": 0,
+              "y": 0,
+              "w": 256,
+              "h": 192,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 220,
+              "role": "start"
+            },
+            {
+              "id": "hub",
+              "x": 384,
+              "y": 0,
+              "w": 384,
+              "h": 256,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "hub"
+            },
+            {
+              "id": "blue_key",
+              "x": 384,
+              "y": 384,
+              "w": 192,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "key"
+            },
+            {
+              "id": "locked_upper_room",
+              "x": 896,
+              "y": 0,
+              "w": 320,
+              "h": 256,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "optional"
+            },
+            {
+              "id": "exit",
+              "x": 1344,
+              "y": 0,
+              "w": 192,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "exit"
+            }
+          ],
+          "connections": [
+            {
+              "a": "start",
+              "b": "hub",
+              "kind": "lift"
+            },
+            {
+              "a": "hub",
+              "b": "blue_key",
+              "kind": "door"
+            },
+            {
+              "a": "hub",
+              "b": "locked_upper_room",
+              "kind": "door"
+            },
+            {
+              "a": "locked_upper_room",
+              "b": "exit",
+              "kind": "corridor"
+            }
+          ],
+          "things": [
+            {
+              "type": "Player1Start",
+              "x": 48,
+              "y": 48
+            },
+            {
+              "type": "Shotgun",
+              "x": 80,
+              "y": 48
+            },
+            {
+              "type": "BlueCard",
+              "x": 432,
+              "y": 432
+            },
+            {
+              "type": "ExitSwitch",
+              "x": 1392,
+              "y": 48
+            }
+          ]
+        },
+        {
+          "name": "Silo",
+          "brief": "graph",
+          "objective_room": "exit",
+          "rooms": [
+            {
+              "id": "start",
+              "x": 0,
+              "y": 0,
+              "w": 256,
+              "h": 192,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 220,
+              "role": "start"
+            },
+            {
+              "id": "hub",
+              "x": 384,
+              "y": 0,
+              "w": 384,
+              "h": 256,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "hub"
+            },
+            {
+              "id": "blue_key",
+              "x": 384,
+              "y": 384,
+              "w": 192,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "key"
+            },
+            {
+              "id": "locked_upper_room",
+              "x": 896,
+              "y": 0,
+              "w": 320,
+              "h": 256,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "optional"
+            },
+            {
+              "id": "exit",
+              "x": 1344,
+              "y": 0,
+              "w": 192,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "exit"
+            }
+          ],
+          "connections": [
+            {
+              "a": "start",
+              "b": "hub",
+              "kind": "lift",
+              "width": 64
+            },
+            {
+              "a": "hub",
+              "b": "blue_key",
+              "kind": "door",
+              "width": 64
+            },
+            {
+              "a": "hub",
+              "b": "locked_upper_room",
+              "kind": "door",
+              "width": 64
+            },
+            {
+              "a": "locked_upper_room",
+              "b": "exit",
+              "kind": "corridor",
+              "width": 64
+            }
+          ],
+          "things": [
+            {
+              "type": "Player1Start",
+              "x": 48,
+              "y": 48,
+              "angle": 0
+            },
+            {
+              "type": "Shotgun",
+              "x": 80,
+              "y": 48,
+              "angle": 0
+            },
+            {
+              "type": "ExitSwitch",
+              "x": 1392,
+              "y": 48,
+              "angle": 0
+            }
+          ]
+        },
+        {
+          "name": "Silo",
+          "brief": "graph",
+          "objective_room": "exit",
+          "rooms": [
+            {
+              "id": "start",
+              "x": 0,
+              "y": 0,
+              "w": 256,
+              "h": 192,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 220,
+              "role": "start"
+            },
+            {
+              "id": "hub",
+              "x": 384,
+              "y": 0,
+              "w": 384,
+              "h": 256,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "hub"
+            },
+            {
+              "id": "blue_key",
+              "x": 384,
+              "y": 384,
+              "w": 192,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "key"
+            },
+            {
+              "id": "locked_upper_room",
+              "x": 896,
+              "y": 0,
+              "w": 320,
+              "h": 256,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "optional"
+            },
+            {
+              "id": "exit",
+              "x": 1344,
+              "y": 0,
+              "w": 192,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "exit"
+            }
+          ],
+          "connections": [
+            {
+              "a": "start",
+              "b": "hub",
+              "kind": "lift",
+              "width": 64
+            },
+            {
+              "a": "hub",
+              "b": "blue_key",
+              "kind": "door",
+              "width": 64
+            },
+            {
+              "a": "hub",
+              "b": "locked_upper_room",
+              "kind": "door",
+              "width": 64
+            },
+            {
+              "a": "locked_upper_room",
+              "b": "exit",
+              "kind": "corridor",
+              "width": 64
+            }
+          ],
+          "things": [
+            {
+              "type": "Player1Start",
+              "x": 48,
+              "y": 48,
+              "angle": 0
+            },
+            {
+              "type": "Shotgun",
+              "x": 80,
+              "y": 48,
+              "angle": 0
+            },
+            {
+              "type": "ExitSwitch",
+              "x": 1392,
+              "y": 48,
+              "angle": 0
+            }
+          ]
+        },
+        {
+          "name": "Silo",
+          "brief": "graph",
+          "objective_room": "exit",
+          "rooms": [
+            {
+              "id": "start",
+              "x": 0,
+              "y": 0,
+              "w": 256,
+              "h": 192,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 220,
+              "role": "start"
+            },
+            {
+              "id": "hub",
+              "x": 384,
+              "y": 0,
+              "w": 384,
+              "h": 256,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "hub"
+            },
+            {
+              "id": "blue_key",
+              "x": 384,
+              "y": 384,
+              "w": 192,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "key"
+            },
+            {
+              "id": "locked_upper_room",
+              "x": 896,
+              "y": 0,
+              "w": 320,
+              "h": 256,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "optional"
+            },
+            {
+              "id": "exit",
+              "x": 1344,
+              "y": 0,
+              "w": 192,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "exit"
+            }
+          ],
+          "connections": [
+            {
+              "a": "start",
+              "b": "hub",
+              "kind": "lift",
+              "width": 64
+            },
+            {
+              "a": "hub",
+              "b": "blue_key",
+              "kind": "door",
+              "width": 64
+            },
+            {
+              "a": "hub",
+              "b": "locked_upper_room",
+              "kind": "door",
+              "width": 64
+            },
+            {
+              "a": "locked_upper_room",
+              "b": "exit",
+              "kind": "corridor",
+              "width": 64
+            }
+          ],
+          "things": [
+            {
+              "type": "Player1Start",
+              "x": 48,
+              "y": 48,
+              "angle": 0
+            },
+            {
+              "type": "Shotgun",
+              "x": 80,
+              "y": 48,
+              "angle": 0
+            },
+            {
+              "type": "ExitSwitch",
+              "x": 1392,
+              "y": 48,
+              "angle": 0
+            }
+          ]
+        }
+      ]
+    },
+    "hold_pier": {
+      "patches": [
+        {
+          "name": "Pier House",
+          "brief": "graph",
+          "objective_room": "exit",
+          "rooms": [
+            {
+              "id": "start",
+              "x": 0,
+              "y": 448,
+              "w": 256,
+              "h": 192,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            },
+            {
+              "id": "hub",
+              "x": 384,
+              "y": 448,
+              "w": 384,
+              "h": 256,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "hub"
+            },
+            {
+              "id": "key",
+              "x": 896,
+              "y": 448,
+              "w": 192,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            },
+            {
+              "id": "fight",
+              "x": 384,
+              "y": 0,
+              "w": 448,
+              "h": 320,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            },
+            {
+              "id": "exit",
+              "x": 384,
+              "y": 832,
+              "w": 192,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            }
+          ],
+          "connections": [
+            {
+              "a": "start",
+              "b": "hub",
+              "kind": "corridor",
+              "width": 64
+            },
+            {
+              "a": "hub",
+              "b": "key",
+              "kind": "corridor",
+              "width": 64
+            },
+            {
+              "a": "hub",
+              "b": "exit",
+              "kind": "corridor",
+              "width": 64
+            },
+            {
+              "a": "hub",
+              "b": "fight",
+              "kind": "door",
+              "width": 64
+            }
+          ],
+          "things": [
+            {
+              "type": "Player1Start",
+              "x": 48,
+              "y": 496,
+              "angle": 0
+            },
+            {
+              "type": "Shotgun",
+              "x": 80,
+              "y": 496,
+              "angle": 0
+            },
+            {
+              "type": "ExitSwitch",
+              "x": 432,
+              "y": 880,
+              "angle": 0
+            }
+          ]
+        },
+        {
+          "name": "Pier House",
+          "brief": "graph",
+          "objective_room": "exit",
+          "rooms": [
+            {
+              "id": "start",
+              "x": 0,
+              "y": 448,
+              "w": 256,
+              "h": 192,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            },
+            {
+              "id": "hub",
+              "x": 384,
+              "y": 448,
+              "w": 384,
+              "h": 256,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "hub"
+            },
+            {
+              "id": "key",
+              "x": 896,
+              "y": 448,
+              "w": 192,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            },
+            {
+              "id": "fight",
+              "x": 384,
+              "y": 0,
+              "w": 448,
+              "h": 320,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            },
+            {
+              "id": "exit",
+              "x": 384,
+              "y": 832,
+              "w": 192,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            }
+          ],
+          "connections": [
+            {
+              "a": "start",
+              "b": "hub",
+              "kind": "corridor",
+              "width": 64
+            },
+            {
+              "a": "hub",
+              "b": "key",
+              "kind": "corridor",
+              "width": 64
+            },
+            {
+              "a": "hub",
+              "b": "exit",
+              "kind": "corridor",
+              "width": 64
+            },
+            {
+              "a": "hub",
+              "b": "fight",
+              "kind": "door",
+              "width": 64
+            }
+          ],
+          "things": [
+            {
+              "type": "Player1Start",
+              "x": 48,
+              "y": 496,
+              "angle": 0
+            },
+            {
+              "type": "Shotgun",
+              "x": 80,
+              "y": 496,
+              "angle": 0
+            },
+            {
+              "type": "ExitSwitch",
+              "x": 432,
+              "y": 880,
+              "angle": 0
+            }
+          ],
+          "props": [
+            {
+              "type": "pillar",
+              "x": 320,
+              "y": 448,
+              "w": 192,
+              "h": 128
+            }
+          ]
+        },
+        {
+          "name": "Pier House",
+          "brief": "graph",
+          "objective_room": "exit",
+          "rooms": [
+            {
+              "id": "start",
+              "x": 0,
+              "y": 448,
+              "w": 256,
+              "h": 192,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            },
+            {
+              "id": "hub",
+              "x": 384,
+              "y": 448,
+              "w": 384,
+              "h": 256,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "hub"
+            },
+            {
+              "id": "key",
+              "x": 896,
+              "y": 448,
+              "w": 192,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            },
+            {
+              "id": "fight",
+              "x": 384,
+              "y": 0,
+              "w": 448,
+              "h": 320,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            },
+            {
+              "id": "exit",
+              "x": 384,
+              "y": 832,
+              "w": 192,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            }
+          ],
+          "connections": [
+            {
+              "a": "start",
+              "b": "hub",
+              "kind": "corridor",
+              "width": 64
+            },
+            {
+              "a": "hub",
+              "b": "key",
+              "kind": "corridor",
+              "width": 64
+            },
+            {
+              "a": "hub",
+              "b": "exit",
+              "kind": "corridor",
+              "width": 64
+            },
+            {
+              "a": "hub",
+              "b": "fight",
+              "kind": "door",
+              "width": 64
+            }
+          ],
+          "things": [
+            {
+              "type": "Player1Start",
+              "x": 48,
+              "y": 496,
+              "angle": 0
+            },
+            {
+              "type": "ShotgunGuy",
+              "x": 80,
+              "y": 496,
+              "angle": 0
+            },
+            {
+              "type": "ExitSwitch",
+              "x": 432,
+              "y": 880,
+              "angle": 0
+            }
+          ],
+          "props": [
+            {
+              "type": "pillar",
+              "x": 320,
+              "y": 448,
+              "w": 192,
+              "h": 128
+            }
+          ]
+        },
+        {
+          "name": "Pier House",
+          "brief": "graph",
+          "objective_room": "exit",
+          "rooms": [
+            {
+              "id": "start",
+              "x": 0,
+              "y": 448,
+              "w": 256,
+              "h": 192,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            },
+            {
+              "id": "hub",
+              "x": 384,
+              "y": 448,
+              "w": 384,
+              "h": 256,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "hub"
+            },
+            {
+              "id": "key",
+              "x": 896,
+              "y": 448,
+              "w": 192,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            },
+            {
+              "id": "fight",
+              "x": 384,
+              "y": 0,
+              "w": 448,
+              "h": 320,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            },
+            {
+              "id": "exit",
+              "x": 384,
+              "y": 832,
+              "w": 192,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            }
+          ],
+          "connections": [
+            {
+              "a": "start",
+              "b": "hub",
+              "kind": "corridor",
+              "width": 64
+            },
+            {
+              "a": "hub",
+              "b": "key",
+              "kind": "corridor",
+              "width": 64
+            },
+            {
+              "a": "hub",
+              "b": "exit",
+              "kind": "corridor",
+              "width": 64
+            },
+            {
+              "a": "hub",
+              "b": "fight",
+              "kind": "door",
+              "width": 64
+            }
+          ],
+          "things": [
+            {
+              "type": "Player1Start",
+              "x": 48,
+              "y": 496,
+              "angle": 0
+            },
+            {
+              "type": "ShotgunGuy",
+              "x": 80,
+              "y": 496,
+              "angle": 0
+            },
+            {
+              "type": "ExitSwitch",
+              "x": 432,
+              "y": 880,
+              "angle": 0
+            }
+          ],
+          "props": [
+            {
+              "type": "pillar",
+              "x": 320,
+              "y": 448,
+              "w": 192,
+              "h": 128
+            }
+          ]
+        }
+      ]
+    },
+    "hold_vault": {
+      "patches": [
+        {
+          "error": "JSONDecodeError:Expecting value: line 128 column 11 (char 2142)"
+        }
+      ]
+    },
+    "hold_kiln": {
+      "patches": [
+        {
+          "name": "Kiln",
+          "brief": "graph",
+          "objective_room": "exit",
+          "rooms": [
+            {
+              "id": "start",
+              "x": 0,
+              "y": 0,
+              "w": 256,
+              "h": 192,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            },
+            {
+              "id": "hub",
+              "x": 384,
+              "y": 0,
+              "w": 384,
+              "h": 256,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            },
+            {
+              "id": "key",
+              "x": 896,
+              "y": 0,
+              "w": 192,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            },
+            {
+              "id": "kiln",
+              "x": 1216,
+              "y": 0,
+              "w": 256,
+              "h": 256,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            },
+            {
+              "id": "exit",
+              "x": 384,
+              "y": 384,
+              "w": 192,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            }
+          ],
+          "connections": [
+            {
+              "a": "start",
+              "b": "hub",
+              "kind": "lift",
+              "width": 64
+            },
+            {
+              "a": "hub",
+              "b": "key",
+              "kind": "door",
+              "width": 64
+            },
+            {
+              "a": "key",
+              "b": "kiln",
+              "kind": "open",
+              "width": 64
+            },
+            {
+              "a": "hub",
+              "b": "exit",
+              "kind": "door",
+              "width": 64
+            }
+          ],
+          "things": [
+            {
+              "type": "Player1Start",
+              "x": 48,
+              "y": 48,
+              "angle": 0
+            },
+            {
+              "type": "Shotgun",
+              "x": 80,
+              "y": 48,
+              "angle": 0
+            },
+            {
+              "type": "ExitSwitch",
+              "x": 432,
+              "y": 432,
+              "angle": 0
+            }
+          ]
+        },
+        {
+          "name": "Kiln",
+          "brief": "graph",
+          "objective_room": "exit",
+          "rooms": [
+            {
+              "id": "start",
+              "x": 0,
+              "y": 0,
+              "w": 256,
+              "h": 192,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            },
+            {
+              "id": "hub",
+              "x": 384,
+              "y": 0,
+              "w": 384,
+              "h": 256,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "hub"
+            },
+            {
+              "id": "key",
+              "x": 384,
+              "y": 384,
+              "w": 192,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "key"
+            },
+            {
+              "id": "kiln",
+              "x": 704,
+              "y": 384,
+              "w": 256,
+              "h": 256,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            },
+            {
+              "id": "exit",
+              "x": 896,
+              "y": 0,
+              "w": 192,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            }
+          ],
+          "connections": [
+            {
+              "a": "start",
+              "b": "hub",
+              "kind": "lift",
+              "width": 64
+            },
+            {
+              "a": "hub",
+              "b": "key",
+              "kind": "door",
+              "width": 64
+            },
+            {
+              "a": "key",
+              "b": "kiln",
+              "kind": "open",
+              "width": 64
+            },
+            {
+              "a": "hub",
+              "b": "exit",
+              "kind": "door",
+              "width": 64
+            }
+          ],
+          "things": [
+            {
+              "type": "Player1Start",
+              "x": 48,
+              "y": 48,
+              "angle": 0
+            },
+            {
+              "type": "Shotgun",
+              "x": 80,
+              "y": 48,
+              "angle": 0
+            },
+            {
+              "type": "ExitSwitch",
+              "x": 944,
+              "y": 48,
+              "angle": 0
+            }
+          ]
+        },
+        {
+          "name": "Kiln",
+          "brief": "graph",
+          "objective_room": "exit",
+          "rooms": [
+            {
+              "id": "start",
+              "x": 0,
+              "y": 0,
+              "w": 256,
+              "h": 192,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            },
+            {
+              "id": "hub",
+              "x": 384,
+              "y": 0,
+              "w": 384,
+              "h": 256,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            },
+            {
+              "id": "key",
+              "x": 896,
+              "y": 0,
+              "w": 192,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            },
+            {
+              "id": "kiln",
+              "x": 1216,
+              "y": 0,
+              "w": 256,
+              "h": 256,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            },
+            {
+              "id": "exit",
+              "x": 384,
+              "y": 384,
+              "w": 192,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            }
+          ],
+          "connections": [
+            {
+              "a": "start",
+              "b": "hub",
+              "kind": "lift",
+              "width": 64
+            },
+            {
+              "a": "hub",
+              "b": "key",
+              "kind": "door",
+              "width": 64
+            },
+            {
+              "a": "key",
+              "b": "kiln",
+              "kind": "open",
+              "width": 64
+            },
+            {
+              "a": "hub",
+              "b": "exit",
+              "kind": "door",
+              "width": 64
+            }
+          ],
+          "things": [
+            {
+              "type": "Player1Start",
+              "x": 48,
+              "y": 48,
+              "angle": 0
+            },
+            {
+              "type": "Shotgun",
+              "x": 80,
+              "y": 48,
+              "angle": 0
+            },
+            {
+              "type": "ExitSwitch",
+              "x": 432,
+              "y": 432,
+              "angle": 0
+            }
+          ]
+        },
+        {
+          "name": "Kiln",
+          "brief": "graph",
+          "objective_room": "exit",
+          "rooms": [
+            {
+              "id": "start",
+              "x": 0,
+              "y": 0,
+              "w": 256,
+              "h": 192,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            },
+            {
+              "id": "hub",
+              "x": 384,
+              "y": 0,
+              "w": 384,
+              "h": 256,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "hub"
+            },
+            {
+              "id": "key",
+              "x": 384,
+              "y": 384,
+              "w": 192,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "key"
+            },
+            {
+              "id": "kiln",
+              "x": 704,
+              "y": 384,
+              "w": 256,
+              "h": 256,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            },
+            {
+              "id": "exit",
+              "x": 896,
+              "y": 0,
+              "w": 192,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            }
+          ],
+          "connections": [
+            {
+              "a": "start",
+              "b": "hub",
+              "kind": "lift",
+              "width": 64
+            },
+            {
+              "a": "hub",
+              "b": "key",
+              "kind": "door",
+              "width": 64
+            },
+            {
+              "a": "key",
+              "b": "kiln",
+              "kind": "open",
+              "width": 64
+            },
+            {
+              "a": "hub",
+              "b": "exit",
+              "kind": "door",
+              "width": 64
+            }
+          ],
+          "things": [
+            {
+              "type": "Player1Start",
+              "x": 48,
+              "y": 48,
+              "angle": 0
+            },
+            {
+              "type": "Shotgun",
+              "x": 80,
+              "y": 48,
+              "angle": 0
+            },
+            {
+              "type": "ExitSwitch",
+              "x": 944,
+              "y": 48,
+              "angle": 0
+            }
+          ]
+        }
+      ]
+    },
+    "hold_drain": {
+      "patches": [
+        {
+          "name": "Drain Gallery",
+          "brief": "graph",
+          "objective_room": "exit",
+          "rooms": [
+            {
+              "id": "start",
+              "x": 0,
+              "y": 448,
+              "w": 256,
+              "h": 192,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 220,
+              "role": "start"
+            },
+            {
+              "id": "hub",
+              "x": 384,
+              "y": 448,
+              "w": 384,
+              "h": 320,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "hub"
+            },
+            {
+              "id": "key_wing",
+              "x": 384,
+              "y": 896,
+              "w": 192,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "key"
+            },
+            {
+              "id": "locked_arena",
+              "x": 384,
+              "y": 0,
+              "w": 384,
+              "h": 320,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "arena"
+            },
+            {
+              "id": "exit",
+              "x": 896,
+              "y": 448,
+              "w": 192,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "exit"
+            }
+          ],
+          "connections": [
+            {
+              "a": "start",
+              "b": "hub",
+              "kind": "door",
+              "width": 64
+            },
+            {
+              "a": "hub",
+              "b": "key_wing",
+              "kind": "door",
+              "width": 64
+            },
+            {
+              "a": "hub",
+              "b": "exit",
+              "kind": "door",
+              "width": 64
+            },
+            {
+              "a": "hub",
+              "b": "locked_arena",
+              "kind": "door",
+              "width": 64
+            }
+          ],
+          "things": [
+            {
+              "type": "Player1Start",
+              "x": 48,
+              "y": 496,
+              "angle": 0
+            },
+            {
+              "type": "Shotgun",
+              "x": 80,
+              "y": 496,
+              "angle": 0
+            }
+          ]
+        },
+        {
+          "name": "Drain Gallery",
+          "brief": "graph",
+          "objective_room": "exit",
+          "rooms": [
+            {
+              "id": "start",
+              "x": 0,
+              "y": 448,
+              "w": 256,
+              "h": 192,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 220,
+              "role": "start"
+            },
+            {
+              "id": "hub",
+              "x": 384,
+              "y": 448,
+              "w": 384,
+              "h": 320,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "hub"
+            },
+            {
+              "id": "key_wing",
+              "x": 384,
+              "y": 896,
+              "w": 192,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "key"
+            },
+            {
+              "id": "locked_arena",
+              "x": 384,
+              "y": 0,
+              "w": 384,
+              "h": 320,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "arena"
+            },
+            {
+              "id": "exit",
+              "x": 896,
+              "y": 448,
+              "w": 192,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "exit"
+            }
+          ],
+          "connections": [
+            {
+              "a": "start",
+              "b": "hub",
+              "kind": "door",
+              "width": 64
+            },
+            {
+              "a": "hub",
+              "b": "key_wing",
+              "kind": "door",
+              "width": 64
+            },
+            {
+              "a": "hub",
+              "b": "exit",
+              "kind": "door",
+              "width": 64
+            },
+            {
+              "a": "hub",
+              "b": "locked_arena",
+              "kind": "door",
+              "width": 64
+            }
+          ],
+          "things": [
+            {
+              "type": "ShotgunGuy",
+              "x": 80,
+              "y": 496,
+              "angle": 0
+            }
+          ]
+        },
+        {
+          "name": "Drain Gallery",
+          "brief": "graph",
+          "objective_room": "exit",
+          "rooms": [
+            {
+              "id": "start",
+              "x": 0,
+              "y": 448,
+              "w": 256,
+              "h": 192,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 220,
+              "role": "start"
+            },
+            {
+              "id": "hub",
+              "x": 384,
+              "y": 448,
+              "w": 384,
+              "h": 320,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "hub"
+            },
+            {
+              "id": "key_wing",
+              "x": 384,
+              "y": 896,
+              "w": 192,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "key"
+            },
+            {
+              "id": "locked_arena",
+              "x": 384,
+              "y": 0,
+              "w": 384,
+              "h": 320,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "arena"
+            },
+            {
+              "id": "exit",
+              "x": 896,
+              "y": 448,
+              "w": 192,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "exit"
+            }
+          ],
+          "connections": [
+            {
+              "a": "start",
+              "b": "hub",
+              "kind": "door",
+              "width": 64
+            },
+            {
+              "a": "hub",
+              "b": "key_wing",
+              "kind": "door",
+              "width": 64
+            },
+            {
+              "a": "hub",
+              "b": "locked_arena",
+              "kind": "door",
+              "width": 64
+            },
+            {
+              "a": "hub",
+              "b": "exit",
+              "kind": "door",
+              "width": 64
+            }
+          ],
+          "things": [
+            {
+              "type": "ShotgunGuy",
+              "x": 80,
+              "y": 496,
+              "angle": 0
+            }
+          ]
+        },
+        {
+          "name": "Drain Gallery",
+          "brief": "graph",
+          "objective_room": "exit",
+          "rooms": [
+            {
+              "id": "start",
+              "x": 0,
+              "y": 448,
+              "w": 256,
+              "h": 192,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 220,
+              "role": "start"
+            },
+            {
+              "id": "hub",
+              "x": 384,
+              "y": 448,
+              "w": 384,
+              "h": 320,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "hub"
+            },
+            {
+              "id": "key_wing",
+              "x": 384,
+              "y": 896,
+              "w": 192,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "key"
+            },
+            {
+              "id": "locked_arena",
+              "x": 384,
+              "y": 0,
+              "w": 384,
+              "h": 320,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "arena"
+            },
+            {
+              "id": "exit",
+              "x": 896,
+              "y": 448,
+              "w": 192,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "exit"
+            }
+          ],
+          "connections": [
+            {
+              "a": "start",
+              "b": "hub",
+              "kind": "door",
+              "width": 64
+            },
+            {
+              "a": "hub",
+              "b": "key_wing",
+              "kind": "door",
+              "width": 64
+            },
+            {
+              "a": "hub",
+              "b": "locked_arena",
+              "kind": "door",
+              "width": 64
+            },
+            {
+              "a": "hub",
+              "b": "exit",
+              "kind": "door",
+              "width": 64
+            }
+          ],
+          "things": [
+            {
+              "type": "ShotgunGuy",
+              "x": 80,
+              "y": 496,
+              "angle": 0
+            }
+          ]
+        }
+      ]
+    },
+    "hold_annex": {
+      "patches": [
+        {
+          "name": "North Annex",
+          "brief": "graph",
+          "objective_room": "step_free_exit_room",
+          "rooms": [
+            {
+              "id": "start",
+              "x": 0,
+              "y": 0,
+              "w": 128,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 220,
+              "role": "start"
+            },
+            {
+              "id": "hub",
+              "x": 256,
+              "y": 0,
+              "w": 192,
+              "h": 192,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "hub"
+            },
+            {
+              "id": "key",
+              "x": 256,
+              "y": 320,
+              "w": 128,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "key"
+            },
+            {
+              "id": "locked_room",
+              "x": 576,
+              "y": 320,
+              "w": 128,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "lock"
+            },
+            {
+              "id": "step_free_exit_room",
+              "x": 832,
+              "y": 320,
+              "w": 128,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "exit"
+            }
+          ],
+          "connections": [
+            {
+              "a": "start",
+              "b": "hub",
+              "kind": "door"
+            },
+            {
+              "a": "hub",
+              "b": "key",
+              "kind": "door"
+            },
+            {
+              "a": "key",
+              "b": "locked_room",
+              "kind": "door"
+            },
+            {
+              "a": "locked_room",
+              "b": "step_free_exit_room",
+              "kind": "lift"
+            }
+          ],
+          "things": [
+            {
+              "type": "Player1Start",
+              "x": 48,
+              "y": 48
+            },
+            {
+              "type": "Shotgun",
+              "x": 80,
+              "y": 48
+            },
+            {
+              "type": "BlueCard",
+              "x": 304,
+              "y": 368
+            },
+            {
+              "type": "ExitSwitch",
+              "x": 880,
+              "y": 368
+            }
+          ]
+        },
+        {
+          "name": "North Annex",
+          "brief": "graph",
+          "objective_room": "step_free_exit_room",
+          "rooms": [
+            {
+              "id": "start",
+              "x": 0,
+              "y": 0,
+              "w": 128,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 220,
+              "role": "start"
+            },
+            {
+              "id": "hub",
+              "x": 256,
+              "y": 0,
+              "w": 192,
+              "h": 192,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "hub"
+            },
+            {
+              "id": "key",
+              "x": 256,
+              "y": 320,
+              "w": 128,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "key"
+            },
+            {
+              "id": "locked_room",
+              "x": 576,
+              "y": 320,
+              "w": 128,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "lock"
+            },
+            {
+              "id": "step_free_exit_room",
+              "x": 832,
+              "y": 320,
+              "w": 128,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "exit"
+            }
+          ],
+          "connections": [
+            {
+              "a": "start",
+              "b": "hub",
+              "kind": "door"
+            },
+            {
+              "a": "hub",
+              "b": "key",
+              "kind": "door"
+            },
+            {
+              "a": "key",
+              "b": "locked_room",
+              "kind": "door"
+            },
+            {
+              "a": "locked_room",
+              "b": "step_free_exit_room",
+              "kind": "lift"
+            }
+          ],
+          "things": []
+        },
+        {
+          "name": "North Annex",
+          "brief": "graph",
+          "objective_room": "step_free_exit_room",
+          "rooms": [
+            {
+              "id": "start",
+              "x": 0,
+              "y": 0,
+              "w": 128,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 220,
+              "role": "start"
+            },
+            {
+              "id": "hub",
+              "x": 256,
+              "y": 0,
+              "w": 192,
+              "h": 192,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "hub"
+            },
+            {
+              "id": "key",
+              "x": 256,
+              "y": 320,
+              "w": 128,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "key"
+            },
+            {
+              "id": "locked_room",
+              "x": 576,
+              "y": 320,
+              "w": 128,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "lock"
+            },
+            {
+              "id": "step_free_exit_room",
+              "x": 832,
+              "y": 320,
+              "w": 128,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "exit"
+            }
+          ],
+          "connections": [
+            {
+              "a": "start",
+              "b": "hub",
+              "kind": "door"
+            },
+            {
+              "a": "hub",
+              "b": "key",
+              "kind": "door"
+            },
+            {
+              "a": "key",
+              "b": "locked_room",
+              "kind": "door"
+            },
+            {
+              "a": "locked_room",
+              "b": "step_free_exit_room",
+              "kind": "lift"
+            }
+          ],
+          "things": []
+        },
+        {
+          "name": "North Annex",
+          "brief": "graph",
+          "objective_room": "step_free_exit_room",
+          "rooms": [
+            {
+              "id": "start",
+              "x": 0,
+              "y": 0,
+              "w": 128,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 220,
+              "role": "start"
+            },
+            {
+              "id": "hub",
+              "x": 256,
+              "y": 0,
+              "w": 192,
+              "h": 192,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "hub"
+            },
+            {
+              "id": "key",
+              "x": 256,
+              "y": 320,
+              "w": 128,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "key"
+            },
+            {
+              "id": "locked_room",
+              "x": 576,
+              "y": 320,
+              "w": 128,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "lock"
+            },
+            {
+              "id": "step_free_exit_room",
+              "x": 832,
+              "y": 320,
+              "w": 128,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "exit"
+            }
+          ],
+          "connections": [
+            {
+              "a": "start",
+              "b": "hub",
+              "kind": "door"
+            },
+            {
+              "a": "hub",
+              "b": "key",
+              "kind": "door"
+            },
+            {
+              "a": "key",
+              "b": "locked_room",
+              "kind": "door"
+            },
+            {
+              "a": "locked_room",
+              "b": "step_free_exit_room",
+              "kind": "lift"
+            }
+          ],
+          "things": []
+        }
+      ]
+    },
+    "hold_gantry": {
+      "patches": [
+        {
+          "name": "Gantry Holdout",
+          "theme": "Nukage",
+          "brief": "start with shotgun, hub pillar, yellow key, locked hall, exit bay.",
+          "objective_room": "exitBay",
+          "rooms": [
+            {
+              "id": "start",
+              "x": 0,
+              "y": 384,
+              "w": 256,
+              "h": 192
+            },
+            {
+              "id": "hub",
+              "x": 384,
+              "y": 384,
+              "w": 384,
+              "h": 256
+            },
+            {
+              "id": "key",
+              "x": 384,
+              "y": 768,
+              "w": 128,
+              "h": 128
+            },
+            {
+              "id": "lockedHall",
+              "x": 384,
+              "y": 0,
+              "w": 320,
+              "h": 256
+            },
+            {
+              "id": "exitBay",
+              "x": 896,
+              "y": 384,
+              "w": 192,
+              "h": 128
+            }
+          ],
+          "connections": [
+            {
+              "a": "start",
+              "b": "hub",
+              "kind": "door",
+              "lock": "blue"
+            },
+            {
+              "a": "hub",
+              "b": "key",
+              "kind": "door",
+              "lock": "yellow"
+            },
+            {
+              "a": "hub",
+              "b": "exitBay",
+              "kind": "door",
+              "lock": "blue"
+            },
+            {
+              "a": "hub",
+              "b": "lockedHall",
+              "kind": "door",
+              "lock": "yellow"
+            }
+          ],
+          "things": [
+            {
+              "type": "Player1Start",
+              "x": 48,
+              "y": 432
+            },
+            {
+              "type": "Shotgun",
+              "x": 80,
+              "y": 432
+            },
+            {
+              "type": "YellowCard",
+              "x": 432,
+              "y": 816
+            },
+            {
+              "type": "ExitSwitch",
+              "x": 944,
+              "y": 432
+            }
+          ],
+          "props": [
+            {
+              "type": "pillar",
+              "x": 384,
+              "y": 0,
+              "w": 64,
+              "h": 64
+            }
+          ]
+        },
+        {
+          "name": "Gantry Holdout",
+          "theme": "Nukage",
+          "brief": "start with shotgun, hub pillar, yellow key, locked hall, exit bay.",
+          "objective_room": "exitBay",
+          "rooms": [
+            {
+              "id": "start",
+              "x": 0,
+              "y": 384,
+              "w": 256,
+              "h": 192
+            },
+            {
+              "id": "hub",
+              "x": 384,
+              "y": 384,
+              "w": 384,
+              "h": 256
+            },
+            {
+              "id": "key",
+              "x": 384,
+              "y": 768,
+              "w": 128,
+              "h": 128
+            },
+            {
+              "id": "lockedHall",
+              "x": 384,
+              "y": 0,
+              "w": 320,
+              "h": 256
+            },
+            {
+              "id": "exitBay",
+              "x": 896,
+              "y": 384,
+              "w": 192,
+              "h": 128
+            }
+          ],
+          "connections": [
+            {
+              "a": "start",
+              "b": "hub",
+              "kind": "door",
+              "lock": "blue"
+            },
+            {
+              "a": "hub",
+              "b": "key",
+              "kind": "door",
+              "lock": "yellow"
+            },
+            {
+              "a": "hub",
+              "b": "exitBay",
+              "kind": "door",
+              "lock": "blue"
+            },
+            {
+              "a": "hub",
+              "b": "lockedHall",
+              "kind": "door",
+              "lock": "yellow"
+            }
+          ],
+          "things": [
+            {
+              "type": "Player1Start",
+              "x": 48,
+              "y": 432
+            },
+            {
+              "type": "Shotgun",
+              "x": 80,
+              "y": 432
+            },
+            {
+              "type": "YellowCard",
+              "x": 432,
+              "y": 816
+            },
+            {
+              "type": "ExitSwitch",
+              "x": 944,
+              "y": 432
+            }
+          ],
+          "props": [
+            {
+              "type": "pillar",
+              "x": 384,
+              "y": 0,
+              "w": 64,
+              "h": 64
+            }
+          ]
+        },
+        {
+          "name": "Gantry Holdout",
+          "theme": "Nukage",
+          "brief": "start with shotgun, hub pillar, yellow key, locked hall, exit bay.",
+          "objective_room": "exitBay",
+          "rooms": [
+            {
+              "id": "start",
+              "x": 0,
+              "y": 384,
+              "w": 256,
+              "h": 192
+            },
+            {
+              "id": "hub",
+              "x": 384,
+              "y": 384,
+              "w": 384,
+              "h": 256
+            },
+            {
+              "id": "key",
+              "x": 384,
+              "y": 768,
+              "w": 128,
+              "h": 128
+            },
+            {
+              "id": "lockedHall",
+              "x": 384,
+              "y": 0,
+              "w": 320,
+              "h": 256
+            },
+            {
+              "id": "exitBay",
+              "x": 896,
+              "y": 384,
+              "w": 192,
+              "h": 128
+            }
+          ],
+          "connections": [
+            {
+              "a": "start",
+              "b": "hub",
+              "kind": "door",
+              "lock": "blue"
+            },
+            {
+              "a": "hub",
+              "b": "key",
+              "kind": "door",
+              "lock": "yellow"
+            },
+            {
+              "a": "hub",
+              "b": "exitBay",
+              "kind": "door",
+              "lock": "blue"
+            },
+            {
+              "a": "hub",
+              "b": "lockedHall",
+              "kind": "door",
+              "lock": "yellow"
+            }
+          ],
+          "things": [
+            {
+              "type": "Player1Start",
+              "x": 48,
+              "y": 432
+            },
+            {
+              "type": "Shotgun",
+              "x": 80,
+              "y": 432
+            },
+            {
+              "type": "YellowCard",
+              "x": 432,
+              "y": 816
+            },
+            {
+              "type": "ExitSwitch",
+              "x": 944,
+              "y": 432
+            }
+          ],
+          "props": [
+            {
+              "type": "pillar",
+              "x": 384,
+              "y": 0,
+              "w": 64,
+              "h": 64
+            }
+          ]
+        },
+        {
+          "name": "Gantry Holdout",
+          "theme": "Nukage",
+          "brief": "start with shotgun, hub pillar, yellow key, locked hall, exit bay.",
+          "objective_room": "exitBay",
+          "rooms": [
+            {
+              "id": "start",
+              "x": 0,
+              "y": 384,
+              "w": 256,
+              "h": 192
+            },
+            {
+              "id": "hub",
+              "x": 384,
+              "y": 384,
+              "w": 384,
+              "h": 256
+            },
+            {
+              "id": "key",
+              "x": 384,
+              "y": 768,
+              "w": 128,
+              "h": 128
+            },
+            {
+              "id": "lockedHall",
+              "x": 384,
+              "y": 0,
+              "w": 320,
+              "h": 256
+            },
+            {
+              "id": "exitBay",
+              "x": 896,
+              "y": 384,
+              "w": 192,
+              "h": 128
+            }
+          ],
+          "connections": [
+            {
+              "a": "start",
+              "b": "hub",
+              "kind": "door",
+              "lock": "blue"
+            },
+            {
+              "a": "hub",
+              "b": "key",
+              "kind": "door",
+              "lock": "yellow"
+            },
+            {
+              "a": "hub",
+              "b": "exitBay",
+              "kind": "door",
+              "lock": "blue"
+            },
+            {
+              "a": "hub",
+              "b": "lockedHall",
+              "kind": "door",
+              "lock": "yellow"
+            }
+          ],
+          "things": [
+            {
+              "type": "Player1Start",
+              "x": 48,
+              "y": 432
+            },
+            {
+              "type": "Shotgun",
+              "x": 80,
+              "y": 432
+            },
+            {
+              "type": "YellowCard",
+              "x": 432,
+              "y": 816
+            },
+            {
+              "type": "ExitSwitch",
+              "x": 944,
+              "y": 432
+            }
+          ],
+          "props": [
+            {
+              "type": "pillar",
+              "x": 384,
+              "y": 0,
+              "w": 64,
+              "h": 64
+            }
+          ]
+        }
+      ]
+    },
+    "hold_intake": {
+      "patches": [
+        {
+          "name": "Intake Holdout",
+          "brief": "graph",
+          "objective_room": "exit",
+          "rooms": [
+            {
+              "id": "start",
+              "x": 0,
+              "y": 256,
+              "w": 256,
+              "h": 192,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            },
+            {
+              "id": "choke",
+              "x": 384,
+              "y": 256,
+              "w": 128,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            },
+            {
+              "id": "hub",
+              "x": 640,
+              "y": 256,
+              "w": 320,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "hub"
+            },
+            {
+              "id": "blue_key_room",
+              "x": 1088,
+              "y": 256,
+              "w": 192,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            },
+            {
+              "id": "locked_fan_room",
+              "x": 640,
+              "y": 0,
+              "w": 192,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            },
+            {
+              "id": "exit",
+              "x": 960,
+              "y": 0,
+              "w": 192,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            }
+          ],
+          "connections": [
+            {
+              "a": "start",
+              "b": "choke",
+              "kind": "corridor",
+              "width": 64
+            },
+            {
+              "a": "choke",
+              "b": "hub",
+              "kind": "door",
+              "width": 64
+            },
+            {
+              "a": "hub",
+              "b": "blue_key_room",
+              "kind": "door",
+              "width": 64
+            },
+            {
+              "a": "locked_fan_room",
+              "b": "exit",
+              "kind": "lift",
+              "width": 64
+            },
+            {
+              "a": "hub",
+              "b": "locked_fan_room",
+              "kind": "door",
+              "width": 64
+            }
+          ],
+          "things": [
+            {
+              "type": "Player1Start",
+              "x": 48,
+              "y": 304,
+              "angle": 0
+            },
+            {
+              "type": "Shotgun",
+              "x": 80,
+              "y": 304,
+              "angle": 0
+            },
+            {
+              "type": "ExitSwitch",
+              "x": 1008,
+              "y": 48,
+              "angle": 0
+            }
+          ]
+        },
+        {
+          "name": "Intake Holdout",
+          "brief": "start, choke, hub, blue key before locked fan room, lift exit.",
+          "objective_room": "exit",
+          "rooms": [
+            {
+              "id": "start",
+              "x": 0,
+              "y": 256,
+              "w": 256,
+              "h": 192,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            },
+            {
+              "id": "choke",
+              "x": 384,
+              "y": 256,
+              "w": 128,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            },
+            {
+              "id": "hub",
+              "x": 640,
+              "y": 256,
+              "w": 320,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "hub"
+            },
+            {
+              "id": "blue_key_room",
+              "x": 1088,
+              "y": 256,
+              "w": 192,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            },
+            {
+              "id": "locked_fan_room",
+              "x": 640,
+              "y": 0,
+              "w": 192,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            },
+            {
+              "id": "exit",
+              "x": 960,
+              "y": 0,
+              "w": 192,
+              "h": 128,
+              "floor_height": 0,
+              "ceiling_height": 128,
+              "light": 160,
+              "role": "room"
+            }
+          ],
+          "connections": [
+            {
+              "a": "start",
+              "b": "choke",
+              "kind": "corridor"
+            },
+            {
+              "a": "choke",
+              "b": "hub",
+              "kind": "door"
+            },
+            {
+              "a": "hub",
+              "b": "blue_key_room",
+              "kind": "door"
+            },
+            {
+              "a": "locked_fan_room",
+              "b": "exit",
+              "kind": "lift"
+            },
+            {
+              "a": "hub",
+              "b": "locked_fan_room",
+              "kind": "door"
+            }
+          ],
+          "things": [
+            {
+              "type": "Player1Start",
+              "x": 48,
+              "y": 304
+            },
+            {
+              "type": "Shotgun",
+              "x": 80,
+              "y": 304
+            }
+          ]
+        },
+        {
+          "error": "AcceleratorError:CUDA error: out of memory\nSearch for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nCUDA kernel errors might be asynchronously reported at some o"
+        }
+      ]
+    }
+  }
+}

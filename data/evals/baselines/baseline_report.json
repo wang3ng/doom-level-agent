@@ -1,0 +1,752 @@
+{
+  "protocol": {
+    "repair": "up to 4 greedy patches from the trained generator; freeform keeps the last parsed patch; structured accepts a patch only when the repair loop clears the fault",
+    "note": "hold_vault patch did not parse; hold_intake stopped after 2 patches when the GPU ran out of memory"
+  },
+  "rows": [
+    {
+      "brief_id": "hold_quay",
+      "arms": {
+        "rules": {
+          "error": null,
+          "parsed": true,
+          "schema_ok": true,
+          "playable": true,
+          "verified": true,
+          "headline": 4.417,
+          "design": 3.333,
+          "failed": [],
+          "prompt_asked": 4,
+          "prompt_met": 4
+        },
+        "flat": {
+          "error": null,
+          "parsed": true,
+          "schema_ok": true,
+          "playable": true,
+          "verified": true,
+          "headline": 3.979,
+          "design": 2.083,
+          "failed": [],
+          "prompt_asked": 4,
+          "prompt_met": 3
+        },
+        "graph": {
+          "error": null,
+          "parsed": true,
+          "schema_ok": true,
+          "playable": true,
+          "verified": true,
+          "headline": 4.125,
+          "design": 2.5,
+          "failed": [],
+          "prompt_asked": 4,
+          "prompt_met": 4
+        },
+        "freeform": {
+          "error": null,
+          "parsed": true,
+          "schema_ok": true,
+          "playable": true,
+          "verified": true,
+          "headline": 4.125,
+          "design": 2.5,
+          "failed": [],
+          "prompt_asked": 4,
+          "prompt_met": 2
+        },
+        "structured": {
+          "error": null,
+          "parsed": true,
+          "schema_ok": true,
+          "playable": true,
+          "verified": true,
+          "headline": 4.125,
+          "design": 2.5,
+          "failed": [],
+          "prompt_asked": 4,
+          "prompt_met": 4
+        }
+      }
+    },
+    {
+      "brief_id": "hold_core",
+      "arms": {
+        "rules": {
+          "error": null,
+          "parsed": true,
+          "schema_ok": true,
+          "playable": true,
+          "verified": true,
+          "headline": 4.417,
+          "design": 3.333,
+          "failed": [],
+          "prompt_asked": 5,
+          "prompt_met": 4
+        },
+        "flat": {
+          "error": null,
+          "parsed": true,
+          "schema_ok": true,
+          "playable": true,
+          "verified": false,
+          "headline": 3.196,
+          "design": 2.5,
+          "failed": [
+            "key_before_lock",
+            "hub_return"
+          ],
+          "prompt_asked": 5,
+          "prompt_met": 4
+        },
+        "graph": {
+          "error": null,
+          "parsed": true,
+          "schema_ok": true,
+          "playable": true,
+          "verified": true,
+          "headline": 4.125,
+          "design": 2.5,
+          "failed": [],
+          "prompt_asked": 5,
+          "prompt_met": 3
+        },
+        "freeform": {
+          "error": null,
+          "parsed": true,
+          "schema_ok": true,
+          "playable": true,
+          "verified": true,
+          "headline": 4.125,
+          "design": 2.5,
+          "failed": [],
+          "prompt_asked": 5,
+          "prompt_met": 3
+        },
+        "structured": {
+          "error": null,
+          "parsed": true,
+          "schema_ok": true,
+          "playable": true,
+          "verified": true,
+          "headline": 4.125,
+          "design": 2.5,
+          "failed": [],
+          "prompt_asked": 5,
+          "prompt_met": 3
+        }
+      }
+    },
+    {
+      "brief_id": "hold_silo",
+      "arms": {
+        "rules": {
+          "error": null,
+          "parsed": true,
+          "schema_ok": true,
+          "playable": true,
+          "verified": true,
+          "headline": 4.417,
+          "design": 3.333,
+          "failed": [],
+          "prompt_asked": 4,
+          "prompt_met": 3
+        },
+        "flat": {
+          "error": null,
+          "parsed": true,
+          "schema_ok": true,
+          "playable": true,
+          "verified": true,
+          "headline": 4.125,
+          "design": 2.5,
+          "failed": [],
+          "prompt_asked": 4,
+          "prompt_met": 3
+        },
+        "graph": {
+          "error": "schema:critical_path optional rooms are the sole bridge between plot nodes locked_upper_room\u2192exit",
+          "parsed": true,
+          "schema_ok": false,
+          "playable": false,
+          "verified": false,
+          "headline": 0.0,
+          "design": 2.5,
+          "failed": [
+            "key_before_lock",
+            "hub_return"
+          ],
+          "prompt_asked": 4,
+          "prompt_met": 3
+        },
+        "freeform": {
+          "error": null,
+          "parsed": true,
+          "schema_ok": true,
+          "playable": true,
+          "verified": true,
+          "headline": 4.125,
+          "design": 2.5,
+          "failed": [],
+          "prompt_asked": 4,
+          "prompt_met": 2
+        },
+        "structured": {
+          "error": null,
+          "parsed": true,
+          "schema_ok": true,
+          "playable": true,
+          "verified": true,
+          "headline": 4.125,
+          "design": 2.5,
+          "failed": [],
+          "prompt_asked": 4,
+          "prompt_met": 2
+        }
+      }
+    },
+    {
+      "brief_id": "hold_pier",
+      "arms": {
+        "rules": {
+          "error": null,
+          "parsed": true,
+          "schema_ok": true,
+          "playable": true,
+          "verified": true,
+          "headline": 4.417,
+          "design": 3.333,
+          "failed": [],
+          "prompt_asked": 4,
+          "prompt_met": 3
+        },
+        "flat": {
+          "error": null,
+          "parsed": true,
+          "schema_ok": true,
+          "playable": true,
+          "verified": true,
+          "headline": 4.125,
+          "design": 2.5,
+          "failed": [],
+          "prompt_asked": 4,
+          "prompt_met": 2
+        },
+        "graph": {
+          "error": null,
+          "parsed": true,
+          "schema_ok": true,
+          "playable": true,
+          "verified": true,
+          "headline": 4.125,
+          "design": 2.5,
+          "failed": [],
+          "prompt_asked": 4,
+          "prompt_met": 3
+        },
+        "freeform": {
+          "error": null,
+          "parsed": true,
+          "schema_ok": true,
+          "playable": false,
+          "verified": false,
+          "headline": 0.0,
+          "design": 2.5,
+          "failed": [
+            "weapon_before_peak",
+            "early_combat_cap",
+            "landmark_clearance"
+          ],
+          "prompt_asked": 4,
+          "prompt_met": 2
+        },
+        "structured": {
+          "error": null,
+          "parsed": true,
+          "schema_ok": true,
+          "playable": true,
+          "verified": true,
+          "headline": 4.125,
+          "design": 2.5,
+          "failed": [],
+          "prompt_asked": 4,
+          "prompt_met": 3
+        }
+      }
+    },
+    {
+      "brief_id": "hold_vault",
+      "arms": {
+        "rules": {
+          "error": null,
+          "parsed": true,
+          "schema_ok": true,
+          "playable": true,
+          "verified": true,
+          "headline": 4.417,
+          "design": 3.333,
+          "failed": [],
+          "prompt_asked": 4,
+          "prompt_met": 4
+        },
+        "flat": {
+          "error": null,
+          "parsed": true,
+          "schema_ok": true,
+          "playable": true,
+          "verified": true,
+          "headline": 4.125,
+          "design": 2.5,
+          "failed": [],
+          "prompt_asked": 4,
+          "prompt_met": 3
+        },
+        "graph": {
+          "error": null,
+          "parsed": true,
+          "schema_ok": true,
+          "playable": true,
+          "verified": false,
+          "headline": 3.196,
+          "design": 2.5,
+          "failed": [
+            "key_before_lock",
+            "hub_return"
+          ],
+          "prompt_asked": 4,
+          "prompt_met": 4
+        },
+        "freeform": {
+          "error": null,
+          "parsed": true,
+          "schema_ok": true,
+          "playable": true,
+          "verified": false,
+          "headline": 3.196,
+          "design": 2.5,
+          "failed": [
+            "key_before_lock",
+            "hub_return"
+          ],
+          "prompt_asked": 4,
+          "prompt_met": 4
+        },
+        "structured": {
+          "error": null,
+          "parsed": true,
+          "schema_ok": true,
+          "playable": true,
+          "verified": false,
+          "headline": 3.196,
+          "design": 2.5,
+          "failed": [
+            "key_before_lock",
+            "hub_return"
+          ],
+          "prompt_asked": 4,
+          "prompt_met": 4
+        }
+      }
+    },
+    {
+      "brief_id": "hold_kiln",
+      "arms": {
+        "rules": {
+          "error": null,
+          "parsed": true,
+          "schema_ok": true,
+          "playable": true,
+          "verified": true,
+          "headline": 4.417,
+          "design": 3.333,
+          "failed": [],
+          "prompt_asked": 4,
+          "prompt_met": 3
+        },
+        "flat": {
+          "error": null,
+          "parsed": true,
+          "schema_ok": true,
+          "playable": true,
+          "verified": false,
+          "headline": 3.196,
+          "design": 2.5,
+          "failed": [
+            "key_before_lock",
+            "hub_return"
+          ],
+          "prompt_asked": 4,
+          "prompt_met": 3
+        },
+        "graph": {
+          "error": null,
+          "parsed": true,
+          "schema_ok": true,
+          "playable": true,
+          "verified": false,
+          "headline": 3.196,
+          "design": 2.5,
+          "failed": [
+            "key_before_lock",
+            "hub_return"
+          ],
+          "prompt_asked": 4,
+          "prompt_met": 3
+        },
+        "freeform": {
+          "error": null,
+          "parsed": true,
+          "schema_ok": true,
+          "playable": true,
+          "verified": true,
+          "headline": 4.125,
+          "design": 2.5,
+          "failed": [],
+          "prompt_asked": 4,
+          "prompt_met": 2
+        },
+        "structured": {
+          "error": null,
+          "parsed": true,
+          "schema_ok": true,
+          "playable": true,
+          "verified": true,
+          "headline": 4.125,
+          "design": 2.5,
+          "failed": [],
+          "prompt_asked": 4,
+          "prompt_met": 1
+        }
+      }
+    },
+    {
+      "brief_id": "hold_drain",
+      "arms": {
+        "rules": {
+          "error": null,
+          "parsed": true,
+          "schema_ok": true,
+          "playable": true,
+          "verified": true,
+          "headline": 4.417,
+          "design": 3.333,
+          "failed": [],
+          "prompt_asked": 3,
+          "prompt_met": 3
+        },
+        "flat": {
+          "error": null,
+          "parsed": true,
+          "schema_ok": true,
+          "playable": false,
+          "verified": false,
+          "headline": 0.0,
+          "design": 3.75,
+          "failed": [],
+          "prompt_asked": 3,
+          "prompt_met": 2
+        },
+        "graph": {
+          "error": null,
+          "parsed": true,
+          "schema_ok": true,
+          "playable": true,
+          "verified": true,
+          "headline": 4.708,
+          "design": 4.167,
+          "failed": [],
+          "prompt_asked": 3,
+          "prompt_met": 2
+        },
+        "freeform": {
+          "error": "schema:expected exactly one Player1Start, found 0",
+          "parsed": true,
+          "schema_ok": false,
+          "playable": false,
+          "verified": false,
+          "headline": 0.0,
+          "design": 2.083,
+          "failed": [
+            "weapon_before_peak",
+            "early_combat_cap"
+          ],
+          "prompt_asked": 3,
+          "prompt_met": 1
+        },
+        "structured": {
+          "error": null,
+          "parsed": true,
+          "schema_ok": true,
+          "playable": true,
+          "verified": true,
+          "headline": 4.708,
+          "design": 4.167,
+          "failed": [],
+          "prompt_asked": 3,
+          "prompt_met": 2
+        }
+      }
+    },
+    {
+      "brief_id": "hold_annex",
+      "arms": {
+        "rules": {
+          "error": null,
+          "parsed": true,
+          "schema_ok": true,
+          "playable": true,
+          "verified": true,
+          "headline": 4.417,
+          "design": 3.333,
+          "failed": [],
+          "prompt_asked": 3,
+          "prompt_met": 3
+        },
+        "flat": {
+          "error": null,
+          "parsed": true,
+          "schema_ok": true,
+          "playable": false,
+          "verified": false,
+          "headline": 0.0,
+          "design": 2.5,
+          "failed": [],
+          "prompt_asked": 3,
+          "prompt_met": 2
+        },
+        "graph": {
+          "error": null,
+          "parsed": true,
+          "schema_ok": true,
+          "playable": true,
+          "verified": false,
+          "headline": 3.515,
+          "design": 2.083,
+          "failed": [
+            "hub_return"
+          ],
+          "prompt_asked": 3,
+          "prompt_met": 2
+        },
+        "freeform": {
+          "error": "schema:[] should be non-empty",
+          "parsed": true,
+          "schema_ok": false,
+          "playable": false,
+          "verified": false,
+          "headline": 0.0,
+          "design": 0.833,
+          "failed": [
+            "weapon_before_peak",
+            "early_combat_cap"
+          ],
+          "prompt_asked": 3,
+          "prompt_met": 1
+        },
+        "structured": {
+          "error": null,
+          "parsed": true,
+          "schema_ok": true,
+          "playable": true,
+          "verified": true,
+          "headline": 3.979,
+          "design": 2.083,
+          "failed": [],
+          "prompt_asked": 3,
+          "prompt_met": 2
+        }
+      }
+    },
+    {
+      "brief_id": "hold_gantry",
+      "arms": {
+        "rules": {
+          "error": null,
+          "parsed": true,
+          "schema_ok": true,
+          "playable": true,
+          "verified": true,
+          "headline": 4.417,
+          "design": 3.333,
+          "failed": [],
+          "prompt_asked": 4,
+          "prompt_met": 4
+        },
+        "flat": {
+          "error": null,
+          "parsed": true,
+          "schema_ok": true,
+          "playable": true,
+          "verified": true,
+          "headline": 4.125,
+          "design": 2.5,
+          "failed": [],
+          "prompt_asked": 4,
+          "prompt_met": 3
+        },
+        "graph": {
+          "error": null,
+          "parsed": true,
+          "schema_ok": true,
+          "playable": true,
+          "verified": true,
+          "headline": 4.125,
+          "design": 2.5,
+          "failed": [],
+          "prompt_asked": 4,
+          "prompt_met": 4
+        },
+        "freeform": {
+          "error": "schema:connection start->hub locks with blue but no matching key thing",
+          "parsed": true,
+          "schema_ok": false,
+          "playable": false,
+          "verified": false,
+          "headline": 0.0,
+          "design": 2.917,
+          "failed": [
+            "path_reaches_exit",
+            "key_before_lock",
+            "hub_return"
+          ],
+          "prompt_asked": 4,
+          "prompt_met": 3
+        },
+        "structured": {
+          "error": null,
+          "parsed": true,
+          "schema_ok": true,
+          "playable": true,
+          "verified": true,
+          "headline": 4.125,
+          "design": 2.5,
+          "failed": [],
+          "prompt_asked": 4,
+          "prompt_met": 4
+        }
+      }
+    },
+    {
+      "brief_id": "hold_intake",
+      "arms": {
+        "rules": {
+          "error": null,
+          "parsed": true,
+          "schema_ok": true,
+          "playable": true,
+          "verified": true,
+          "headline": 4.417,
+          "design": 3.333,
+          "failed": [],
+          "prompt_asked": 5,
+          "prompt_met": 3
+        },
+        "flat": {
+          "error": null,
+          "parsed": true,
+          "schema_ok": true,
+          "playable": true,
+          "verified": true,
+          "headline": 4.125,
+          "design": 2.5,
+          "failed": [],
+          "prompt_asked": 5,
+          "prompt_met": 3
+        },
+        "graph": {
+          "error": null,
+          "parsed": true,
+          "schema_ok": true,
+          "playable": true,
+          "verified": true,
+          "headline": 4.125,
+          "design": 2.5,
+          "failed": [],
+          "prompt_asked": 5,
+          "prompt_met": 4
+        },
+        "freeform": {
+          "error": null,
+          "parsed": true,
+          "schema_ok": true,
+          "playable": true,
+          "verified": true,
+          "headline": 4.125,
+          "design": 2.5,
+          "failed": [],
+          "prompt_asked": 5,
+          "prompt_met": 1
+        },
+        "structured": {
+          "error": null,
+          "parsed": true,
+          "schema_ok": true,
+          "playable": true,
+          "verified": true,
+          "headline": 4.125,
+          "design": 2.5,
+          "failed": [],
+          "prompt_asked": 5,
+          "prompt_met": 4
+        }
+      }
+    }
+  ],
+  "summary": {
+    "rules": {
+      "n": 10,
+      "parsed": 10,
+      "schema_ok": 10,
+      "playable": 10,
+      "verified": 10,
+      "playable_rate": 1.0,
+      "verified_rate": 1.0,
+      "mean_headline": 4.417,
+      "prompt_features_met": 0.85
+    },
+    "flat": {
+      "n": 10,
+      "parsed": 10,
+      "schema_ok": 10,
+      "playable": 8,
+      "verified": 6,
+      "playable_rate": 0.8,
+      "verified_rate": 0.6,
+      "mean_headline": 3.1,
+      "prompt_features_met": 0.7
+    },
+    "graph": {
+      "n": 10,
+      "parsed": 10,
+      "schema_ok": 9,
+      "playable": 9,
+      "verified": 6,
+      "playable_rate": 0.9,
+      "verified_rate": 0.6,
+      "mean_headline": 3.524,
+      "prompt_features_met": 0.8
+    },
+    "freeform": {
+      "n": 10,
+      "parsed": 10,
+      "schema_ok": 7,
+      "playable": 6,
+      "verified": 5,
+      "playable_rate": 0.6,
+      "verified_rate": 0.5,
+      "mean_headline": 2.382,
+      "prompt_features_met": 0.525
+    },
+    "structured": {
+      "n": 10,
+      "parsed": 10,
+      "schema_ok": 10,
+      "playable": 10,
+      "verified": 9,
+      "playable_rate": 1.0,
+      "verified_rate": 0.9,
+      "mean_headline": 4.076,
+      "prompt_features_met": 0.725
+    }
+  }
+}

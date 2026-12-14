@@ -1,0 +1,145 @@
+{
+  "name": "brief_foundry",
+  "brief": "Slag foundry: open start with a shotgun, hub, red key alcove, red-locked arena with two imps, exit switch.",
+  "objective_room": "exit",
+  "critical_path": {
+    "nodes": [
+      {
+        "id": "start",
+        "role": "start"
+      },
+      {
+        "id": "hub",
+        "role": "hub"
+      },
+      {
+        "id": "key",
+        "role": "key"
+      },
+      {
+        "id": "arena",
+        "role": "peak"
+      },
+      {
+        "id": "exit",
+        "role": "exit"
+      }
+    ],
+    "optional": []
+  },
+  "rooms": [
+    {
+      "id": "start",
+      "role": "start",
+      "x": 0,
+      "y": 448,
+      "w": 256,
+      "h": 256,
+      "floor_height": 0,
+      "ceiling_height": 128,
+      "light": 220
+    },
+    {
+      "id": "hub",
+      "role": "hub",
+      "x": 384,
+      "y": 448,
+      "w": 256,
+      "h": 256,
+      "floor_height": 0,
+      "ceiling_height": 128,
+      "light": 160
+    },
+    {
+      "id": "key",
+      "role": "key",
+      "x": 384,
+      "y": 832,
+      "w": 128,
+      "h": 128,
+      "floor_height": 0,
+      "ceiling_height": 128,
+      "light": 160
+    },
+    {
+      "id": "arena",
+      "role": "arena",
+      "x": 384,
+      "y": 0,
+      "w": 320,
+      "h": 320,
+      "floor_height": 0,
+      "ceiling_height": 128,
+      "light": 160
+    },
+    {
+      "id": "exit",
+      "role": "exit",
+      "x": 768,
+      "y": 448,
+      "w": 128,
+      "h": 128,
+      "floor_height": 0,
+      "ceiling_height": 128,
+      "light": 160
+    }
+  ],
+  "connections": [
+    {
+      "a": "start",
+      "b": "hub",
+      "kind": "door",
+      "width": 64
+    },
+    {
+      "a": "hub",
+      "b": "key",
+      "kind": "door",
+      "width": 64
+    },
+    {
+      "a": "hub",
+      "b": "exit",
+      "kind": "door",
+      "width": 64
+    },
+    {
+      "a": "hub",
+      "b": "arena",
+      "kind": "door",
+      "width": 64
+    }
+  ],
+  "things": [
+    {
+      "type": "Player1Start",
+      "x": 48,
+      "y": 496,
+      "angle": 0
+    },
+    {
+      "type": "Shotgun",
+      "x": 80,
+      "y": 496,
+      "angle": 0
+    },
+    {
+      "type": "Imp",
+      "x": 432,
+      "y": 48,
+      "angle": 0
+    },
+    {
+      "type": "Imp",
+      "x": 464,
+      "y": 48,
+      "angle": 0
+    },
+    {
+      "type": "ExitSwitch",
+      "x": 816,
+      "y": 496,
+      "angle": 0
+    }
+  ]
+}

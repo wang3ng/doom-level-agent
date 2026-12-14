@@ -21,6 +21,8 @@ data/maps/*.txt
 !data/maps/diff_medium.txt
 !data/maps/diff_hard.wad
 !data/maps/diff_hard.txt
+!data/maps/brief_*.wad
+!data/maps/brief_*.txt
 data/screenshots/*
 !data/screenshots/.gitkeep
 data/scores/*

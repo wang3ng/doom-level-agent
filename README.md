@@ -84,7 +84,7 @@ doom-level-agent/
 │   │   ├── scorer.py         ← design rubric
 │   │   └── vlm_critic.py     ← stub
 │   └── train/
-│       ├── briefs.py         ← 20 train / 8 holdout briefs
+│       ├── briefs.py         ← 22 train / 10 holdout briefs
 │       ├── synthesize.py     ← template faults from brine and nuclear
 │       ├── label_record.py   ← grader label the critic learns
 │       ├── repair_local.py   ← use_lift and shift_prop
@@ -95,7 +95,7 @@ doom-level-agent/
 │   ├── briefs/               ← text design briefs
 │   ├── layouts/              ← layout JSON
 │   ├── archive/              ← one accepted layout per repair pattern
-│   ├── evals/                ← fair-play sheet and repair-arm reports
+│   ├── evals/                ← fair-play, repair-arm, and holdout baseline reports
 │   ├── maps/                 ← generated .wad / .txt (often gitignored)
 │   ├── scores/               ← rubric JSON reports (gitignored)
 │   ├── train/                ← SFT JSONL (verified layouts + idgames comments)
@@ -111,6 +111,9 @@ doom-level-agent/
 │   ├── train_watch.py        ← resume a failed fit phase
 │   ├── generate_level.py     ← brief to graph, grader, optional WAD
 │   ├── generate_difficulty_set.py ← easy / medium / hard student maps
+│   ├── generate_prompt_set.py ← batch of student maps from distinct briefs
+│   ├── baseline_inputs.py    ← greedy graph decode and flat-JSON LoRA
+│   ├── compare_baselines.py  ← paired holdout replay
 │   ├── demo_level.py         ← prompt, grader card, UZDoom (+ repair driver)
 │   ├── repair_layout.py      ← R1–R5 repair CLI + traces
 │   ├── build_showcase.py     ← pack layouts + grader + web/maps WADs
@@ -149,7 +152,8 @@ doom-level-agent/
 │   └── test_eval_model.py
 └── docs/
     ├── plan_directions.md    ← plan: IR, gate, metrics, repair loop, diversity
-    └── fair_play_protocol.md ← human finishability sheet
+    ├── fair_play_protocol.md ← human finishability sheet
+    └── baseline_comparison.md ← five-arm holdout scores
 ```
 
 ---
@@ -165,7 +169,7 @@ doom-level-agent/
 | Stage 1 concept image | **wired** | A1111 WebUI on william (SD 1.5, `--api :7860`). `stage1_image` calls it over SSH; SVG stub if down. `WEBUI_LORA=1` injects `<lora:dla_techbase:0.8>`; kohya train script on william. |
 | Design rubric scorer | **v0.2 strict** | Heuristic caps 3.5 / 2.5 vision; gaps count as 1.0; 4–5 need annotation/VLM |
 | Hull audit | **done** | `scripts/hull_audit.py` (HALF_PORTAL_APPEARANCE, portal punch, prop void) |
-| Prototype WAD | **built** | `proto_techbase_v1` + playable `brine_pump_station` / `nuclear_plant_v0`; student difficulty set `diff_easy` / `diff_medium` / `diff_hard` |
+| Prototype WAD | **built** | `proto_techbase_v1` + playable `brine_pump_station` / `nuclear_plant_v0`; student sets `diff_*` and `brief_*` |
 | VLM critic / GZDoom capture | **wired** | `scripts/capture_level.py` + Ollama multimodal `vlm_critic` (`--vlm` on `score_level`); returns `unavailable` if the VL model is down. |
 | critical_path IR | **done** | Schema block + validator (optional never sole bridge); `expand_graph` fills nodes; Stage 2 emits graph-first. |
 | Switch / secret writer | **done** | Schema `triggers` + remote switch bars + use/secret closets in UDMF writer. |
@@ -174,6 +178,7 @@ doom-level-agent/
 | Layered metrics report | **v0 + bands** | Headline design term is six structural bands (`critic.bands`). Rubric float kept as `design.rubric_score`. Key-aware walk refuses a locked door until the card's room is entered. Optional wings are left out of the early-combat cap. Lane clearance is 32u. |
 | Repair loop | **prototype** | R1–R5: hull/trajectory/design faults → local or thick `revise_layout` → accept/reject traces. R6: `scripts/compare_repair_arms.py` (`--fake` / `--ollama`). Pattern archive under `data/archive/`. |
 | Qwen train loop | **prototype** | Student emits a room graph. `train.graph` packs it and moves a lock on the key room onto the hub. Critic trains on the graph; generator trains on hull passes. `train_watch.py` resumes a failed phase. `generate_level.py` reports hull-playable and verified-finishable. `demo_level.py` builds a PWAD and opens UZDoom. |
+| Holdout baselines | **done** | Five arms on the 10 frozen briefs (`docs/baseline_comparison.md`). Grammar 10/10 verified, flat JSON 6/10, graph 6/10, unguided edits 5/10, fault-checked repair 9/10. |
 | Showcase site | **done** | `web/` UI + typed prompts. Generate grades each sample, repairs, resamples until playable, then plays in GZDoom WASM. `serve_showcase.py` / `fetch_web_player.py`. |
 | Training pack | **v0** | Verified layout SFT + idgames comment critic; `data/train/` (LoRA weights under `data/train/graph/` stay ignored). |
 | Eval critic (gold) | **v0** | Cacoward/Wadazine/idgames holdout cards; gold-kNN (+ optional Ollama) |
@@ -184,7 +189,10 @@ doom-level-agent/
 
 **Changelog (newest first)**
 
+- *Holdout baselines:* the same 10 briefs were decoded greedily from Qwen3-0.6B. The fixed grammar is 10/10 verified, flat JSON is 6/10, the room graph is 6/10 with a higher headline, unguided edits fall to 5/10, and fault-checked repair reaches 9/10. Scores are in `docs/baseline_comparison.md`.
+- *Prompt set:* the graph student sampled twelve hull-playable maps from distinct briefs (`brief_quay` through `brief_foundry`). Eleven differ in roles, lock color, or monsters. `brief_kiln` is playable at 5/7 checks. `scripts/generate_prompt_set.py` writes the layouts and PWADs.
 - *Difficulty set:* the graph student sampled three hull-playable maps (`diff_easy`, `diff_medium`, `diff_hard`). Arena monsters were set so the fights rise from one zombie, to two imps, to two shotgun guys and three imps. `scripts/generate_difficulty_set.py` writes the layouts and PWADs.
+- *Showcase concept art:* `POST /api/generate` asks william's WebUI for a concept image while the map is built, and the page shows `maps/prompt-concept.png` next to the playable result.
 - *Merge training pack:* idgames SFT, the WAD taste critic, and the public contrastive PWADs land beside the graph LoRA loop. LoRA weights under `data/train/graph/` stay ignored.
 - *Demo launch:* `web/README.md` is the clone-to-Launch path. `web/serve.py` serves that directory with the WASM isolation headers; `serve_showcase.py` sends the same headers for Generate & play.
 - *Showcase WADs:* `web/maps/*.wad` and `data/maps/demo.wad` are tracked so the in-browser demo and the local playable demo are in the repo. Freedoom stays out; `Doom2.wad` stays ignored.

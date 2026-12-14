@@ -1,0 +1,140 @@
+{
+  "name": "brief_silo",
+  "brief": "Converted silo: ground-floor start with a shotgun, lift up to a hub, blue key still on the ground floor, blue-locked upper room, exit switch.",
+  "objective_room": "exit",
+  "critical_path": {
+    "nodes": [
+      {
+        "id": "start",
+        "role": "start"
+      },
+      {
+        "id": "hub",
+        "role": "hub"
+      },
+      {
+        "id": "key",
+        "role": "key"
+      },
+      {
+        "id": "upper",
+        "role": "peak"
+      },
+      {
+        "id": "exit",
+        "role": "exit"
+      }
+    ],
+    "optional": []
+  },
+  "rooms": [
+    {
+      "id": "start",
+      "role": "start",
+      "x": 0,
+      "y": 0,
+      "w": 128,
+      "h": 192,
+      "floor_height": 0,
+      "ceiling_height": 128,
+      "light": 220
+    },
+    {
+      "id": "hub",
+      "role": "hub",
+      "x": 256,
+      "y": 0,
+      "w": 192,
+      "h": 192,
+      "floor_height": 0,
+      "ceiling_height": 128,
+      "light": 160
+    },
+    {
+      "id": "key",
+      "role": "key",
+      "x": 256,
+      "y": 320,
+      "w": 128,
+      "h": 128,
+      "floor_height": 0,
+      "ceiling_height": 128,
+      "light": 160
+    },
+    {
+      "id": "upper",
+      "role": "arena",
+      "x": 576,
+      "y": 0,
+      "w": 192,
+      "h": 192,
+      "floor_height": 1,
+      "ceiling_height": 129,
+      "light": 160
+    },
+    {
+      "id": "exit",
+      "role": "exit",
+      "x": 896,
+      "y": 0,
+      "w": 128,
+      "h": 128,
+      "floor_height": 0,
+      "ceiling_height": 128,
+      "light": 160
+    }
+  ],
+  "connections": [
+    {
+      "a": "start",
+      "b": "hub",
+      "kind": "lift",
+      "width": 64
+    },
+    {
+      "a": "hub",
+      "b": "upper",
+      "kind": "door",
+      "width": 64,
+      "lock": "blue"
+    },
+    {
+      "a": "hub",
+      "b": "key",
+      "kind": "door",
+      "width": 64
+    },
+    {
+      "a": "upper",
+      "b": "exit",
+      "kind": "door",
+      "width": 64
+    }
+  ],
+  "things": [
+    {
+      "type": "Player1Start",
+      "x": 48,
+      "y": 48,
+      "angle": 0
+    },
+    {
+      "type": "Shotgun",
+      "x": 80,
+      "y": 48,
+      "angle": 0
+    },
+    {
+      "type": "BlueCard",
+      "x": 304,
+      "y": 368,
+      "angle": 0
+    },
+    {
+      "type": "ExitSwitch",
+      "x": 944,
+      "y": 48,
+      "angle": 0
+    }
+  ]
+}

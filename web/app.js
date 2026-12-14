@@ -454,7 +454,7 @@ async function generateFromPrompt() {
     status.textContent = "Type a prompt first.";
     return;
   }
-  status.textContent = "Generate → grade → repair/rebuild until playable…";
+  status.textContent = "Generate → concept art and a playable map…";
   document.getElementById("prompt-generate").disabled = true;
   try {
     const res = await fetch("/api/generate", {
@@ -511,7 +511,14 @@ async function generateFromPrompt() {
           ? " · backup after failed samples"
           : "";
     const repairBit = body.repairs?.length ? ` · repaired ${body.repairs.join(",")}` : "";
-    status.textContent = `Playable · source=${body.source}${attemptBit}${repairBit} · headline=${Number(body.grader.headline).toFixed(3)} · checks ${body.grader.n_pass}/${body.grader.n_checks}`;
+    const art = document.getElementById("prompt-art");
+    if (body.concept) {
+      art.hidden = false;
+      art.alt = body.concept_stub ? "Concept stub (WebUI unavailable)" : "Concept art for this brief";
+      art.src = `./${body.concept}?t=${Date.now()}`;
+    }
+    const artBit = body.concept_stub ? " · concept stub" : body.concept ? " · concept art" : "";
+    status.textContent = `Playable · source=${body.source}${attemptBit}${repairBit} · headline=${Number(body.grader.headline).toFixed(3)} · checks ${body.grader.n_pass}/${body.grader.n_checks}${artBit}`;
     await launchWad(body.wad, "prompt");
   } catch (err) {
     status.innerHTML =

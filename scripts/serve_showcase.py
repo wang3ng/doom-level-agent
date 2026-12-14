@@ -7,6 +7,7 @@ import json
 import site
 import sys
 import traceback
+from concurrent.futures import ThreadPoolExecutor
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
@@ -18,14 +19,24 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from demo_level import DEFAULT_ATTEMPTS, build_playable  # noqa: E402
+from pipeline.stage1_image import generate_concept_image  # noqa: E402
 from pipeline.stage3_build import build_map  # noqa: E402
+
+
+def _concept(prompt: str) -> tuple[str, bool]:
+    path = generate_concept_image(prompt, WEB / "maps" / "prompt-concept.png")
+    rel = path.relative_to(WEB).as_posix()
+    return rel, path.suffix.lower() == ".svg"
 
 
 def _generate(prompt: str, *, attempts: int = DEFAULT_ATTEMPTS) -> dict:
     prompt = (prompt or "").strip()
     if not prompt:
         raise ValueError("prompt is empty")
-    result = build_playable(prompt, attempts=attempts)
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        art = pool.submit(_concept, prompt)
+        result = build_playable(prompt, attempts=attempts)
+        concept, concept_stub = art.result()
     if not result["grader"]["playable_ok"]:
         raise RuntimeError("grader refused: map is not playable after rebuild attempts")
     out = WEB / "maps" / "prompt.wad"
@@ -54,6 +65,8 @@ def _generate(prompt: str, *, attempts: int = DEFAULT_ATTEMPTS) -> dict:
             "failed_checks": grade.get("failed_checks") or [],
         },
         "graph": result["graph"],
+        "concept": concept,
+        "concept_stub": concept_stub,
     }
 
 

@@ -1,0 +1,140 @@
+{
+  "name": "brief_vault",
+  "brief": "Vault antechamber: start with a shotgun and no monsters, hub, yellow key, yellow door, exit switch in the room beyond the lock.",
+  "objective_room": "exitRoom",
+  "critical_path": {
+    "nodes": [
+      {
+        "id": "start",
+        "role": "start"
+      },
+      {
+        "id": "hub",
+        "role": "hub"
+      },
+      {
+        "id": "keyRoom",
+        "role": "key"
+      },
+      {
+        "id": "doorRoom",
+        "role": "lock"
+      },
+      {
+        "id": "exitRoom",
+        "role": "exit"
+      }
+    ],
+    "optional": []
+  },
+  "rooms": [
+    {
+      "id": "start",
+      "role": "start",
+      "x": 0,
+      "y": 384,
+      "w": 256,
+      "h": 192,
+      "floor_height": 0,
+      "ceiling_height": 128,
+      "light": 220
+    },
+    {
+      "id": "hub",
+      "role": "hub",
+      "x": 384,
+      "y": 384,
+      "w": 384,
+      "h": 320,
+      "floor_height": 0,
+      "ceiling_height": 128,
+      "light": 160
+    },
+    {
+      "id": "keyRoom",
+      "role": "key",
+      "x": 384,
+      "y": 832,
+      "w": 192,
+      "h": 128,
+      "floor_height": 0,
+      "ceiling_height": 128,
+      "light": 160
+    },
+    {
+      "id": "doorRoom",
+      "role": "room",
+      "x": 384,
+      "y": 0,
+      "w": 384,
+      "h": 256,
+      "floor_height": 0,
+      "ceiling_height": 128,
+      "light": 160
+    },
+    {
+      "id": "exitRoom",
+      "role": "exit",
+      "x": 896,
+      "y": 384,
+      "w": 192,
+      "h": 128,
+      "floor_height": 0,
+      "ceiling_height": 128,
+      "light": 160
+    }
+  ],
+  "connections": [
+    {
+      "a": "start",
+      "b": "hub",
+      "kind": "corridor",
+      "width": 64
+    },
+    {
+      "a": "hub",
+      "b": "keyRoom",
+      "kind": "door",
+      "width": 64
+    },
+    {
+      "a": "hub",
+      "b": "exitRoom",
+      "kind": "corridor",
+      "width": 64
+    },
+    {
+      "a": "hub",
+      "b": "doorRoom",
+      "kind": "door",
+      "width": 64,
+      "lock": "yellow"
+    }
+  ],
+  "things": [
+    {
+      "type": "Player1Start",
+      "x": 48,
+      "y": 432,
+      "angle": 0
+    },
+    {
+      "type": "Shotgun",
+      "x": 80,
+      "y": 432,
+      "angle": 0
+    },
+    {
+      "type": "YellowCard",
+      "x": 432,
+      "y": 880,
+      "angle": 0
+    },
+    {
+      "type": "ExitSwitch",
+      "x": 944,
+      "y": 432,
+      "angle": 0
+    }
+  ]
+}

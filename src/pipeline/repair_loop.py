@@ -78,6 +78,7 @@ def run_repair(
     rounds: int = 4,
     reviser: Reviser | None = None,
     local_only: bool = False,
+    archive: bool = True,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """
     One-fault-per-round loop. Accept only if the target fault clears and playable stays OK.
@@ -195,7 +196,7 @@ def run_repair(
         c.get("pass") for c in checks.values()
     )
     archived: list[str] = []
-    if verified:
+    if verified and archive:
         try:
             from critic.patterns import archive_layout
 

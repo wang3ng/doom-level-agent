@@ -1,0 +1,139 @@
+{
+  "name": "brief_quay",
+  "brief": "Quay pumphouse at night: bright locker start with a shotgun, narrow choke, hub, yellow key in a side room, yellow-locked arena with one zombieman, quiet exit switch.",
+  "objective_room": "exitRoom",
+  "critical_path": {
+    "nodes": [
+      {
+        "id": "start",
+        "role": "start"
+      },
+      {
+        "id": "hub",
+        "role": "hub"
+      },
+      {
+        "id": "keyRoom",
+        "role": "key"
+      },
+      {
+        "id": "arena",
+        "role": "peak"
+      },
+      {
+        "id": "exitRoom",
+        "role": "exit"
+      }
+    ],
+    "optional": []
+  },
+  "rooms": [
+    {
+      "id": "start",
+      "role": "start",
+      "x": 0,
+      "y": 512,
+      "w": 192,
+      "h": 192,
+      "floor_height": 0,
+      "ceiling_height": 128,
+      "light": 220
+    },
+    {
+      "id": "hub",
+      "role": "hub",
+      "x": 320,
+      "y": 512,
+      "w": 384,
+      "h": 384,
+      "floor_height": 0,
+      "ceiling_height": 128,
+      "light": 160
+    },
+    {
+      "id": "keyRoom",
+      "role": "key",
+      "x": 320,
+      "y": 1024,
+      "w": 192,
+      "h": 192,
+      "floor_height": 0,
+      "ceiling_height": 128,
+      "light": 160
+    },
+    {
+      "id": "arena",
+      "role": "arena",
+      "x": 320,
+      "y": 0,
+      "w": 384,
+      "h": 384,
+      "floor_height": 0,
+      "ceiling_height": 128,
+      "light": 160
+    },
+    {
+      "id": "exitRoom",
+      "role": "exit",
+      "x": 832,
+      "y": 512,
+      "w": 192,
+      "h": 192,
+      "floor_height": 0,
+      "ceiling_height": 128,
+      "light": 160
+    }
+  ],
+  "connections": [
+    {
+      "a": "start",
+      "b": "hub",
+      "kind": "corridor",
+      "width": 64
+    },
+    {
+      "a": "hub",
+      "b": "keyRoom",
+      "kind": "door",
+      "width": 64
+    },
+    {
+      "a": "hub",
+      "b": "exitRoom",
+      "kind": "corridor",
+      "width": 64
+    },
+    {
+      "a": "hub",
+      "b": "arena",
+      "kind": "door",
+      "width": 64
+    }
+  ],
+  "things": [
+    {
+      "type": "Player1Start",
+      "x": 48,
+      "y": 560,
+      "angle": 0
+    },
+    {
+      "type": "Shotgun",
+      "x": 80,
+      "y": 560,
+      "angle": 0
+    },
+    {
+      "type": "Zombieman",
+      "x": 368,
+      "y": 48,
+      "angle": 0
+    },
+    {
+      "type": "ExitSwitch",
+      "x": 880,
+      "y": 560,
+      "angle": 0
+    }
+  ]
+}

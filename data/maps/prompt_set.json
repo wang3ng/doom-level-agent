@@ -1,0 +1,290 @@
+[
+  {
+    "id": "brief_quay",
+    "brief": "Quay pumphouse at night: bright locker start with a shotgun, narrow choke, hub, yellow key in a side room, yellow-locked arena with one zombieman, quiet exit switch.",
+    "attempt": 1,
+    "headline": 4.562,
+    "playable_ok": true,
+    "generator_ok": true,
+    "checks": "7/7",
+    "signature": {
+      "roles": [
+        "start",
+        "hub",
+        "key",
+        "arena",
+        "exit"
+      ],
+      "locks": [],
+      "monsters": [
+        "Zombieman"
+      ]
+    },
+    "distinct": true
+  },
+  {
+    "id": "brief_core",
+    "brief": "Reactor core tour: safe start, shotgun before any fight, hub, red key in a side room, red-locked core with two imps, lift up into a calm exit.",
+    "attempt": 1,
+    "headline": 4.708,
+    "playable_ok": true,
+    "generator_ok": true,
+    "checks": "7/7",
+    "signature": {
+      "roles": [
+        "start",
+        "hub",
+        "key",
+        "arena",
+        "exit"
+      ],
+      "locks": [
+        "red"
+      ],
+      "monsters": [
+        "Imp",
+        "Imp"
+      ]
+    },
+    "distinct": true
+  },
+  {
+    "id": "brief_silo",
+    "brief": "Converted silo: ground-floor start with a shotgun, lift up to a hub, blue key still on the ground floor, blue-locked upper room, exit switch.",
+    "attempt": 1,
+    "headline": 4.125,
+    "playable_ok": true,
+    "generator_ok": true,
+    "checks": "7/7",
+    "signature": {
+      "roles": [
+        "start",
+        "hub",
+        "key",
+        "arena",
+        "exit"
+      ],
+      "locks": [
+        "blue"
+      ],
+      "monsters": []
+    },
+    "distinct": true
+  },
+  {
+    "id": "brief_pier",
+    "brief": "Pier house: bright start, dark choke, hub with a pillar, yellow key alcove, yellow-locked fight with one imp, exit bay.",
+    "attempt": 1,
+    "headline": 4.125,
+    "playable_ok": true,
+    "generator_ok": true,
+    "checks": "7/7",
+    "signature": {
+      "roles": [
+        "start",
+        "hub",
+        "key",
+        "arena",
+        "exit"
+      ],
+      "locks": [
+        "yellow"
+      ],
+      "monsters": []
+    },
+    "distinct": true
+  },
+  {
+    "id": "brief_vault",
+    "brief": "Vault antechamber: start with a shotgun and no monsters, hub, yellow key, yellow door, exit switch in the room beyond the lock.",
+    "attempt": 2,
+    "headline": 4.125,
+    "playable_ok": true,
+    "generator_ok": true,
+    "checks": "7/7",
+    "signature": {
+      "roles": [
+        "start",
+        "hub",
+        "key",
+        "room",
+        "exit"
+      ],
+      "locks": [
+        "yellow"
+      ],
+      "monsters": []
+    },
+    "distinct": true
+  },
+  {
+    "id": "brief_kiln",
+    "brief": "Kiln: low start with a shotgun, lift to the hub, red key on the low floor, red-locked kiln with one shotgun guy, exit switch.",
+    "attempt": 1,
+    "headline": 3.196,
+    "playable_ok": true,
+    "generator_ok": false,
+    "checks": "5/7",
+    "signature": {
+      "roles": [
+        "start",
+        "hub",
+        "key",
+        "room",
+        "exit"
+      ],
+      "locks": [
+        "red",
+        "red"
+      ],
+      "monsters": []
+    },
+    "distinct": true
+  },
+  {
+    "id": "brief_drain",
+    "brief": "Drain gallery: start, one door, hub, blue key wing, blue-locked arena with one zombieman, step-free exit switch room.",
+    "attempt": 1,
+    "headline": 4.708,
+    "playable_ok": true,
+    "generator_ok": true,
+    "checks": "7/7",
+    "signature": {
+      "roles": [
+        "start",
+        "hub",
+        "key",
+        "arena",
+        "exit"
+      ],
+      "locks": [
+        "blue"
+      ],
+      "monsters": [
+        "Zombieman"
+      ]
+    },
+    "distinct": true
+  },
+  {
+    "id": "brief_annex",
+    "brief": "North annex: start with a shotgun, hub, blue key, blue-locked room with two imps, exit switch. No choke corridor.",
+    "attempt": 1,
+    "headline": 4.708,
+    "playable_ok": true,
+    "generator_ok": true,
+    "checks": "7/7",
+    "signature": {
+      "roles": [
+        "start",
+        "hub",
+        "key",
+        "arena",
+        "exit"
+      ],
+      "locks": [
+        "blue"
+      ],
+      "monsters": [
+        "Imp",
+        "Imp"
+      ]
+    },
+    "distinct": true
+  },
+  {
+    "id": "brief_gantry",
+    "brief": "Gantry walk: start on a catwalk with a shotgun, hub, yellow key nook, yellow-locked machine hall with one imp, quiet exit.",
+    "attempt": 1,
+    "headline": 4.708,
+    "playable_ok": true,
+    "generator_ok": true,
+    "checks": "7/7",
+    "signature": {
+      "roles": [
+        "start",
+        "hub",
+        "key",
+        "arena",
+        "exit"
+      ],
+      "locks": [
+        "yellow"
+      ],
+      "monsters": [
+        "Imp"
+      ]
+    },
+    "distinct": true
+  },
+  {
+    "id": "brief_intake",
+    "brief": "Intake tower: bright start, dark shaft choke, hub, blue key, blue-locked fan room, lift to the exit.",
+    "attempt": 1,
+    "headline": 4.125,
+    "playable_ok": true,
+    "generator_ok": true,
+    "checks": "7/7",
+    "signature": {
+      "roles": [
+        "start",
+        "hub",
+        "key",
+        "choke",
+        "exit"
+      ],
+      "locks": [
+        "blue"
+      ],
+      "monsters": []
+    },
+    "distinct": true
+  },
+  {
+    "id": "brief_cistern",
+    "brief": "Underground cistern: bright start, dark choke, hub, yellow key pocket, yellow-locked arena, raised exit bay.",
+    "attempt": 5,
+    "headline": 4.125,
+    "playable_ok": true,
+    "generator_ok": true,
+    "checks": "7/7",
+    "signature": {
+      "roles": [
+        "start",
+        "hub",
+        "key",
+        "arena",
+        "exit"
+      ],
+      "locks": [
+        "yellow"
+      ],
+      "monsters": []
+    },
+    "distinct": false
+  },
+  {
+    "id": "brief_foundry",
+    "brief": "Slag foundry: open start with a shotgun, hub, red key alcove, red-locked arena with two imps, exit switch.",
+    "attempt": 1,
+    "headline": 4.708,
+    "playable_ok": true,
+    "generator_ok": true,
+    "checks": "7/7",
+    "signature": {
+      "roles": [
+        "start",
+        "hub",
+        "key",
+        "arena",
+        "exit"
+      ],
+      "locks": [],
+      "monsters": [
+        "Imp",
+        "Imp"
+      ]
+    },
+    "distinct": true
+  }
+]

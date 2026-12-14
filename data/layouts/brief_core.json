@@ -1,0 +1,152 @@
+{
+  "name": "brief_core",
+  "brief": "Reactor core tour: safe start, shotgun before any fight, hub, red key in a side room, red-locked core with two imps, lift up into a calm exit.",
+  "objective_room": "exit",
+  "critical_path": {
+    "nodes": [
+      {
+        "id": "start",
+        "role": "start"
+      },
+      {
+        "id": "hub",
+        "role": "hub"
+      },
+      {
+        "id": "key_room",
+        "role": "key"
+      },
+      {
+        "id": "core",
+        "role": "peak"
+      },
+      {
+        "id": "exit",
+        "role": "exit"
+      }
+    ],
+    "optional": []
+  },
+  "rooms": [
+    {
+      "id": "start",
+      "role": "start",
+      "x": 0,
+      "y": 448,
+      "w": 128,
+      "h": 128,
+      "floor_height": 0,
+      "ceiling_height": 128,
+      "light": 220
+    },
+    {
+      "id": "hub",
+      "role": "hub",
+      "x": 256,
+      "y": 448,
+      "w": 256,
+      "h": 256,
+      "floor_height": 0,
+      "ceiling_height": 128,
+      "light": 160
+    },
+    {
+      "id": "key_room",
+      "role": "key",
+      "x": 256,
+      "y": 832,
+      "w": 192,
+      "h": 192,
+      "floor_height": 0,
+      "ceiling_height": 128,
+      "light": 160
+    },
+    {
+      "id": "core",
+      "role": "arena",
+      "x": 256,
+      "y": 0,
+      "w": 320,
+      "h": 320,
+      "floor_height": 0,
+      "ceiling_height": 128,
+      "light": 160
+    },
+    {
+      "id": "exit",
+      "role": "exit",
+      "x": 640,
+      "y": 448,
+      "w": 192,
+      "h": 192,
+      "floor_height": 0,
+      "ceiling_height": 128,
+      "light": 160
+    }
+  ],
+  "connections": [
+    {
+      "a": "start",
+      "b": "hub",
+      "kind": "door",
+      "width": 64
+    },
+    {
+      "a": "hub",
+      "b": "key_room",
+      "kind": "door",
+      "width": 64
+    },
+    {
+      "a": "hub",
+      "b": "exit",
+      "kind": "lift",
+      "width": 64
+    },
+    {
+      "a": "hub",
+      "b": "core",
+      "kind": "door",
+      "width": 64,
+      "lock": "red"
+    }
+  ],
+  "things": [
+    {
+      "type": "Player1Start",
+      "x": 48,
+      "y": 496,
+      "angle": 0
+    },
+    {
+      "type": "Shotgun",
+      "x": 80,
+      "y": 496,
+      "angle": 0
+    },
+    {
+      "type": "RedCard",
+      "x": 304,
+      "y": 880,
+      "angle": 0
+    },
+    {
+      "type": "Imp",
+      "x": 304,
+      "y": 48,
+      "angle": 0
+    },
+    {
+      "type": "Imp",
+      "x": 336,
+      "y": 48,
+      "angle": 0
+    },
+    {
+      "type": "ExitSwitch",
+      "x": 688,
+      "y": 496,
+      "angle": 0
+    }
+  ]
+}

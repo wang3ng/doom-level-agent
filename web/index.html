@@ -123,8 +123,10 @@
         </div>
         <p class="play-status" id="prompt-status">
           Generate grades each sample, repairs when it can, and rebuilds until the map is playable.
+          A concept image is requested from the Stage 1 WebUI at the same time.
           Needs <code>python scripts/serve_showcase.py</code>.
         </p>
+        <img id="prompt-art" class="concept-art" alt="Concept art for this brief" hidden>
         <ol class="walk" id="brief-walk"></ol>
       </section>
 
@@ -198,6 +200,6 @@ python scripts/build_showcase.py</pre>
       <span id="foot-note">Layout JSON → UDMF PWAD. The LLM never writes the binary WAD.</span>
     </footer>
 
-    <script type="module" src="./app.js?v=5"></script>
+    <script type="module" src="./app.js?v=6"></script>
   </body>
 </html>

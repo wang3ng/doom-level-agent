@@ -456,6 +456,14 @@ body {
   width: 100%;
 }
 
+.concept-art {
+  display: block;
+  width: min(100%, 512px);
+  margin-top: 1rem;
+  border: 1.5px solid var(--line);
+  background: #111;
+}
+
 .play-status {
   margin: 0 0 0.75rem;
   color: var(--ink-soft);
